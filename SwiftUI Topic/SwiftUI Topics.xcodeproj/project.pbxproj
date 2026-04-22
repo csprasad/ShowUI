@@ -125,6 +125,19 @@
 		055545682F7276DB006086F5 /* 7_fullScreenCover.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055545672F7276D3006086F5 /* 7_fullScreenCover.swift */; };
 		0555456A2F72773A006086F5 /* 8_programmaticDismiss.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055545692F727731006086F5 /* 8_programmaticDismiss.swift */; };
 		0555456C2F7277B1006086F5 /* 9_sheetLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0555456B2F7277AB006086F5 /* 9_sheetLayout.swift */; };
+		05570A3B2F93EE8A00BB327F /* UserdefaultspersistenceTopic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05570A3A2F93EE8000BB327F /* UserdefaultspersistenceTopic.swift */; };
+		05570A3D2F93EEBC00BB327F /* 1_UDFundamentals.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05570A3C2F93EEB400BB327F /* 1_UDFundamentals.swift */; };
+		05570A3F2F93EF6000BB327F /* 2_@AppStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05570A3E2F93EF5000BB327F /* 2_@AppStorage.swift */; };
+		05570A412F93EF8E00BB327F /* 3_CodableTypesInUD.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05570A402F93EF8700BB327F /* 3_CodableTypesInUD.swift */; };
+		05570A432F93F0F100BB327F /* 4_CustomPropertyWrappers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05570A422F93F0EB00BB327F /* 4_CustomPropertyWrappers.swift */; };
+		05570A452F93F12500BB327F /* 5_FileSystemPersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05570A442F93F11C00BB327F /* 5_FileSystemPersistence.swift */; };
+		05570A472F93F17C00BB327F /* 6_KeychainFundamentals.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05570A462F93F17700BB327F /* 6_KeychainFundamentals.swift */; };
+		05570A492F93F1AD00BB327F /* 7_AppGroups&Sharing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05570A482F93F1A300BB327F /* 7_AppGroups&Sharing.swift */; };
+		05570A4B2F93F23400BB327F /* 9_@SceneStorage&StateRestore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05570A4A2F93F22C00BB327F /* 9_@SceneStorage&StateRestore.swift */; };
+		05570A4D2F93F26C00BB327F /* 8_iCloudKey-ValueStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05570A4C2F93F26700BB327F /* 8_iCloudKey-ValueStore.swift */; };
+		05570A4F2F93F2C400BB327F /* 10_Migration&Versioning.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05570A4E2F93F2BB00BB327F /* 10_Migration&Versioning.swift */; };
+		05570A512F93F35900BB327F /* 11_TestingPersistenceCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05570A502F93F35200BB327F /* 11_TestingPersistenceCode.swift */; };
+		05570A532F93F38100BB327F /* 12_PersistenceArchitecture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05570A522F93F37B00BB327F /* 12_PersistenceArchitecture.swift */; };
 		055885162F8424F6004779A1 /* TagBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055885152F8424F6004779A1 /* TagBadge.swift */; };
 		055885182F84251A004779A1 /* LessonRowCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055885172F842519004779A1 /* LessonRowCard.swift */; };
 		0558851A2F842530004779A1 /* SectionHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055885192F84252F004779A1 /* SectionHeader.swift */; };
@@ -459,6 +472,19 @@
 		055545672F7276D3006086F5 /* 7_fullScreenCover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 7_fullScreenCover.swift; sourceTree = "<group>"; };
 		055545692F727731006086F5 /* 8_programmaticDismiss.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 8_programmaticDismiss.swift; sourceTree = "<group>"; };
 		0555456B2F7277AB006086F5 /* 9_sheetLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 9_sheetLayout.swift; sourceTree = "<group>"; };
+		05570A3A2F93EE8000BB327F /* UserdefaultspersistenceTopic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserdefaultspersistenceTopic.swift; sourceTree = "<group>"; };
+		05570A3C2F93EEB400BB327F /* 1_UDFundamentals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 1_UDFundamentals.swift; sourceTree = "<group>"; };
+		05570A3E2F93EF5000BB327F /* 2_@AppStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "2_@AppStorage.swift"; sourceTree = "<group>"; };
+		05570A402F93EF8700BB327F /* 3_CodableTypesInUD.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 3_CodableTypesInUD.swift; sourceTree = "<group>"; };
+		05570A422F93F0EB00BB327F /* 4_CustomPropertyWrappers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 4_CustomPropertyWrappers.swift; sourceTree = "<group>"; };
+		05570A442F93F11C00BB327F /* 5_FileSystemPersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 5_FileSystemPersistence.swift; sourceTree = "<group>"; };
+		05570A462F93F17700BB327F /* 6_KeychainFundamentals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 6_KeychainFundamentals.swift; sourceTree = "<group>"; };
+		05570A482F93F1A300BB327F /* 7_AppGroups&Sharing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "7_AppGroups&Sharing.swift"; sourceTree = "<group>"; };
+		05570A4A2F93F22C00BB327F /* 9_@SceneStorage&StateRestore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "9_@SceneStorage&StateRestore.swift"; sourceTree = "<group>"; };
+		05570A4C2F93F26700BB327F /* 8_iCloudKey-ValueStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "8_iCloudKey-ValueStore.swift"; sourceTree = "<group>"; };
+		05570A4E2F93F2BB00BB327F /* 10_Migration&Versioning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "10_Migration&Versioning.swift"; sourceTree = "<group>"; };
+		05570A502F93F35200BB327F /* 11_TestingPersistenceCode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 11_TestingPersistenceCode.swift; sourceTree = "<group>"; };
+		05570A522F93F37B00BB327F /* 12_PersistenceArchitecture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 12_PersistenceArchitecture.swift; sourceTree = "<group>"; };
 		055885152F8424F6004779A1 /* TagBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagBadge.swift; sourceTree = "<group>"; };
 		055885172F842519004779A1 /* LessonRowCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonRowCard.swift; sourceTree = "<group>"; };
 		055885192F84252F004779A1 /* SectionHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionHeader.swift; sourceTree = "<group>"; };
@@ -885,6 +911,26 @@
 				0555456B2F7277AB006086F5 /* 9_sheetLayout.swift */,
 			);
 			path = BottomSheets;
+			sourceTree = "<group>";
+		};
+		05570A392F93EE7400BB327F /* Userdefaults */ = {
+			isa = PBXGroup;
+			children = (
+				05570A3A2F93EE8000BB327F /* UserdefaultspersistenceTopic.swift */,
+				05570A3C2F93EEB400BB327F /* 1_UDFundamentals.swift */,
+				05570A3E2F93EF5000BB327F /* 2_@AppStorage.swift */,
+				05570A402F93EF8700BB327F /* 3_CodableTypesInUD.swift */,
+				05570A422F93F0EB00BB327F /* 4_CustomPropertyWrappers.swift */,
+				05570A442F93F11C00BB327F /* 5_FileSystemPersistence.swift */,
+				05570A462F93F17700BB327F /* 6_KeychainFundamentals.swift */,
+				05570A482F93F1A300BB327F /* 7_AppGroups&Sharing.swift */,
+				05570A4C2F93F26700BB327F /* 8_iCloudKey-ValueStore.swift */,
+				05570A4A2F93F22C00BB327F /* 9_@SceneStorage&StateRestore.swift */,
+				05570A4E2F93F2BB00BB327F /* 10_Migration&Versioning.swift */,
+				05570A502F93F35200BB327F /* 11_TestingPersistenceCode.swift */,
+				05570A522F93F37B00BB327F /* 12_PersistenceArchitecture.swift */,
+			);
+			path = Userdefaults;
 			sourceTree = "<group>";
 		};
 		055DF1252F83D22E00A0268C /* Forms */ = {
@@ -1323,6 +1369,7 @@
 		C8B046B12DBE39FA0088D969 /* Topics */ = {
 			isa = PBXGroup;
 			children = (
+				05570A392F93EE7400BB327F /* Userdefaults */,
 				05D7DA5C2F8E059C009BF94A /* Tipkit */,
 				0535841A2F8E2E26000BD2C1 /* Swift Charts */,
 				05E507002F8AD04900817190 /* @Observable & @State */,
@@ -1445,6 +1492,7 @@
 				055DF1332F83D38C00A0268C /* 6_Validation.swift in Sources */,
 				05D7DA6C2F8E081D009BF94A /* 7_Testing&Debugging.swift in Sources */,
 				05C01A462F88B060008E0717 /* 4_Offset&Parallax.swift in Sources */,
+				05570A4F2F93F2C400BB327F /* 10_Migration&Versioning.swift in Sources */,
 				0551B6692F89617B0084A2CB /* 2_FocusState&Chain.swift in Sources */,
 				051499B02F715CFF00EE4E83 /* 5_variants.swift in Sources */,
 				051C4A7A2F7D15590003C63A /* 3_binding.swift in Sources */,
@@ -1461,6 +1509,7 @@
 				05C490732F8BF727003EAD0B /* 12_Custom@AttributeTypes.swift in Sources */,
 				059A0EC52F86EAAD002325BA /* 8_ScrollModifiers.swift in Sources */,
 				059D826B2F8B94330078221B /* 7_CloudKit&Sync.swift in Sources */,
+				05570A412F93EF8E00BB327F /* 3_CodableTypesInUD.swift in Sources */,
 				05685BC02F6AB6B9004643FF /* 1_keyboardtypes.swift in Sources */,
 				05351D652F85775C00E291E8 /* ColorsGradientsTopic.swift in Sources */,
 				05E5070A2F8AD19600817190 /* 4_Fine-GrainedObservation.swift in Sources */,
@@ -1560,6 +1609,7 @@
 				0572B0D42F8ABB4E0037331F /* 2_ExplicitVsImplicit.swift in Sources */,
 				058C47AF2F8438B800B95325 /* 5_AsyncImageBasics.swift in Sources */,
 				05235D902F7FDF0B0002614B /* diagram+Helper.swift in Sources */,
+				05570A512F93F35900BB327F /* 11_TestingPersistenceCode.swift in Sources */,
 				0558851C2F842548004779A1 /* StepRow.swift in Sources */,
 				059A0EB52F86E8FB002325BA /* ScrollviewsTopic.swift in Sources */,
 				051C4A882F7D17400003C63A /* 8_multipleSources.swift in Sources */,
@@ -1568,6 +1618,7 @@
 				05C01A4E2F88B261008E0717 /* 8_CustomLayoutProtocol.swift in Sources */,
 				055885202F842587004779A1 /* VisualCard.swift in Sources */,
 				05AB11E02F8A160900C6A5C4 /* 8_ControlsComposition.swift in Sources */,
+				05570A472F93F17C00BB327F /* 6_KeychainFundamentals.swift in Sources */,
 				0551B6672F89611E0084A2CB /* 1_TextFieldBasics.swift in Sources */,
 				055DF1352F83D3E500A0268C /* 8_SettingsUI.swift in Sources */,
 				0572B0D62F8ABB740037331F /* 3_Transitions.swift in Sources */,
@@ -1575,6 +1626,7 @@
 				05E507102F8AD2BD00817190 /* 7_OldvsNew.swift in Sources */,
 				0504643E2F8A69EB0092A145 /* TabviewBarsTopic.swift in Sources */,
 				0535842A2F8E2FDD000BD2C1 /* 7_ChartAnnotations.swift in Sources */,
+				05570A4B2F93F23400BB327F /* 9_@SceneStorage&StateRestore.swift in Sources */,
 				058C47B52F8439DE00B95325 /* 8_CustomImageLoader.swift in Sources */,
 				05685BAF2F6AAF00004643FF /* Protocol.swift in Sources */,
 				0551B6732F8962D30084A2CB /* 7_CustomTextFieldStyles.swift in Sources */,
@@ -1604,6 +1656,7 @@
 				05685BC82F6AB771004643FF /* 5_KeyboardToolbar.swift in Sources */,
 				05A69F962F86244B004663AD /* 5_ConditionalModifiers.swift in Sources */,
 				056375422F71C12C001E7148 /* 2_buttonStyles.swift in Sources */,
+				05570A3F2F93EF6000BB327F /* 2_@AppStorage.swift in Sources */,
 				C80B1C362C6646FA002ED295 /* SwiftUI_TopicsApp.swift in Sources */,
 				056375482F71C21D001E7148 /* 5_toggleButton.swift in Sources */,
 				051FDFBA2F47324A0013F19E /* Color+Hex.swift in Sources */,
@@ -1613,6 +1666,7 @@
 				05ADDCC22F83BEEA001F2DA9 /* GesturesTopic.swift in Sources */,
 				05D7DA662F8E06F0009BF94A /* 4_DisplayRules.swift in Sources */,
 				05A7F9922F8D6B5400FF7A67 /* 5_@AppStorage&@SceneStorage.swift in Sources */,
+				05570A3D2F93EEBC00BB327F /* 1_UDFundamentals.swift in Sources */,
 				051FABC32F83F91F00AE69D6 /* EmptyLessonsView.swift in Sources */,
 				05A69F922F8623BC004663AD /* 3_CustomViewModifier.swift in Sources */,
 				05ADDCC32F83BEEA001F2DA9 /* 2_Long.swift in Sources */,
@@ -1662,6 +1716,7 @@
 				05B1497F2F7F8C3D00F00B04 /* 5_navigationBar.swift in Sources */,
 				054C16EF2F90CECB000FD39F /* FilterChip.swift in Sources */,
 				051C4A862F7D171C0003C63A /* 7_stateObjectVSObservedObject.swift in Sources */,
+				05570A432F93F0F100BB327F /* 4_CustomPropertyWrappers.swift in Sources */,
 				0551B6652F8960FB0084A2CB /* TextFieldDeepDiveTopic.swift in Sources */,
 				05685BC42F6AB71C004643FF /* 3_keyboardavoidance.swift in Sources */,
 				05C4907B2F8BF84A003EAD0B /* 16_RWArchitecture.swift in Sources */,
@@ -1699,6 +1754,7 @@
 				05685B9E2F6A8F9D004643FF /* 3_RaceCondition.swift in Sources */,
 				059A0EBF2F86EA1E002325BA /* 5_ScrollOffset.swift in Sources */,
 				055DF1312F83D36B00A0268C /* 5_DatePicker&ColorPicker.swift in Sources */,
+				05570A452F93F12500BB327F /* 5_FileSystemPersistence.swift in Sources */,
 				05FBC4AB2F87A6130033F0C3 /* AlertsSheetsTopic.swift in Sources */,
 				05685BBE2F6AB68A004643FF /* KeyboardTopic.swift in Sources */,
 				05B149892F7F931D00F00B04 /* 2_typedNav.swift in Sources */,
@@ -1713,7 +1769,9 @@
 				05AB11D62F8A139000C6A5C4 /* 3_PickerDeepDive.swift in Sources */,
 				05317A612F86E41400B409CC /* 6_PinnedHeaders.swift in Sources */,
 				0551B66F2F89623D0084A2CB /* 5_SecureField.swift in Sources */,
+				05570A532F93F38100BB327F /* 12_PersistenceArchitecture.swift in Sources */,
 				05351D672F85778D00E291E8 /* 1_ColorSystem.swift in Sources */,
+				05570A3B2F93EE8A00BB327F /* UserdefaultspersistenceTopic.swift in Sources */,
 				054ED8D62F7119D4003BA047 /* 4_weightscale.swift in Sources */,
 				051C4A752F7D14420003C63A /* 1_stateBasics.swift in Sources */,
 				05685B9F2F6A8F9D004643FF /* 4_Actor.swift in Sources */,
@@ -1763,7 +1821,9 @@
 				05E507042F8AD09900817190 /* 1_@StateFundamentals.swift in Sources */,
 				053584262F8E2F3F000BD2C1 /* 5_Point&ScatterCharts.swift in Sources */,
 				05AED1212F80E75700E3C2BE /* 7_RowCustomization.swift in Sources */,
+				05570A492F93F1AD00BB327F /* 7_AppGroups&Sharing.swift in Sources */,
 				058836652F82CF660041B682 /* 7_ViewThatFits.swift in Sources */,
+				05570A4D2F93F26C00BB327F /* 8_iCloudKey-ValueStore.swift in Sources */,
 				05D7DA682F8E071C009BF94A /* 5_Events&Parameters.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
