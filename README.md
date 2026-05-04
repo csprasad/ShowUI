@@ -25,7 +25,7 @@ ShowUI is an interactive learning app for iOS developers. Every concept has its 
 
 ## What's inside
 
-57 lessons across 7 topics. Every one built to be felt, not just read.
+282 lessons across 33 topics. Every one built to be felt, not just read.
 
 | Topic | Lessons | Highlights |
 |---|:---:|---|
@@ -61,6 +61,8 @@ ShowUI is an interactive learning app for iOS developers. Every concept has its 
 | **TabView & Tab Bars** | 8 | Tab navigation, paging, badges, customisation and sidebar on iPad |
 | **TipKit** | 8 | Feature tips, onboarding popovers, inline cards, rules, events and testing |
 | **ViewModifiers** | 8 | Custom modifiers, modifier order, conditional styling and reuse |
+| **UserDefaults & Persistence** | 12 | UserDefaults, @AppStorage, Codable, file system, Keychain, property wrappers and migration |
+
 
 ## Lesson Structure
 
