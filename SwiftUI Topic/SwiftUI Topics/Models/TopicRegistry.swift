@@ -88,6 +88,9 @@ struct TopicRegistry {
         // --- V ---
         ViewModifiersTopic(),
         
+        // --- U ---
+        UserDefaultsPersistenceTopic(),
+        
         // 💡 Rule: Always keep a trailing comma on the last item to prevent diff-noise.
     ]
     
