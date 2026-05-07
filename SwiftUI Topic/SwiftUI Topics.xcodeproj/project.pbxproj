@@ -64,6 +64,8 @@
 		05317A612F86E41400B409CC /* 6_PinnedHeaders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05317A602F86E40F00B409CC /* 6_PinnedHeaders.swift */; };
 		05317A632F86E43500B409CC /* 7_MixedLayouts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05317A622F86E43000B409CC /* 7_MixedLayouts.swift */; };
 		05317A652F86E47A00B409CC /* 8_Performance&Patterns.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05317A642F86E47600B409CC /* 8_Performance&Patterns.swift */; };
+		0533A0622F9B917B003BCA73 /* Lesson.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0533A0612F9B917A003BCA73 /* Lesson.swift */; };
+		0533A0652F9B97F2003BCA73 /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0533A0642F9B97F1003BCA73 /* AppColors.swift */; };
 		05351D652F85775C00E291E8 /* ColorsGradientsTopic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05351D642F85775A00E291E8 /* ColorsGradientsTopic.swift */; };
 		05351D672F85778D00E291E8 /* 1_ColorSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05351D662F85778700E291E8 /* 1_ColorSystem.swift */; };
 		05351D692F8577D200E291E8 /* 2_LinearGradient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05351D682F8577CE00E291E8 /* 2_LinearGradient.swift */; };
@@ -423,6 +425,8 @@
 		05317A602F86E40F00B409CC /* 6_PinnedHeaders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 6_PinnedHeaders.swift; sourceTree = "<group>"; };
 		05317A622F86E43000B409CC /* 7_MixedLayouts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 7_MixedLayouts.swift; sourceTree = "<group>"; };
 		05317A642F86E47600B409CC /* 8_Performance&Patterns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "8_Performance&Patterns.swift"; sourceTree = "<group>"; };
+		0533A0612F9B917A003BCA73 /* Lesson.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lesson.swift; sourceTree = "<group>"; };
+		0533A0642F9B97F1003BCA73 /* AppColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColors.swift; sourceTree = "<group>"; };
 		05351D642F85775A00E291E8 /* ColorsGradientsTopic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorsGradientsTopic.swift; sourceTree = "<group>"; };
 		05351D662F85778700E291E8 /* 1_ColorSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 1_ColorSystem.swift; sourceTree = "<group>"; };
 		05351D682F8577CE00E291E8 /* 2_LinearGradient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 2_LinearGradient.swift; sourceTree = "<group>"; };
@@ -838,6 +842,14 @@
 			path = Grids;
 			sourceTree = "<group>";
 		};
+		0533A0632F9B97E3003BCA73 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				0533A0642F9B97F1003BCA73 /* AppColors.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
 		05351D632F85774A00E291E8 /* Colors & Gradients */ = {
 			isa = PBXGroup;
 			children = (
@@ -998,6 +1010,7 @@
 		05685B8D2F6A8F60004643FF /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				0533A0612F9B917A003BCA73 /* Lesson.swift */,
 				05685BB02F6AAF19004643FF /* TopicRegistry.swift */,
 				05685BAE2F6AAEFB004643FF /* Protocol.swift */,
 			);
@@ -1383,13 +1396,15 @@
 		C80B1C342C6646FA002ED295 /* SwiftUI Topics */ = {
 			isa = PBXGroup;
 			children = (
-				053B9FB42F86CFF20032F0C6 /* SwiftUI-Topics-Info.plist */,
+				0533A0632F9B97E3003BCA73 /* DesignSystem */,
 				051695FC2EE0A5A50017DCC8 /* App */,
-				05685B8D2F6A8F60004643FF /* Models */,
-				C80B1C432C664725002ED295 /* Views */,
 				051FDFB82F4732330013F19E /* Extensions */,
-				C8B046B22DBE3A330088D969 /* Resource */,
+				05685B8D2F6A8F60004643FF /* Models */,
 				C80B1C3B2C6646FE002ED295 /* Preview Content */,
+				C8B046B22DBE3A330088D969 /* Resource */,
+				053B9FB42F86CFF20032F0C6 /* SwiftUI-Topics-Info.plist */,
+				C8B046B12DBE39FA0088D969 /* Topics */,
+				C80B1C432C664725002ED295 /* Views */,
 			);
 			path = "SwiftUI Topics";
 			sourceTree = "<group>";
@@ -1407,7 +1422,6 @@
 			children = (
 				05685BAC2F6AACC9004643FF /* MainViews */,
 				05685BAD2F6AACE6004643FF /* Components */,
-				C8B046B12DBE39FA0088D969 /* Topics */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -1560,6 +1574,7 @@
 				05570A412F93EF8E00BB327F /* 3_CodableTypesInUD.swift in Sources */,
 				05685BC02F6AB6B9004643FF /* 1_keyboardtypes.swift in Sources */,
 				05351D652F85775C00E291E8 /* ColorsGradientsTopic.swift in Sources */,
+				0533A0622F9B917B003BCA73 /* Lesson.swift in Sources */,
 				05E5070A2F8AD19600817190 /* 4_Fine-GrainedObservation.swift in Sources */,
 				0563754E2F71C2E2001E7148 /* 8_buttonTappableAreas.swift in Sources */,
 				056375402F71C0ED001E7148 /* 1_buttonBasics.swift in Sources */,
@@ -1867,6 +1882,7 @@
 				05685BA32F6A8F9D004643FF /* LessonDetailView.swift in Sources */,
 				05D8243F2F6B3C7700A81A2F /* 7_TextMask.swift in Sources */,
 				0504644C2F8A6C580092A145 /* 7_iPadSidebar.swift in Sources */,
+				0533A0652F9B97F2003BCA73 /* AppColors.swift in Sources */,
 				05A7F98C2F8D6AA900FF7A67 /* 2_CustomEnvironmentKey.swift in Sources */,
 				0546F0CA2F817C4E0062C81B /* 2_TextFormatting.swift in Sources */,
 				051191962F6FEA960089F2FF /* 15_Transaction.swift in Sources */,
