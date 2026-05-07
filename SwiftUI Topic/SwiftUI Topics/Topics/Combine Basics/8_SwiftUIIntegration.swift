@@ -31,7 +31,7 @@ struct CBSwiftUIVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("SwiftUI integration", systemImage: "iphone.gen3")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 tabSelector(demos: demos, selected: $selectedDemo)
 
@@ -49,13 +49,13 @@ struct CBSwiftUIVisual: View {
             // @Published simulation
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 6) {
-                    Image(systemName: "at").foregroundStyle(Color.paletteOrange)
-                    Text("@Published - automatic publisher for properties").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.paletteOrange)
+                    Image(systemName: "at").foregroundStyle(Color.appOrange)
+                    Text("@Published - automatic publisher for properties").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.appOrange)
                 }
                 HStack(spacing: 8) {
                     Stepper(value: $publishedValue, in: 0...100) {
                         Text("@Published var count = \(publishedValue)")
-                            .font(.system(size: 12, design: .monospaced)).foregroundStyle(Color.paletteOrange)
+                            .font(.system(size: 12, design: .monospaced)).foregroundStyle(Color.appOrange)
                     }
                     .onChange(of: publishedValue) { _, v in
                         withAnimation { sinkLog.insert("→ sink received: \(v)", at: 0) }
@@ -71,23 +71,23 @@ struct CBSwiftUIVisual: View {
                 .frame(maxWidth: .infinity, minHeight: 36, alignment: .topLeading)
                 .padding(7).background(Color(.systemFill)).clipShape(RoundedRectangle(cornerRadius: 7))
 
-                PlainCodeBlock(fgColor: Color.paletteOrange, bgColor: Color.paletteOrangeLight, code: "class MyViewModel: ObservableObject {\n    @Published var count = 0  // auto-synthesises publisher\n}\n// Use:\nviewModel.$count  // Publisher<Int, Never>\n    .sink { value in print(value) }\n    .store(in: &cancellables)")
+                PlainCodeBlock(fgColor: Color.appOrange, bgColor: Color.appOrangeLight, code: "class MyViewModel: ObservableObject {\n    @Published var count = 0  // auto-synthesises publisher\n}\n// Use:\nviewModel.$count  // Publisher<Int, Never>\n    .sink { value in print(value) }\n    .store(in: &cancellables)")
             }
-            .padding(8).background(Color.paletteOrangeLight.opacity(0.5)).clipShape(RoundedRectangle(cornerRadius: 8))
+            .padding(8).background(Color.appOrangeLight.opacity(0.5)).clipShape(RoundedRectangle(cornerRadius: 8))
 
             // ObservableObject
-            PlainCodeBlock(fgColor: Color.paletteOrange, bgColor: Color.paletteOrangeLight, code: "class Store: ObservableObject {\n    @Published var items: [Item] = []\n    @Published var isLoading = false\n\n    // objectWillChange fires before ANY @Published changes\n    func load() {\n        isLoading = true\n        api.items()\n            .receive(on: RunLoop.main)\n            .sink(\n                receiveCompletion: { _ in self.isLoading = false },\n                receiveValue: { self.items = $0 }\n            )\n            .store(in: &cancellables)\n    }\n}")
+            PlainCodeBlock(fgColor: Color.appOrange, bgColor: Color.appOrangeLight, code: "class Store: ObservableObject {\n    @Published var items: [Item] = []\n    @Published var isLoading = false\n\n    // objectWillChange fires before ANY @Published changes\n    func load() {\n        isLoading = true\n        api.items()\n            .receive(on: RunLoop.main)\n            .sink(\n                receiveCompletion: { _ in self.isLoading = false },\n                receiveValue: { self.items = $0 }\n            )\n            .store(in: &cancellables)\n    }\n}")
         }
     }
 
     var assignToView: some View {
         VStack(spacing: 8) {
-            Text("assign(to:on:) vs assign(to:) - two variants").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.paletteOrange)
+            Text("assign(to:on:) vs assign(to:) - two variants").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.appOrange)
 
             VStack(spacing: 6) {
                 assignVariantRow(
                     title: "assign(to: \\.text, on: self)",
-                    color: .paletteOrange,
+                    color: .appOrange,
                     desc: "Old API - strong reference to self. Can cause retain cycles! Use [weak self] in closures instead.",
                     warning: true
                 )
@@ -99,7 +99,7 @@ struct CBSwiftUIVisual: View {
                 )
             }
 
-            PlainCodeBlock(fgColor: Color.paletteOrange, bgColor: Color.paletteOrangeLight, code: """
+            PlainCodeBlock(fgColor: Color.appOrange, bgColor: Color.appOrangeLight, code: """
 // Old: retain cycle risk
 publisher
     .assign(to: \\.title, on: self)  // strong ref to self
@@ -129,8 +129,8 @@ class ViewModel: ObservableObject {
         VStack(spacing: 8) {
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 6) {
-                    Image(systemName: "timer").foregroundStyle(Color.paletteOrange)
-                    Text("onReceive - attach publisher to a SwiftUI view").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.paletteOrange)
+                    Image(systemName: "timer").foregroundStyle(Color.appOrange)
+                    Text("onReceive - attach publisher to a SwiftUI view").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.appOrange)
                 }
                 Text("Attaches a publisher subscription to the view's lifetime. Auto-cancels when the view disappears.").font(.system(size: 10)).foregroundStyle(.secondary)
 
@@ -138,7 +138,7 @@ class ViewModel: ObservableObject {
                 HStack(spacing: 10) {
                     Text("\(timerCount)")
                         .font(.system(size: 36, weight: .bold, design: .monospaced))
-                        .foregroundStyle(timerRunning ? Color.paletteOrange : Color(.systemGray3))
+                        .foregroundStyle(timerRunning ? Color.appOrange : Color(.systemGray3))
                         .frame(width: 60)
                         .contentTransition(.numericText()).animation(.spring(duration: 0.2), value: timerCount)
 
@@ -155,7 +155,7 @@ class ViewModel: ObservableObject {
                         }
                         .font(.system(size: 12, weight: .semibold)).foregroundStyle(.white)
                         .frame(maxWidth: .infinity).padding(.vertical, 8)
-                        .background(timerRunning ? Color.animCoral : Color.paletteOrange)
+                        .background(timerRunning ? Color.animCoral : Color.appOrange)
                         .clipShape(RoundedRectangle(cornerRadius: 8))
                         .buttonStyle(PressableButtonStyle())
 
@@ -163,17 +163,17 @@ class ViewModel: ObservableObject {
                             timerCancellable?.cancel(); timerCancellable = nil
                             withAnimation { timerCount = 0; timerRunning = false }
                         }
-                        .font(.system(size: 11)).foregroundStyle(Color.paletteOrange)
+                        .font(.system(size: 11)).foregroundStyle(Color.appOrange)
                         .frame(maxWidth: .infinity).padding(.vertical, 6)
-                        .background(Color.paletteOrangeLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .background(Color.appOrangeLight).clipShape(RoundedRectangle(cornerRadius: 8))
                         .buttonStyle(PressableButtonStyle())
                     }
                 }
                 .padding(10).background(Color(.systemFill)).clipShape(RoundedRectangle(cornerRadius: 10))
             }
-            .padding(8).background(Color.paletteOrangeLight.opacity(0.5)).clipShape(RoundedRectangle(cornerRadius: 8))
+            .padding(8).background(Color.appOrangeLight.opacity(0.5)).clipShape(RoundedRectangle(cornerRadius: 8))
 
-            PlainCodeBlock(fgColor: Color.paletteOrange, bgColor: Color.paletteOrangeLight, code: "struct CountdownView: View {\n    @State private var seconds = 60\n\n    var body: some View {\n        Text(\"\\(seconds)\")\n            .onReceive(\n                Timer.publish(every: 1, on: .main, in: .common)\n                    .autoconnect()\n            ) { _ in\n                seconds -= 1\n            }\n    }\n}")
+            PlainCodeBlock(fgColor: Color.appOrange, bgColor: Color.appOrangeLight, code: "struct CountdownView: View {\n    @State private var seconds = 60\n\n    var body: some View {\n        Text(\"\\(seconds)\")\n            .onReceive(\n                Timer.publish(every: 1, on: .main, in: .common)\n                    .autoconnect()\n            ) { _ in\n                seconds -= 1\n            }\n    }\n}")
         }
     }
 
@@ -197,9 +197,9 @@ class ViewModel: ObservableObject {
                 } label: {
                     Text(demos[i])
                         .font(.system(size: 11, weight: selected.wrappedValue == i ? .semibold : .regular))
-                        .foregroundStyle(selected.wrappedValue == i ? Color.paletteOrange : .secondary)
+                        .foregroundStyle(selected.wrappedValue == i ? Color.appOrange : .secondary)
                         .frame(maxWidth: .infinity).padding(.vertical, 7)
-                        .background(selected.wrappedValue == i ? Color.paletteOrangeLight : Color(.systemFill))
+                        .background(selected.wrappedValue == i ? Color.appOrangeLight : Color(.systemFill))
                         .clipShape(RoundedRectangle(cornerRadius: 8))
                 }
                 .buttonStyle(PressableButtonStyle())
@@ -216,12 +216,12 @@ struct CBSwiftUIExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "@Published var x - synthesises objectWillChange.send() before mutations. View re-renders when any @Published changes.", color: .paletteOrange)
-                StepRow(number: 2, text: "viewModel.$property - access the Publisher<T, Never> for any @Published property.", color: .paletteOrange)
-                StepRow(number: 3, text: ".assign(to: &$property) - bind pipeline output to a @Published property. No retain cycle, no AnyCancellable.", color: .paletteOrange)
-                StepRow(number: 4, text: ".assign(to: \\.property, on: object) - older API, creates strong reference. Use [weak self] in closures to break cycles.", color: .paletteOrange)
-                StepRow(number: 5, text: ".onReceive(publisher) { value in } - view modifier that subscribes for the view's lifetime. Auto-cancels on disappear.", color: .paletteOrange)
-                StepRow(number: 6, text: "Prefer @Observable + AsyncStream in new code (iOS 17+). Use ObservableObject+Combine for iOS 14-16 targets.", color: .paletteOrange)
+                StepRow(number: 1, text: "@Published var x - synthesises objectWillChange.send() before mutations. View re-renders when any @Published changes.", color: .appOrange)
+                StepRow(number: 2, text: "viewModel.$property - access the Publisher<T, Never> for any @Published property.", color: .appOrange)
+                StepRow(number: 3, text: ".assign(to: &$property) - bind pipeline output to a @Published property. No retain cycle, no AnyCancellable.", color: .appOrange)
+                StepRow(number: 4, text: ".assign(to: \\.property, on: object) - older API, creates strong reference. Use [weak self] in closures to break cycles.", color: .appOrange)
+                StepRow(number: 5, text: ".onReceive(publisher) { value in } - view modifier that subscribes for the view's lifetime. Auto-cancels on disappear.", color: .appOrange)
+                StepRow(number: 6, text: "Prefer @Observable + AsyncStream in new code (iOS 17+). Use ObservableObject+Combine for iOS 14-16 targets.", color: .appOrange)
             }
 
             CodeBlock(code: """

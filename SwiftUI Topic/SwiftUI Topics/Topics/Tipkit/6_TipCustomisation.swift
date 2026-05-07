@@ -24,7 +24,7 @@ struct TKCustomisationVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Tip customisation", systemImage: "paintbrush.pointed.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteAmber)
+                    .foregroundStyle(Color.appWarning)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -33,9 +33,9 @@ struct TKCustomisationVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteAmber : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appWarning : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteAmberLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appWarningLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -71,10 +71,10 @@ struct TKCustomisationVisual: View {
                         // Full tip
                         if showCustom3 {
                             customCard(
-                                icon: "arrow.up.circle.fill", iconColor: .paletteAmber,
+                                icon: "arrow.up.circle.fill", iconColor: .appWarning,
                                 title: "Full tip with actions",
                                 message: "This tip shows all elements: icon, title, message, and action buttons.",
-                                actions: [("Learn more", .paletteAmber), ("Dismiss", .secondary)]
+                                actions: [("Learn more", .appWarning), ("Dismiss", .secondary)]
                             )
                             .transition(.opacity.combined(with: .move(edge: .top)))
                         }
@@ -92,7 +92,7 @@ struct TKCustomisationVisual: View {
                 case 1:
                     // Custom actions
                     VStack(spacing: 8) {
-                        PlainCodeBlock(fgColor: Color.paletteAmber, bgColor: Color.paletteAmberLight, code: """
+                        PlainCodeBlock(fgColor: Color.appWarning, bgColor: Color.appWarningLight, code: """
 struct ProTip: Tip {
     var title: Text { Text("Unlock Pro features") }
     var message: Text? {
@@ -132,7 +132,7 @@ struct ProTip: Tip {
                 default:
                     // TipViewStyle
                     VStack(spacing: 8) {
-                        PlainCodeBlock(fgColor: Color.paletteAmber, bgColor: Color.paletteAmberLight, code: """
+                        PlainCodeBlock(fgColor: Color.appWarning, bgColor: Color.appWarningLight, code: """
 // Custom TipViewStyle
 struct CompactTipStyle: TipViewStyle {
     func makeBody(configuration: Configuration) -> some View {
@@ -183,9 +183,9 @@ TipView(myTip)
                             Image(systemName: "xmark").font(.system(size: 11)).foregroundStyle(.secondary)
                         }
                         .padding(12)
-                        .background(Color.paletteAmberLight)
+                        .background(Color.appWarningLight)
                         .clipShape(RoundedRectangle(cornerRadius: 10))
-                        .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.paletteAmber.opacity(0.3), lineWidth: 1))
+                        .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.appWarning.opacity(0.3), lineWidth: 1))
                     }
                 }
             }
@@ -221,7 +221,7 @@ TipView(myTip)
     func smallTipButton() -> some View {
         self.font(.system(size: 12, weight: .semibold)).foregroundStyle(.white)
             .frame(maxWidth: .infinity).padding(.vertical, 8)
-            .background(Color.paletteAmber).clipShape(RoundedRectangle(cornerRadius: 8))
+            .background(Color.appWarning).clipShape(RoundedRectangle(cornerRadius: 8))
             .buttonStyle(PressableButtonStyle())
     }
 }
@@ -234,12 +234,12 @@ struct TKCustomisationExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "image, title, message - all computed properties returning Image? and Text.", color: .paletteAmber)
-                StepRow(number: 2, text: "var actions: [Action] - array of buttons shown at the bottom of the tip.", color: .paletteAmber)
-                StepRow(number: 3, text: "Action(id:title:) - action with a stable ID for handling taps.", color: .paletteAmber)
-                StepRow(number: 4, text: "struct MyStyle: TipViewStyle { func makeBody(configuration:) } - full layout control.", color: .paletteAmber)
-                StepRow(number: 5, text: "configuration.title / .message / .image - access tip content in custom style.", color: .paletteAmber)
-                StepRow(number: 6, text: "configuration.tip.invalidate(reason: .tipClosed) - dismiss from custom style.", color: .paletteAmber)
+                StepRow(number: 1, text: "image, title, message - all computed properties returning Image? and Text.", color: .appWarning)
+                StepRow(number: 2, text: "var actions: [Action] - array of buttons shown at the bottom of the tip.", color: .appWarning)
+                StepRow(number: 3, text: "Action(id:title:) - action with a stable ID for handling taps.", color: .appWarning)
+                StepRow(number: 4, text: "struct MyStyle: TipViewStyle { func makeBody(configuration:) } - full layout control.", color: .appWarning)
+                StepRow(number: 5, text: "configuration.title / .message / .image - access tip content in custom style.", color: .appWarning)
+                StepRow(number: 6, text: "configuration.tip.invalidate(reason: .tipClosed) - dismiss from custom style.", color: .appWarning)
             }
 
             CodeBlock(code: """
@@ -286,7 +286,7 @@ private extension View {
     func smallTipButton() -> some View {
         self.font(.system(size: 12, weight: .semibold)).foregroundStyle(.white)
             .frame(maxWidth: .infinity).padding(.vertical, 8)
-            .background(Color.paletteAmber).clipShape(RoundedRectangle(cornerRadius: 8))
+            .background(Color.appWarning).clipShape(RoundedRectangle(cornerRadius: 8))
             .buttonStyle(PressableButtonStyle())
     }
 }

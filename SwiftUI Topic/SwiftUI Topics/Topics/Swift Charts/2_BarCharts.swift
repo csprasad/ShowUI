@@ -27,7 +27,7 @@ struct SCBarChartsVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Bar charts", systemImage: "chart.bar.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteBlue)
+                    .foregroundStyle(Color.appBlue)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -36,9 +36,9 @@ struct SCBarChartsVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteBlue : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appBlue : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteBlueLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appBlueLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -50,7 +50,7 @@ struct SCBarChartsVisual: View {
                     // Basic bar with orientation toggle
                     VStack(spacing: 8) {
                         HStack(spacing: 8) {
-                            Toggle(isHorizontal ? "Horizontal Chart" : "Verticle Chart", isOn: $isHorizontal.animation(.spring(response: 0.4))).tint(.paletteBlue).font(.system(size: 13, weight: .bold))
+                            Toggle(isHorizontal ? "Horizontal Chart" : "Verticle Chart", isOn: $isHorizontal.animation(.spring(response: 0.4))).tint(.appBlue).font(.system(size: 13, weight: .bold))
                         }
 
                         if isHorizontal {
@@ -59,7 +59,7 @@ struct SCBarChartsVisual: View {
                                     x: .value("Revenue", d.revenue),
                                     y: .value("Month", d.month)
                                 )
-                                .foregroundStyle(Color.paletteBlue.gradient)
+                                .foregroundStyle(Color.appBlue.gradient)
                                 .cornerRadius(4)
                             }
                             .frame(height: 160)
@@ -72,7 +72,7 @@ struct SCBarChartsVisual: View {
                                     x: .value("Month", d.month),
                                     y: .value("Revenue", d.revenue)
                                 )
-                                .foregroundStyle(Color.paletteBlue.gradient)
+                                .foregroundStyle(Color.appBlue.gradient)
                                 .cornerRadius(4)
                             }
                             .frame(height: 160)
@@ -99,7 +99,7 @@ struct SCBarChartsVisual: View {
                             }
                             .font(.system(size: 12, weight: .semibold)).foregroundStyle(.white)
                             .padding(.horizontal, 14).padding(.vertical, 7)
-                            .background(Color.paletteBlue).clipShape(Capsule())
+                            .background(Color.appBlue).clipShape(Capsule())
                             .buttonStyle(PressableButtonStyle())
                             Spacer()
                         }
@@ -114,7 +114,7 @@ struct SCBarChartsVisual: View {
                             .cornerRadius(3)
                         }
                         .chartForegroundStyleScale([
-                            "iOS":     Color.paletteBlue,
+                            "iOS":     Color.appBlue,
                             "Android": Color(hex: "#0F766E"),
                         ])
                         .chartLegend(position: .bottom, alignment: .leading)
@@ -129,12 +129,12 @@ struct SCBarChartsVisual: View {
                             x: .value("Month",   d.month),
                             y: .value("Revenue", d.revenue)
                         )
-                        .foregroundStyle(Color.paletteBlue.gradient)
+                        .foregroundStyle(Color.appBlue.gradient)
                         .cornerRadius(4)
                         .annotation(position: .top, alignment: .center) {
                             Text("\(Int(d.revenue))")
                                 .font(.system(size: 9, weight: .semibold))
-                                .foregroundStyle(Color.paletteBlue)
+                                .foregroundStyle(Color.appBlue)
                         }
                     }
                     .frame(height: 180)
@@ -156,12 +156,12 @@ struct SCBarChartsExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "BarMark(x: .value(), y: .value()) - vertical bars. Swap axes for horizontal.", color: .paletteBlue)
-                StepRow(number: 2, text: ".cornerRadius(n) - rounds the bar caps. Only works on the mark.", color: .paletteBlue)
-                StepRow(number: 3, text: ".foregroundStyle(by: .value(\"Series\", item.series)) - colour by category for grouped/stacked.", color: .paletteBlue)
-                StepRow(number: 4, text: "stacking: .standard - stacks bars. stacking: .unstacked - side by side (grouped).", color: .paletteBlue)
-                StepRow(number: 5, text: ".annotation(position: .top) { Text(value) } - label above each bar.", color: .paletteBlue)
-                StepRow(number: 6, text: ".chartForegroundStyleScale([\"A\": .blue, \"B\": .green]) - explicit series colours.", color: .paletteBlue)
+                StepRow(number: 1, text: "BarMark(x: .value(), y: .value()) - vertical bars. Swap axes for horizontal.", color: .appBlue)
+                StepRow(number: 2, text: ".cornerRadius(n) - rounds the bar caps. Only works on the mark.", color: .appBlue)
+                StepRow(number: 3, text: ".foregroundStyle(by: .value(\"Series\", item.series)) - colour by category for grouped/stacked.", color: .appBlue)
+                StepRow(number: 4, text: "stacking: .standard - stacks bars. stacking: .unstacked - side by side (grouped).", color: .appBlue)
+                StepRow(number: 5, text: ".annotation(position: .top) { Text(value) } - label above each bar.", color: .appBlue)
+                StepRow(number: 6, text: ".chartForegroundStyleScale([\"A\": .blue, \"B\": .green]) - explicit series colours.", color: .appBlue)
             }
 
             CodeBlock(code: """

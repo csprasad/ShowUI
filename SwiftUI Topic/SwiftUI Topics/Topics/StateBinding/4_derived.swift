@@ -41,7 +41,7 @@ struct DerivedStateVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Derived state", systemImage: "function")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.sbOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 // Shopping list with search
                 VStack(alignment: .leading, spacing: 8) {
@@ -66,7 +66,7 @@ struct DerivedStateVisual: View {
                     ForEach(filteredItems, id: \.self) { item in
                         HStack(spacing: 8) {
                             Image(systemName: "checkmark.circle")
-                                .foregroundStyle(Color.sbOrange).font(.system(size: 14))
+                                .foregroundStyle(Color.appOrange).font(.system(size: 14))
                             Text(item).font(.system(size: 13))
                             Spacer()
                         }
@@ -90,7 +90,7 @@ struct DerivedStateVisual: View {
                         } label: {
                             Image(systemName: "plus.circle.fill")
                                 .font(.system(size: 24))
-                                .foregroundStyle(!newItem.isEmpty ? Color.sbOrange : Color(.systemGray4))
+                                .foregroundStyle(!newItem.isEmpty ? Color.appOrange : Color(.systemGray4))
                         }
                         .buttonStyle(PressableButtonStyle())
                         .disabled(newItem.isEmpty)
@@ -108,9 +108,9 @@ struct DerivedStateVisual: View {
                     HStack(spacing: 10) {
                         Text("\(Int(temperature))°C")
                             .font(.system(size: 20, weight: .bold, design: .monospaced))
-                            .foregroundStyle(Color.sbOrange)
+                            .foregroundStyle(Color.appOrange)
                             .frame(width: 60)
-                        Slider(value: $temperature, in: -9...40, step: 1).tint(.sbOrange)
+                        Slider(value: $temperature, in: -9...40, step: 1).tint(.appOrange)
                     }
                     Text(temperatureLabel)
                         .font(.system(size: 15, weight: .semibold))
@@ -137,10 +137,10 @@ struct DerivedStateExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "If you can write 'var x: T { ... }' using only other @State values, do that instead of adding @State var x.", color: .sbOrange)
-                StepRow(number: 2, text: "Derived values are always in sync - they recompute from scratch each render, so they can never be stale.", color: .sbOrange)
-                StepRow(number: 3, text: "Filter, sort, count, format, combine - all perfect candidates for derived computed properties.", color: .sbOrange)
-                StepRow(number: 4, text: "Fewer @State properties = simpler view logic and fewer opportunities for state to get out of sync.", color: .sbOrange)
+                StepRow(number: 1, text: "If you can write 'var x: T { ... }' using only other @State values, do that instead of adding @State var x.", color: .appOrange)
+                StepRow(number: 2, text: "Derived values are always in sync - they recompute from scratch each render, so they can never be stale.", color: .appOrange)
+                StepRow(number: 3, text: "Filter, sort, count, format, combine - all perfect candidates for derived computed properties.", color: .appOrange)
+                StepRow(number: 4, text: "Fewer @State properties = simpler view logic and fewer opportunities for state to get out of sync.", color: .appOrange)
             }
 
             CalloutBox(style: .success, title: "The rule of thumb", contentBody: "Only use @State for values that are directly set by user interaction or async work. Everything else - labels, filtered lists, formatted strings, counts - should be computed properties derived from that minimal state.")

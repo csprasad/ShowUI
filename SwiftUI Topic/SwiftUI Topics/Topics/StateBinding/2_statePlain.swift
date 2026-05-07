@@ -25,7 +25,7 @@ struct StatePlainVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("State vs plain property", systemImage: "exclamationmark.triangle.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.sbOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 // Side by side comparison
                 HStack(spacing: 10) {
@@ -33,9 +33,9 @@ struct StatePlainVisual: View {
                     VStack(spacing: 10) {
                         Text("@State")
                             .font(.system(size: 12, weight: .semibold, design: .monospaced))
-                            .foregroundStyle(Color.sbOrange)
+                            .foregroundStyle(Color.appOrange)
                             .padding(.horizontal, 10).padding(.vertical, 4)
-                            .background(Color.sbOrangeLight)
+                            .background(Color.appOrangeLight)
                             .clipShape(Capsule())
 
                         ZStack {
@@ -43,11 +43,11 @@ struct StatePlainVisual: View {
                             VStack(spacing: 6) {
                                 Text("\(stateCount)")
                                     .font(.system(size: 36, weight: .bold, design: .rounded))
-                                    .foregroundStyle(Color.sbOrange)
+                                    .foregroundStyle(Color.appOrange)
                                     .contentTransition(.numericText())
                                     .animation(.spring(duration: 0.3), value: stateCount)
                                 Text("updates ✓")
-                                    .font(.system(size: 11)).foregroundStyle(Color.sbOrange)
+                                    .font(.system(size: 11)).foregroundStyle(Color.appOrange)
                             }
                         }
                         .frame(height: 80)
@@ -61,7 +61,7 @@ struct StatePlainVisual: View {
                                 .foregroundStyle(.white)
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 9)
-                                .background(Color.sbOrange)
+                                .background(Color.appOrange)
                                 .clipShape(RoundedRectangle(cornerRadius: 10))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -151,10 +151,10 @@ struct StatePlainExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "SwiftUI calls body to produce a view description. It doesn't re-call body unless it knows something changed.", color: .sbOrange)
-                StepRow(number: 2, text: "The only way SwiftUI knows to re-call body is if a @State, @Binding, @Observable, or @Environment value changes.", color: .sbOrange)
-                StepRow(number: 3, text: "A plain var mutates silently. SwiftUI has no observer on it - the view stays stale.", color: .sbOrange)
-                StepRow(number: 4, text: "You can't even write 'count += 1' in a Button action if count is a plain var - structs require mutating functions, and body can't be mutating.", color: .sbOrange)
+                StepRow(number: 1, text: "SwiftUI calls body to produce a view description. It doesn't re-call body unless it knows something changed.", color: .appOrange)
+                StepRow(number: 2, text: "The only way SwiftUI knows to re-call body is if a @State, @Binding, @Observable, or @Environment value changes.", color: .appOrange)
+                StepRow(number: 3, text: "A plain var mutates silently. SwiftUI has no observer on it - the view stays stale.", color: .appOrange)
+                StepRow(number: 4, text: "You can't even write 'count += 1' in a Button action if count is a plain var - structs require mutating functions, and body can't be mutating.", color: .appOrange)
             }
 
             CalloutBox(style: .info, title: "The mental model", contentBody: "Think of @State as a signal flare. When the value changes, it fires a signal to SwiftUI: 'this view needs to be redrawn.' Plain properties have no flare - the change happens in silence and SwiftUI never reacts.")

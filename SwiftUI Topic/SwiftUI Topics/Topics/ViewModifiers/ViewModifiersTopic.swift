@@ -40,8 +40,3 @@ enum ViewModifiersLessons {
         Lesson(number: 8, title: "Built-in modifier deep dive", subtitle: "shadow, overlay, background, clipShape, contentShape patterns", icon: "square.on.square.fill",              visual: AnyView(BuiltInModifierVisual()),    explanation: AnyView(BuiltInModifierExplanation())),
     ]
 }
-
-extension Color {
-    static let vmGreen      = Color(hex: "#166534")
-    static let vmGreenLight = Color(hex: "#F0FDF4")
-}

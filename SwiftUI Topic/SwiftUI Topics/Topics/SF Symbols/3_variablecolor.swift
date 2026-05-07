@@ -124,7 +124,7 @@ struct VariableColorExplanation: View {
             VStack(spacing: 12) {
                 StepRow(number: 1, text: "Variable color symbols have layers with thresholds, like speaker.wave.3.fill has 3 layers at ~0.33, 0.66, 1.0.", color: .sfGreen)
                 StepRow(number: 2, text: "Image(systemName:variableValue:) accepts a Double 0–1 that activates layers progressively.", color: .sfGreen)
-                StepRow(number: 3, text: "Combine with hierarchical or palette rendering for the best visual result.", color: .sfGreen)
+                StepRow(number: 3, text: "Combine with hierarchical or app rendering for the best visual result.", color: .sfGreen)
                 StepRow(number: 4, text: "Animate the value with a Timer or state change, and watch the layers animate smoothly.", color: .sfGreen)
             }
 

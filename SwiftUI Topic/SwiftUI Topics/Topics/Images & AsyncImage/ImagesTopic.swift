@@ -52,7 +52,7 @@ struct GradientPlaceholder: View {
     var width: CGFloat? = nil
     var height: CGFloat? = nil
 
-    private let palettes: [[Color]] = [
+    private let apps: [[Color]] = [
         [Color(hex: "#4338CA"), Color(hex: "#7C3AED")],
         [Color(hex: "#065F46"), Color(hex: "#1D4ED8")],
         [Color(hex: "#B45309"), Color(hex: "#DC2626")],
@@ -72,7 +72,7 @@ struct GradientPlaceholder: View {
         "heart.fill", "moon.stars.fill", "flame.fill", "circle.fill"
     ]
 
-    var colors: [Color] { palettes[index % palettes.count] }
+    var colors: [Color] { apps[index % apps.count] }
     var icon: String { icons[index % icons.count] }
 
     var body: some View {

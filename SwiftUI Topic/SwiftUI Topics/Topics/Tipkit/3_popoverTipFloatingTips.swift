@@ -26,7 +26,7 @@ struct TKPopoverTipVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("popoverTip - floating tips", systemImage: "arrow.up.message.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteAmber)
+                    .foregroundStyle(Color.appWarning)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -35,9 +35,9 @@ struct TKPopoverTipVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteAmber : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appWarning : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteAmberLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appWarningLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -71,7 +71,7 @@ struct TKPopoverTipVisual: View {
                                 withAnimation { showPopover2.toggle() }
                             } label: {
                                 Image(systemName: "square.and.arrow.up")
-                                    .font(.system(size: 20)).foregroundStyle(showPopover2 ? Color.paletteAmber : .secondary)
+                                    .font(.system(size: 20)).foregroundStyle(showPopover2 ? Color.appWarning : .secondary)
                                     .frame(width: 44, height: 44)
                                     .background(Color(.systemFill))
                                     .clipShape(Circle())
@@ -98,11 +98,11 @@ struct TKPopoverTipVisual: View {
                         }
 
                         HStack(spacing: 6) {
-                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.paletteAmber)
+                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.appWarning)
                             Text("Tap the icons to see popover tips. In real code use .popoverTip(tip) - simulated here with .popover().")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
-                        .padding(8).background(Color.paletteAmberLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appWarningLight).clipShape(RoundedRectangle(cornerRadius: 8))
 
                         codeSnip(".popoverTip(myTip)\n// or with arrow edge:\n.popoverTip(myTip, arrowEdge: .top)\n// dismiss on action:\n.popoverTip(myTip) { action in\n    if action.id == \"done\" { tip.invalidate(reason: .actionPerformed) }\n}")
                     }
@@ -114,7 +114,7 @@ struct TKPopoverTipVisual: View {
                             List {
                                 ForEach(1...4, id: \.self) { i in
                                     HStack(spacing: 10) {
-                                        Image(systemName: "doc.fill").foregroundStyle(Color.paletteAmber)
+                                        Image(systemName: "doc.fill").foregroundStyle(Color.appWarning)
                                         Text("Document \(i)").font(.system(size: 13))
                                     }
                                 }
@@ -174,7 +174,7 @@ struct TKPopoverTipVisual: View {
     func simulatedPopoverTip(tip: any Tip, onDismiss: @escaping () -> Void) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top, spacing: 10) {
-                tip.image?.font(.system(size: 24)).foregroundStyle(Color.paletteAmber)
+                tip.image?.font(.system(size: 24)).foregroundStyle(Color.appWarning)
                 VStack(alignment: .leading, spacing: 4) {
                     tip.title.font(.system(size: 13, weight: .semibold))
                     tip.message?.font(.system(size: 11)).foregroundStyle(.secondary)
@@ -191,14 +191,14 @@ struct TKPopoverTipVisual: View {
     }
 
     func codeSnip(_ text: String) -> some View {
-        Text(text).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.paletteAmber)
-            .padding(7).background(Color.paletteAmberLight).clipShape(RoundedRectangle(cornerRadius: 7))
+        Text(text).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.appWarning)
+            .padding(7).background(Color.appWarningLight).clipShape(RoundedRectangle(cornerRadius: 7))
     }
 
     func comparisonRow(icon1: String, title1: String, icon2: String, title2: String, rows: [(String, String, String)]) -> some View {
         VStack(spacing: 6) {
             HStack(spacing: 8) {
-                Label(title1, systemImage: icon1).font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.paletteAmber).frame(maxWidth: .infinity)
+                Label(title1, systemImage: icon1).font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.appWarning).frame(maxWidth: .infinity)
                 Label(title2, systemImage: icon2).font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.navBlue).frame(maxWidth: .infinity)
             }
             Divider()
@@ -206,7 +206,7 @@ struct TKPopoverTipVisual: View {
                 HStack(alignment: .top, spacing: 8) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(row.0).font(.system(size: 9, weight: .semibold)).foregroundStyle(.secondary)
-                        Text(row.1).font(.system(size: 10)).foregroundStyle(Color.paletteAmber)
+                        Text(row.1).font(.system(size: 10)).foregroundStyle(Color.appWarning)
                     }.frame(maxWidth: .infinity, alignment: .leading)
                     Divider()
                     VStack(alignment: .leading, spacing: 2) {
@@ -228,11 +228,11 @@ struct TKPopoverTipExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: ".popoverTip(myTip) - attach to any view. Appears when the tip becomes eligible.", color: .paletteAmber)
-                StepRow(number: 2, text: ".popoverTip(myTip, arrowEdge: .bottom) - control which edge the arrow appears on.", color: .paletteAmber)
-                StepRow(number: 3, text: "Dismiss callback: .popoverTip(tip) { action in } - handle action button taps.", color: .paletteAmber)
-                StepRow(number: 4, text: "Works on any view: buttons, images, toolbar items, list rows.", color: .paletteAmber)
-                StepRow(number: 5, text: "Only one popover tip appears at a time - TipKit queues them.", color: .paletteAmber)
+                StepRow(number: 1, text: ".popoverTip(myTip) - attach to any view. Appears when the tip becomes eligible.", color: .appWarning)
+                StepRow(number: 2, text: ".popoverTip(myTip, arrowEdge: .bottom) - control which edge the arrow appears on.", color: .appWarning)
+                StepRow(number: 3, text: "Dismiss callback: .popoverTip(tip) { action in } - handle action button taps.", color: .appWarning)
+                StepRow(number: 4, text: "Works on any view: buttons, images, toolbar items, list rows.", color: .appWarning)
+                StepRow(number: 5, text: "Only one popover tip appears at a time - TipKit queues them.", color: .appWarning)
             }
 
             CodeBlock(code: """

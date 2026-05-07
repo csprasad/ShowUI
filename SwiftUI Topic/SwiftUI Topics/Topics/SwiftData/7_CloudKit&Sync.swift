@@ -22,7 +22,7 @@ struct SDCloudKitVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("CloudKit & sync", systemImage: "icloud.and.arrow.up.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.sdBlue)
+                    .foregroundStyle(Color.appPeriwinkle)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -31,9 +31,9 @@ struct SDCloudKitVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.sdBlue : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appPeriwinkle : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.sdBlueLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appPeriwinkleLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -44,7 +44,7 @@ struct SDCloudKitVisual: View {
                 case 0:
                     // Setup steps
                     VStack(spacing: 8) {
-                        setupStep("1", icon: "gearshape.fill", color: .sdBlue,
+                        setupStep("1", icon: "gearshape.fill", color: .appPeriwinkle,
                                   title: "Enable iCloud + CloudKit capability",
                                   desc: "In Xcode: Target → Signing & Capabilities → + iCloud → CloudKit")
                         setupStep("2", icon: "cylinder.fill", color: Color(hex: "#0891B2"),
@@ -107,7 +107,7 @@ let container = try ModelContainer(
 
                         conflictRow(strategy: "Last-write-wins (default)",
                                     desc: "The most recently modified record wins. CloudKit uses server timestamp.",
-                                    icon: "clock.fill", color: .sdBlue)
+                                    icon: "clock.fill", color: .appPeriwinkle)
                         conflictRow(strategy: "Persistent history",
                                     desc: "Enable history tracking to see what changed and when - useful for UI 'last synced' badges.",
                                     icon: "clock.arrow.circlepath", color: Color(hex: "#0891B2"))
@@ -116,11 +116,11 @@ let container = try ModelContainer(
                                     icon: "arrow.triangle.merge", color: Color(hex: "#7C3AED"))
 
                         HStack(spacing: 6) {
-                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.sdBlue)
+                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.appPeriwinkle)
                             Text("SwiftData with CloudKit uses CKSyncEngine under the hood. Conflicts are rare when models are simple value objects.")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
-                        .padding(8).background(Color.sdBlueLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appPeriwinkleLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     }
                 }
             }
@@ -162,8 +162,8 @@ let container = try ModelContainer(
     }
 
     func codeBlock(_ text: String) -> some View {
-        Text(text).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.sdBlue)
-            .padding(8).background(Color.sdBlueLight).clipShape(RoundedRectangle(cornerRadius: 8))
+        Text(text).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.appPeriwinkle)
+            .padding(8).background(Color.appPeriwinkleLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }
 
@@ -175,11 +175,11 @@ struct SDCloudKitExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Enable iCloud + CloudKit capability in Xcode project settings.", color: .sdBlue)
-                StepRow(number: 2, text: ".modelContainer(for:, cloudKitDatabase: .automatic) - one parameter enables sync.", color: .sdBlue)
-                StepRow(number: 3, text: "All stored properties must be optional or have defaults - CloudKit requirement.", color: .sdBlue)
-                StepRow(number: 4, text: "@Attribute(.unique) is incompatible with CloudKit - remove for synced stores.", color: .sdBlue)
-                StepRow(number: 5, text: "Sync works on device - no extra code needed. Data appears on all user's devices.", color: .sdBlue)
+                StepRow(number: 1, text: "Enable iCloud + CloudKit capability in Xcode project settings.", color: .appPeriwinkle)
+                StepRow(number: 2, text: ".modelContainer(for:, cloudKitDatabase: .automatic) - one parameter enables sync.", color: .appPeriwinkle)
+                StepRow(number: 3, text: "All stored properties must be optional or have defaults - CloudKit requirement.", color: .appPeriwinkle)
+                StepRow(number: 4, text: "@Attribute(.unique) is incompatible with CloudKit - remove for synced stores.", color: .appPeriwinkle)
+                StepRow(number: 5, text: "Sync works on device - no extra code needed. Data appears on all user's devices.", color: .appPeriwinkle)
             }
 
             CalloutBox(style: .warning, title: "Optional properties required", contentBody: "CloudKit cannot guarantee all properties are present when syncing across devices running different app versions. All @Model properties used with CloudKit must be Optional or have a default value - otherwise sync will fail silently.")

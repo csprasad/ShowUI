@@ -37,7 +37,7 @@ enum SFSymbolsLessons {
                  visual: AnyView(SymbolBrowserVisual()),
                  explanation: AnyView(SymbolBrowserExplanation())),
         Lesson(number: 2,  title: "Rendering modes",
-                 subtitle: "Monochrome, hierarchical, palette and multicolor",
+                 subtitle: "Monochrome, hierarchical, app and multicolor",
                  icon: "circle.hexagongrid.fill",
                  visual: AnyView(RenderingModesVisual()),
                  explanation: AnyView(RenderingModesExplanation())),

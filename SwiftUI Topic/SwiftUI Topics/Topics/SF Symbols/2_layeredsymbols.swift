@@ -107,7 +107,7 @@ struct LayeredSymbolsExplanation: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
             SectionHeader(text: "How layers work")
-            Text("Every SF Symbol is a vector image composed of up to three named layers, labeled primary, secondary, and tertiary. Each layer is a separate shape. Rendering modes and palette colors are applied per layer, not to the symbol as a whole.")
+            Text("Every SF Symbol is a vector image composed of up to three named layers, labeled primary, secondary, and tertiary. Each layer is a separate shape. Rendering modes and app colors are applied per layer, not to the symbol as a whole.")
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
@@ -124,7 +124,7 @@ struct LayeredSymbolsExplanation: View {
             CodeBlock(code: """
 // Palette mode - one color per layer
 Image(systemName: "cloud.bolt.rain.fill")
-    .symbolRenderingMode(.palette)
+    .symbolRenderingMode(.app)
     .foregroundStyle(
         .yellow,   // primary   - lightning bolt
         .gray,     // secondary - cloud

@@ -40,7 +40,7 @@ struct TKDisplayRulesVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Display rules", systemImage: "checklist.checked")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteAmber)
+                    .foregroundStyle(Color.appWarning)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -49,9 +49,9 @@ struct TKDisplayRulesVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteAmber : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appWarning : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteAmberLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appWarningLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -62,7 +62,7 @@ struct TKDisplayRulesVisual: View {
                 case 0:
                     // #Rule anatomy
                     VStack(spacing: 8) {
-                        PlainCodeBlock(fgColor: Color.paletteAmber, bgColor: Color.paletteAmberLight, code: """
+                        PlainCodeBlock(fgColor: Color.appWarning, bgColor: Color.appWarningLight, code: """
 struct SearchTip: Tip {
     // @Parameter enables rules to observe this value
     @Parameter static var hasUsedSearch: Bool = false
@@ -83,7 +83,7 @@ struct SearchTip: Tip {
 }
 """)
 
-                        ruleTypeRow(icon: "#Rule(param) { condition }",      color: .paletteAmber,
+                        ruleTypeRow(icon: "#Rule(param) { condition }",      color: .appWarning,
                                     desc: "Custom @Parameter - observe any static Bool, Int, etc.")
                         ruleTypeRow(icon: "#Rule(Tips.applicationState) { }", color: Color(hex: "#0F766E"),
                                     desc: "Built-in: app must be active, not in background")
@@ -91,11 +91,11 @@ struct SearchTip: Tip {
                                     desc: "Built-in: device must have network connectivity (iOS 18)")
 
                         HStack(spacing: 6) {
-                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.paletteAmber)
+                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.appWarning)
                             Text("ALL rules must pass for a tip to be eligible. Rules are AND-combined.")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
-                        .padding(8).background(Color.paletteAmberLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appWarningLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     }
 
                 case 1:
@@ -106,15 +106,15 @@ struct SearchTip: Tip {
                         VStack(spacing: 8) {
                             // Launch count
                             HStack(spacing: 8) {
-                                Text("App launches:").font(.system(size: 12)).foregroundStyle(Color.paletteAmber).frame(width: 90)
+                                Text("App launches:").font(.system(size: 12)).foregroundStyle(Color.appWarning).frame(width: 90)
                                 Stepper(value: $appLaunchCount, in: 0...10) {
-                                    Text("\(appLaunchCount)").font(.system(size: 14, weight: .bold, design: .monospaced)).foregroundStyle(Color.paletteAmber)
+                                    Text("\(appLaunchCount)").font(.system(size: 14, weight: .bold, design: .monospaced)).foregroundStyle(Color.appWarning)
                                         .contentTransition(.numericText()).animation(.spring(duration: 0.2), value: appLaunchCount)
                                 }
                             }
-                            Toggle("Completed onboarding", isOn: $hasCompletedTour.animation()).tint(.paletteAmber).font(.system(size: 13))
+                            Toggle("Completed onboarding", isOn: $hasCompletedTour.animation()).tint(.appWarning).font(.system(size: 13))
                         }
-                        .padding(10).background(Color.paletteAmberLight).clipShape(RoundedRectangle(cornerRadius: 10))
+                        .padding(10).background(Color.appWarningLight).clipShape(RoundedRectangle(cornerRadius: 10))
 
                         // Rule results
                         ruleResult("launches >= 3", result: ruleAResult, pass: appLaunchCount >= 3)
@@ -142,7 +142,7 @@ struct SearchTip: Tip {
                 default:
                     // MaxDisplayCount
                     VStack(spacing: 8) {
-                        PlainCodeBlock(fgColor: Color.paletteAmber, bgColor: Color.paletteAmberLight, code: """
+                        PlainCodeBlock(fgColor: Color.appWarning, bgColor: Color.appWarningLight, code: """
 struct SearchTip: Tip {
     // Only show this tip at most 3 times
     var options: [Option] {[
@@ -175,7 +175,7 @@ case .pending:      print("rules not met yet")
                             Text("MaxDisplayCount(1) is most common for production apps - show each tip once and trust the user.")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
-                        .padding(8).background(Color.paletteAmberLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appWarningLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     }
                 }
             }
@@ -206,9 +206,9 @@ case .pending:      print("rules not met yet")
 
     func maxCountRow(_ title: String, desc: String) -> some View {
         HStack(alignment: .top, spacing: 8) {
-            Image(systemName: "repeat.circle.fill").font(.system(size: 13)).foregroundStyle(Color.paletteAmber)
+            Image(systemName: "repeat.circle.fill").font(.system(size: 13)).foregroundStyle(Color.appWarning)
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: 10, weight: .semibold, design: .monospaced)).foregroundStyle(Color.paletteAmber)
+                Text(title).font(.system(size: 10, weight: .semibold, design: .monospaced)).foregroundStyle(Color.appWarning)
                 Text(desc).font(.system(size: 10)).foregroundStyle(.secondary)
             }
         }.frame(maxWidth: .infinity, alignment: .leading)
@@ -224,11 +224,11 @@ struct TKDisplayRulesExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "@Parameter static var myBool = false - declare a static parameter on the tip.", color: .paletteAmber)
-                StepRow(number: 2, text: "#Rule(Self.$myBool) { $0 == true } - rule that passes when myBool is true.", color: .paletteAmber)
-                StepRow(number: 3, text: "Update from outside: MyTip.myBool = true - setting triggers rule re-evaluation.", color: .paletteAmber)
-                StepRow(number: 4, text: "Tips.MaxDisplayCount(n) in options - limit how many times a tip can appear.", color: .paletteAmber)
-                StepRow(number: 5, text: "tip.invalidate(reason:) - programmatically dismiss a tip from code.", color: .paletteAmber)
+                StepRow(number: 1, text: "@Parameter static var myBool = false - declare a static parameter on the tip.", color: .appWarning)
+                StepRow(number: 2, text: "#Rule(Self.$myBool) { $0 == true } - rule that passes when myBool is true.", color: .appWarning)
+                StepRow(number: 3, text: "Update from outside: MyTip.myBool = true - setting triggers rule re-evaluation.", color: .appWarning)
+                StepRow(number: 4, text: "Tips.MaxDisplayCount(n) in options - limit how many times a tip can appear.", color: .appWarning)
+                StepRow(number: 5, text: "tip.invalidate(reason:) - programmatically dismiss a tip from code.", color: .appWarning)
             }
 
             CalloutBox(style: .success, title: "Design rules thoughtfully", contentBody: "The best tips are contextually relevant - shown exactly when a user would benefit from knowing about a feature. Use @Parameter to track user actions (has used feature X, completed step Y) and only show tips after those conditions are met.")

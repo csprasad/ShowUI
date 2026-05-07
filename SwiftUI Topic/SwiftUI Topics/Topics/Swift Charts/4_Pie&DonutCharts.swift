@@ -27,7 +27,7 @@ struct SCPieDonutVisual: View {
     }
 
     let segments: [PieSegment] = [
-        PieSegment(label: "iOS",     value: 45, color: Color.paletteBlue),
+        PieSegment(label: "iOS",     value: 45, color: Color.appBlue),
         PieSegment(label: "Android", value: 30, color: Color(hex: "#0F766E")),
         PieSegment(label: "Web",     value: 15, color: Color(hex: "#7C3AED")),
         PieSegment(label: "Other",   value: 10, color: Color(hex: "#D97706")),
@@ -40,7 +40,7 @@ struct SCPieDonutVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Pie & donut charts", systemImage: "chart.pie.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteBlue)
+                    .foregroundStyle(Color.appBlue)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -49,9 +49,9 @@ struct SCPieDonutVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteBlue : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appBlue : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteBlueLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appBlueLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -93,8 +93,8 @@ struct SCPieDonutVisual: View {
                     VStack(spacing: 8) {
                         HStack(spacing: 8) {
                             Text("Hole:").font(.system(size: 12)).foregroundStyle(.secondary).frame(width: 32)
-                            Slider(value: $holeRadius, in: 0...0.8, step: 0.05).tint(.paletteBlue)
-                            Text("\(Int(holeRadius * 100))%").font(.system(size: 11, design: .monospaced)).foregroundStyle(Color.paletteBlue).frame(width: 36)
+                            Slider(value: $holeRadius, in: 0...0.8, step: 0.05).tint(.appBlue)
+                            Text("\(Int(holeRadius * 100))%").font(.system(size: 11, design: .monospaced)).foregroundStyle(Color.appBlue).frame(width: 36)
                         }
 
                         HStack(spacing: 16) {
@@ -114,7 +114,7 @@ struct SCPieDonutVisual: View {
                                 if holeRadius > 0.2 {
                                     VStack(spacing: 2) {
                                         Text("Total").font(.system(size: 9)).foregroundStyle(.secondary)
-                                        Text("100%").font(.system(size: 14, weight: .bold)).foregroundStyle(Color.paletteBlue)
+                                        Text("100%").font(.system(size: 14, weight: .bold)).foregroundStyle(Color.appBlue)
                                     }
                                     .transition(.opacity)
                                 }
@@ -140,8 +140,8 @@ struct SCPieDonutVisual: View {
                     VStack(spacing: 8) {
                         HStack(spacing: 8) {
                             Text("Corner:").font(.system(size: 12)).foregroundStyle(.secondary).frame(width: 46)
-                            Slider(value: $cornerRadius, in: 0...20, step: 1).tint(.paletteBlue)
-                            Text("\(Int(cornerRadius))").font(.system(size: 11, design: .monospaced)).foregroundStyle(Color.paletteBlue).frame(width: 24)
+                            Slider(value: $cornerRadius, in: 0...20, step: 1).tint(.appBlue)
+                            Text("\(Int(cornerRadius))").font(.system(size: 11, design: .monospaced)).foregroundStyle(Color.appBlue).frame(width: 24)
                         }
 
                         Chart(segments) { seg in
@@ -177,12 +177,12 @@ struct SCPieDonutExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "SectorMark(angle: .value(\"Label\", value)) - basic pie slice.", color: .paletteBlue)
-                StepRow(number: 2, text: "innerRadius: .ratio(0.5) - creates the donut hole. 0 = full pie, 0.5 = 50% hole.", color: .paletteBlue)
-                StepRow(number: 3, text: "outerRadius: .ratio(1.0 or 0.9) - expand selected slice for explode effect.", color: .paletteBlue)
-                StepRow(number: 4, text: "angularInset: 2 - gap in degrees between slices.", color: .paletteBlue)
-                StepRow(number: 5, text: ".cornerRadius() on SectorMark - rounds the slice edges.", color: .paletteBlue)
-                StepRow(number: 6, text: ".chartAngleSelection(value: $selected) - interactive slice selection.", color: .paletteBlue)
+                StepRow(number: 1, text: "SectorMark(angle: .value(\"Label\", value)) - basic pie slice.", color: .appBlue)
+                StepRow(number: 2, text: "innerRadius: .ratio(0.5) - creates the donut hole. 0 = full pie, 0.5 = 50% hole.", color: .appBlue)
+                StepRow(number: 3, text: "outerRadius: .ratio(1.0 or 0.9) - expand selected slice for explode effect.", color: .appBlue)
+                StepRow(number: 4, text: "angularInset: 2 - gap in degrees between slices.", color: .appBlue)
+                StepRow(number: 5, text: ".cornerRadius() on SectorMark - rounds the slice edges.", color: .appBlue)
+                StepRow(number: 6, text: ".chartAngleSelection(value: $selected) - interactive slice selection.", color: .appBlue)
             }
 
             CodeBlock(code: """

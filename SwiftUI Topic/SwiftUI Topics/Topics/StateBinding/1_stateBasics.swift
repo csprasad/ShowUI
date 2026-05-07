@@ -24,7 +24,7 @@ struct StateBasicsVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("@State basics", systemImage: "circle.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.sbOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 // Counter - the classic @State demo
                 VStack(spacing: 10) {
@@ -35,14 +35,14 @@ struct StateBasicsVisual: View {
                         } label: {
                             Image(systemName: "minus.circle.fill")
                                 .font(.system(size: 32))
-                                .foregroundStyle(count == 0 ? Color(.systemGray4) : Color.sbOrange)
+                                .foregroundStyle(count == 0 ? Color(.systemGray4) : Color.appOrange)
                         }
                         .buttonStyle(PressableButtonStyle())
                         .disabled(count == 0)
 
                         Text("\(count)")
                             .font(.system(size: 48, weight: .bold, design: .rounded))
-                            .foregroundStyle(Color.sbOrange)
+                            .foregroundStyle(Color.appOrange)
                             .frame(minWidth: 60)
                             .contentTransition(.numericText())
                             .animation(.spring(duration: 0.3), value: count)
@@ -52,7 +52,7 @@ struct StateBasicsVisual: View {
                         } label: {
                             Image(systemName: "plus.circle.fill")
                                 .font(.system(size: 32))
-                                .foregroundStyle(Color.sbOrange)
+                                .foregroundStyle(Color.appOrange)
                         }
                         .buttonStyle(PressableButtonStyle())
                     }
@@ -75,7 +75,7 @@ struct StateBasicsVisual: View {
                         Spacer()
                         Toggle("", isOn: $isOn)
                             .labelsHidden()
-                            .tint(.sbOrange)
+                            .tint(.appOrange)
                     }
                     .padding(12)
                     .background(Color(.secondarySystemBackground))
@@ -92,9 +92,9 @@ struct StateBasicsVisual: View {
                             } label: {
                                 Text(n)
                                     .font(.system(size: 12, weight: name == n ? .semibold : .regular))
-                                    .foregroundStyle(name == n ? Color.sbOrange : .secondary)
+                                    .foregroundStyle(name == n ? Color.appOrange : .secondary)
                                     .padding(.horizontal, 12).padding(.vertical, 6)
-                                    .background(name == n ? Color.sbOrangeLight : Color(.systemFill))
+                                    .background(name == n ? Color.appOrangeLight : Color(.systemFill))
                                     .clipShape(Capsule())
                             }
                             .buttonStyle(PressableButtonStyle())
@@ -112,12 +112,12 @@ struct StateBasicsVisual: View {
                 // State drives the code label
                 HStack(spacing: 8) {
                     Image(systemName: "info.circle.fill")
-                        .font(.system(size: 12)).foregroundStyle(Color.sbOrange)
+                        .font(.system(size: 12)).foregroundStyle(Color.appOrange)
                     Text("Every @State change above triggers a view re-render automatically")
                         .font(.system(size: 12)).foregroundStyle(.secondary)
                 }
                 .padding(10)
-                .background(Color.sbOrangeLight)
+                .background(Color.appOrangeLight)
                 .clipShape(RoundedRectangle(cornerRadius: 10))
             }
         }
@@ -138,10 +138,10 @@ struct StateBasicsExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "@State stores a value inside the view. SwiftUI manages the storage - not the struct itself.", color: .sbOrange)
-                StepRow(number: 2, text: "When a @State value changes, SwiftUI automatically calls body again to re-render the view.", color: .sbOrange)
-                StepRow(number: 3, text: "Always mark @State as private - it belongs to this view only. Never pass @State to another view directly.", color: .sbOrange)
-                StepRow(number: 4, text: "@State works for value types: Bool, Int, String, CGFloat, arrays, structs.", color: .sbOrange)
+                StepRow(number: 1, text: "@State stores a value inside the view. SwiftUI manages the storage - not the struct itself.", color: .appOrange)
+                StepRow(number: 2, text: "When a @State value changes, SwiftUI automatically calls body again to re-render the view.", color: .appOrange)
+                StepRow(number: 3, text: "Always mark @State as private - it belongs to this view only. Never pass @State to another view directly.", color: .appOrange)
+                StepRow(number: 4, text: "@State works for value types: Bool, Int, String, CGFloat, arrays, structs.", color: .appOrange)
             }
 
             CalloutBox(style: .info, title: "SwiftUI owns the storage", contentBody: "Even though a SwiftUI View is a struct and gets recreated constantly, @State values persist across re-renders. SwiftUI stores them in a separate heap allocation tied to the view's identity - not the struct itself.")

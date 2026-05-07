@@ -187,7 +187,7 @@ struct DynamicColorExplanation: View {
             VStack(spacing: 12) {
                 StepRow(number: 1, text: "@Environment(\\.colorScheme) var scheme - reads .light or .dark. Use to provide different values per mode.", color: .cgAmber)
                 StepRow(number: 2, text: ".environment(\\.colorScheme, .dark) - forces a view tree into dark mode. Great for previews.", color: .cgAmber)
-                StepRow(number: 3, text: "Color(.systemBackground) via UIColor - access the full palette of adaptive UIColor system colors.", color: .cgAmber)
+                StepRow(number: 3, text: "Color(.systemBackground) via UIColor - access the full app of adaptive UIColor system colors.", color: .cgAmber)
                 StepRow(number: 4, text: "Asset catalog colors with light/dark variants - define exact hex values that adapt to appearance.", color: .cgAmber)
                 StepRow(number: 5, text: "Color(light: .white, dark: Color(hex: \"#1C1C1E\")) - inline adaptive color init (via custom extension).", color: .cgAmber)
             }
@@ -210,7 +210,7 @@ struct MyView: View { ... }
         .environment(\\.colorScheme, .dark)
 }
 
-// UIColor bridge - full adaptive palette
+// UIColor bridge - full adaptive app
 Color(.systemBackground)           // white/near-black
 Color(.secondarySystemBackground)  // card background
 Color(.label)                      // text - black/white

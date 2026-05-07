@@ -90,7 +90,7 @@ struct CustomSymbolExplanation: View {
                 StepRow(number: 2, text: "Draw in the template. Adhere to the optical alignment guides, they ensure your symbol looks correct at all weights.", color: .sfGreen)
                 StepRow(number: 3, text: "In Xcode: Assets.xcassets → + → New Symbol Image Set. Drag in your SVG.", color: .sfGreen)
                 StepRow(number: 4, text: "Use Image(systemName: \"your.symbol.name\") the name matches the asset catalog entry.", color: .sfGreen)
-                StepRow(number: 5, text: "Assign layers in the Symbol inspector in Xcode, and use the .symbolRenderingMode modifier to mark which paths are primary, secondary, tertiary for palette/hierarchical modes.", color: .sfGreen)
+                StepRow(number: 5, text: "Assign layers in the Symbol inspector in Xcode, and use the .symbolRenderingMode modifier to mark which paths are primary, secondary, tertiary for app/hierarchical modes.", color: .sfGreen)
             }
 
             CalloutBox(style: .info, title: "Weight variants", contentBody: "You can provide 27 weight/scale variants (9 weights × 3 scales) for pixel-perfect rendering. At minimum provide Regular-Medium. Xcode interpolates the rest, so your app will look consistent across all weights. Note that the visual results vary in quality.")

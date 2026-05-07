@@ -19,7 +19,7 @@ struct TKPatternsVisual: View {
     let demos = ["Tip sequencing", "Onboarding flow", "Best practices"]
 
     let onboardingTips: [(icon: String, title: String, desc: String, color: Color)] = [
-        ("plus.circle.fill",       "Create items",     "Tap the + button to add your first item to the list.", .paletteAmber),
+        ("plus.circle.fill",       "Create items",     "Tap the + button to add your first item to the list.", .appWarning),
         ("magnifyingglass",        "Search & filter",  "Use the search bar to quickly find any item by name.", Color(hex: "#0F766E")),
         ("heart.fill",             "Save favourites",  "Tap the heart icon on any item to save it for later.", Color(hex: "#C2410C")),
         ("square.and.arrow.up",   "Share easily",     "Tap share to send items to friends via any app.",      Color(hex: "#7C3AED")),
@@ -30,7 +30,7 @@ struct TKPatternsVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Patterns & best practices", systemImage: "star.bubble.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteAmber)
+                    .foregroundStyle(Color.appWarning)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -39,9 +39,9 @@ struct TKPatternsVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteAmber : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appWarning : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteAmberLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appWarningLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -54,7 +54,7 @@ struct TKPatternsVisual: View {
                     VStack(spacing: 8) {
                         Text("Only one tip should appear at a time").font(.system(size: 11, weight: .semibold)).foregroundStyle(.secondary)
 
-                        PlainCodeBlock(fgColor: Color.paletteAmber, bgColor: Color.paletteAmberLight, code: """
+                        PlainCodeBlock(fgColor: Color.appWarning, bgColor: Color.appWarningLight, code: """
 // Sequencing via @Parameter dependencies
 struct Step2Tip: Tip {
     // Only show step 2 after step 1 was seen
@@ -154,7 +154,7 @@ Step3Tip.step2Completed = true  // unlocks step 3
                             }
                             .font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
                             .frame(maxWidth: .infinity).padding(.vertical, 12)
-                            .background(Color.paletteAmber).clipShape(RoundedRectangle(cornerRadius: 10))
+                            .background(Color.appWarning).clipShape(RoundedRectangle(cornerRadius: 10))
                             .buttonStyle(PressableButtonStyle())
                         }
                     }
@@ -191,15 +191,15 @@ Step3Tip.step2Completed = true  // unlocks step 3
     func sequenceRow(step: String, tip: String, unlock: String) -> some View {
         HStack(alignment: .top, spacing: 10) {
             ZStack {
-                Circle().fill(Color.paletteAmber).frame(width: 22, height: 22)
+                Circle().fill(Color.appWarning).frame(width: 22, height: 22)
                 Text(step).font(.system(size: 11, weight: .bold)).foregroundStyle(.white)
             }
             VStack(alignment: .leading, spacing: 2) {
-                Text(tip).font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.paletteAmber)
+                Text(tip).font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.appWarning)
                 Text(unlock).font(.system(size: 9)).foregroundStyle(.secondary)
             }
         }.frame(maxWidth: .infinity, alignment: .leading)
-        .padding(8).background(Color.paletteAmberLight.opacity(0.5)).clipShape(RoundedRectangle(cornerRadius: 8))
+        .padding(8).background(Color.appWarningLight.opacity(0.5)).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 
     func practiceRow(good: Bool, title: String, desc: String) -> some View {
@@ -224,11 +224,11 @@ struct TKPatternsExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Sequence tips with @Parameter chaining - only unlock step N+1 after step N is dismissed.", color: .paletteAmber)
-                StepRow(number: 2, text: "MaxDisplayCount(1) by default - every tip should show exactly once in production.", color: .paletteAmber)
-                StepRow(number: 3, text: "Gate tips behind events - show the export tip after user creates their first document.", color: .paletteAmber)
-                StepRow(number: 4, text: "Track tip analytics - log .available, action tapped, .invalidated events.", color: .paletteAmber)
-                StepRow(number: 5, text: "Test with showAllTipsForTesting() in previews - iterate on copy and layout freely.", color: .paletteAmber)
+                StepRow(number: 1, text: "Sequence tips with @Parameter chaining - only unlock step N+1 after step N is dismissed.", color: .appWarning)
+                StepRow(number: 2, text: "MaxDisplayCount(1) by default - every tip should show exactly once in production.", color: .appWarning)
+                StepRow(number: 3, text: "Gate tips behind events - show the export tip after user creates their first document.", color: .appWarning)
+                StepRow(number: 4, text: "Track tip analytics - log .available, action tapped, .invalidated events.", color: .appWarning)
+                StepRow(number: 5, text: "Test with showAllTipsForTesting() in previews - iterate on copy and layout freely.", color: .appWarning)
             }
 
             CalloutBox(style: .info, title: "Tips are not tutorials", contentBody: "TipKit is for feature discovery - highlighting things users might not find on their own. Don't use it to explain basic navigation or required steps. Those belong in onboarding screens, not tips. Tips are for the 'did you know?' moments.")

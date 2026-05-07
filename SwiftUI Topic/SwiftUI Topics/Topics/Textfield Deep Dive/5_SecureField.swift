@@ -40,7 +40,7 @@ struct SecureFieldVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("SecureField", systemImage: "lock.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.tfOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -49,9 +49,9 @@ struct SecureFieldVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.tfOrange : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appOrange : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.tfOrangeLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appOrangeLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -91,11 +91,11 @@ struct SecureFieldVisual: View {
 
                         HStack(spacing: 8) {
                             Image(systemName: showPassword ? "eye.slash.fill" : "eye.fill")
-                                .foregroundStyle(Color.tfOrange).font(.system(size: 12))
+                                .foregroundStyle(Color.appOrange).font(.system(size: 12))
                             Text(showPassword ? "Showing plain text" : "Password hidden (dots)")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
-                        .padding(8).background(Color.tfOrangeLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appOrangeLight).clipShape(RoundedRectangle(cornerRadius: 8))
                         .animation(.easeInOut(duration: 0.2), value: showPassword)
 
                         // Note about focus preservation
@@ -168,7 +168,7 @@ struct SecureFieldVisual: View {
                                 .clipShape(RoundedRectangle(cornerRadius: 10))
                             if !password.isEmpty {
                                 Image(systemName: "lock.fill")
-                                    .foregroundStyle(Color.tfOrange)
+                                    .foregroundStyle(Color.appOrange)
                                     .frame(width: 44, height: 44)
                             }
                         }
@@ -227,11 +227,11 @@ struct SecureFieldExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "SecureField(\"Password\", text: $pass) - same API as TextField but masks input.", color: .tfOrange)
-                StepRow(number: 2, text: "Show/hide: swap between SecureField and TextField in an if/else based on showPassword state.", color: .tfOrange)
-                StepRow(number: 3, text: "Retain focus when toggling: store @FocusState and set it = true after toggling show/hide.", color: .tfOrange)
-                StepRow(number: 4, text: ".textContentType(.password) - existing password autofill. .textContentType(.newPassword) - strong suggestion.", color: .tfOrange)
-                StepRow(number: 5, text: "Strength: regex on the password string for uppercase, digits, specials. Display as progress segments.", color: .tfOrange)
+                StepRow(number: 1, text: "SecureField(\"Password\", text: $pass) - same API as TextField but masks input.", color: .appOrange)
+                StepRow(number: 2, text: "Show/hide: swap between SecureField and TextField in an if/else based on showPassword state.", color: .appOrange)
+                StepRow(number: 3, text: "Retain focus when toggling: store @FocusState and set it = true after toggling show/hide.", color: .appOrange)
+                StepRow(number: 4, text: ".textContentType(.password) - existing password autofill. .textContentType(.newPassword) - strong suggestion.", color: .appOrange)
+                StepRow(number: 5, text: "Strength: regex on the password string for uppercase, digits, specials. Display as progress segments.", color: .appOrange)
             }
 
             CalloutBox(style: .warning, title: "Focus is lost when swapping field types", contentBody: "SwiftUI treats SecureField and TextField as different views. Switching between them with if/else destroys one and creates the other - focus is lost. Store @FocusState and re-set it to true immediately after the toggle.")

@@ -22,12 +22,12 @@ struct TVSidebarVisual: View {
                 HStack {
                     Label("iPad sidebar", systemImage: "sidebar.leading")
                         .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(Color.tvBlue)
+                        .foregroundStyle(Color.appNavyBlue)
                     Spacer()
                     Text("iOS 18+")
-                        .font(.system(size: 10, weight: .semibold)).foregroundStyle(Color.tvBlue)
+                        .font(.system(size: 10, weight: .semibold)).foregroundStyle(Color.appNavyBlue)
                         .padding(.horizontal, 8).padding(.vertical, 3)
-                        .background(Color.tvBlueLight).clipShape(Capsule())
+                        .background(Color.appNavyBlueLight).clipShape(Capsule())
                 }
 
                 HStack(spacing: 8) {
@@ -37,9 +37,9 @@ struct TVSidebarVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.tvBlue : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appNavyBlue : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.tvBlueLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appNavyBlueLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -53,7 +53,7 @@ struct TVSidebarVisual: View {
                         deviceCard(
                             device: "iPhone / compact",
                             icon: "iphone",
-                            color: .tvBlue,
+                            color: .appNavyBlue,
                             description: "Standard bottom tab bar - normal TabView behaviour",
                             shows: true
                         )
@@ -73,11 +73,11 @@ struct TVSidebarVisual: View {
                         )
 
                         HStack(spacing: 6) {
-                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.tvBlue)
+                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.appNavyBlue)
                             Text("One modifier - TabView adapts to the platform and horizontal size class automatically.")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
-                        .padding(8).background(Color.tvBlueLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appNavyBlueLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     }
 
                 case 1:
@@ -89,8 +89,8 @@ struct TVSidebarVisual: View {
                             ZStack(alignment: .bottom) {
                                 RoundedRectangle(cornerRadius: 12).fill(Color(.secondarySystemBackground)).frame(height: 130)
                                 VStack(spacing: 4) {
-                                    Image(systemName: "house.fill").font(.system(size: 20)).foregroundStyle(Color.tvBlue)
-                                    Text("Home").font(.system(size: 10)).foregroundStyle(Color.tvBlue)
+                                    Image(systemName: "house.fill").font(.system(size: 20)).foregroundStyle(Color.appNavyBlue)
+                                    Text("Home").font(.system(size: 10)).foregroundStyle(Color.appNavyBlue)
                                 }
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
 
@@ -99,7 +99,7 @@ struct TVSidebarVisual: View {
                                     ForEach(["house.fill", "magnifyingglass", "person.fill"], id: \.self) { icon in
                                         Image(systemName: icon)
                                             .font(.system(size: 14))
-                                            .foregroundStyle(icon == "house.fill" ? Color.tvBlue : Color(.systemGray4))
+                                            .foregroundStyle(icon == "house.fill" ? Color.appNavyBlue : Color(.systemGray4))
                                             .frame(maxWidth: .infinity)
                                     }
                                 }
@@ -117,18 +117,18 @@ struct TVSidebarVisual: View {
                             HStack(spacing: 0) {
                                 // Sidebar
                                 VStack(alignment: .leading, spacing: 4) {
-                                    Text("App").font(.system(size: 9, weight: .bold)).foregroundStyle(Color.tvBlue).padding(.bottom, 4)
+                                    Text("App").font(.system(size: 9, weight: .bold)).foregroundStyle(Color.appNavyBlue).padding(.bottom, 4)
                                     ForEach([(Icon: "house.fill", name: "Home", selected: true),
                                              (Icon: "magnifyingglass", name: "Search", selected: false),
                                              (Icon: "person.fill", name: "Profile", selected: false)], id: \.name) { item in
                                         HStack(spacing: 5) {
                                             Image(systemName: item.Icon).font(.system(size: 10))
-                                                .foregroundStyle(item.selected ? Color.tvBlue : .secondary)
+                                                .foregroundStyle(item.selected ? Color.appNavyBlue : .secondary)
                                             Text(item.name).font(.system(size: 9))
-                                                .foregroundStyle(item.selected ? Color.tvBlue : .secondary)
+                                                .foregroundStyle(item.selected ? Color.appNavyBlue : .secondary)
                                         }
                                         .padding(.horizontal, 6).padding(.vertical, 3)
-                                        .background(item.selected ? Color.tvBlueLight : Color.clear)
+                                        .background(item.selected ? Color.appNavyBlueLight : Color.clear)
                                         .clipShape(RoundedRectangle(cornerRadius: 5))
                                     }
                                 }
@@ -138,8 +138,8 @@ struct TVSidebarVisual: View {
                                 Divider()
 
                                 VStack(spacing: 4) {
-                                    Image(systemName: "house.fill").font(.system(size: 18)).foregroundStyle(Color.tvBlue)
-                                    Text("Home").font(.system(size: 11)).foregroundStyle(Color.tvBlue)
+                                    Image(systemName: "house.fill").font(.system(size: 18)).foregroundStyle(Color.appNavyBlue)
+                                    Text("Home").font(.system(size: 11)).foregroundStyle(Color.appNavyBlue)
                                 }
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                                 .background(Color(.systemBackground))
@@ -178,11 +178,11 @@ TabView {
                                 (".tabViewStyle(.tabBarOnly)", "Forces tab bar on all sizes"),
                             ], id: \.0) { code, detail in
                                 HStack(spacing: 8) {
-                                    Text(code).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.tvBlue)
+                                    Text(code).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.appNavyBlue)
                                     Spacer()
                                     Text(detail).font(.system(size: 9)).foregroundStyle(.secondary).multilineTextAlignment(.trailing)
                                 }
-                                .padding(6).background(Color.tvBlueLight.opacity(0.6)).clipShape(RoundedRectangle(cornerRadius: 6))
+                                .padding(6).background(Color.appNavyBlueLight.opacity(0.6)).clipShape(RoundedRectangle(cornerRadius: 6))
                             }
                         }
                     }
@@ -205,8 +205,8 @@ TabView {
     func codeBlock(_ text: String) -> some View {
         Text(text)
             .font(.system(size: 9, design: .monospaced))
-            .foregroundStyle(Color.tvBlue)
-            .padding(10).background(Color.tvBlueLight).clipShape(RoundedRectangle(cornerRadius: 8))
+            .foregroundStyle(Color.appNavyBlue)
+            .padding(10).background(Color.appNavyBlueLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }
 
@@ -218,11 +218,11 @@ struct TVSidebarExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: ".tabViewStyle(.sidebarAdaptable) - sidebar on iPad, tab bar on iPhone. One modifier does both.", color: .tvBlue)
-                StepRow(number: 2, text: "Tab(\"Title\", systemImage:) { content } - iOS 18 typed tab. Cleaner than .tabItem.", color: .tvBlue)
-                StepRow(number: 3, text: "TabSection(\"Section Title\") { Tab; Tab } - groups sidebar items with a section header.", color: .tvBlue)
-                StepRow(number: 4, text: ".tabViewStyle(.tabBarOnly) - forces tab bar even on iPad.", color: .tvBlue)
-                StepRow(number: 5, text: "@Environment(\\.horizontalSizeClass) - read the current size class to conditionally adapt UI.", color: .tvBlue)
+                StepRow(number: 1, text: ".tabViewStyle(.sidebarAdaptable) - sidebar on iPad, tab bar on iPhone. One modifier does both.", color: .appNavyBlue)
+                StepRow(number: 2, text: "Tab(\"Title\", systemImage:) { content } - iOS 18 typed tab. Cleaner than .tabItem.", color: .appNavyBlue)
+                StepRow(number: 3, text: "TabSection(\"Section Title\") { Tab; Tab } - groups sidebar items with a section header.", color: .appNavyBlue)
+                StepRow(number: 4, text: ".tabViewStyle(.tabBarOnly) - forces tab bar even on iPad.", color: .appNavyBlue)
+                StepRow(number: 5, text: "@Environment(\\.horizontalSizeClass) - read the current size class to conditionally adapt UI.", color: .appNavyBlue)
             }
 
             CalloutBox(style: .info, title: "iOS 17 and earlier", contentBody: "Before iOS 18, NavigationSplitView is the standard pattern for sidebar navigation on iPad. The new .sidebarAdaptable is iOS 18+ only. For broad compatibility, use NavigationSplitView or conditionally check the size class.")

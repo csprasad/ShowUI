@@ -30,7 +30,7 @@ struct CBNetworkingVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Networking with Combine", systemImage: "network")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 tabSelector(demos: demos, selected: $selectedDemo)
 
@@ -47,7 +47,7 @@ struct CBNetworkingVisual: View {
         VStack(spacing: 8) {
             // Pipeline anatomy
             VStack(spacing: 4) {
-                pipelineStep(icon: "network", label: "URLSession.dataTaskPublisher(for: url)", color: .paletteOrange,
+                pipelineStep(icon: "network", label: "URLSession.dataTaskPublisher(for: url)", color: .appOrange,
                              detail: "Publisher<(data: Data, response: URLResponse), URLError>")
                 pipelineArrow
                 pipelineStep(icon: "exclamationmark.circle", label: ".tryMap { validateStatusCode($0.response) }", color: Color(hex: "#7C3AED"),
@@ -59,7 +59,7 @@ struct CBNetworkingVisual: View {
                 pipelineStep(icon: "curlybraces", label: ".decode(type: [Item].self, decoder: JSONDecoder())", color: Color(hex: "#1D4ED8"),
                              detail: "Decode JSON → Codable model. Failure becomes Error")
                 pipelineArrow
-                pipelineStep(icon: "arrow.up.to.line", label: ".receive(on: RunLoop.main)", color: .paletteOrange,
+                pipelineStep(icon: "arrow.up.to.line", label: ".receive(on: RunLoop.main)", color: .appOrange,
                              detail: "Hop to main thread for UI update")
                 pipelineArrow
                 pipelineStep(icon: "tray.fill", label: ".sink / .assign(to: &$items)", color: Color.formGreen,
@@ -77,7 +77,7 @@ struct CBNetworkingVisual: View {
             }
             .font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
             .frame(maxWidth: .infinity).padding(.vertical, 10)
-            .background(simulationState == .loading ? Color(.systemGray4) : Color.paletteOrange)
+            .background(simulationState == .loading ? Color(.systemGray4) : Color.appOrange)
             .clipShape(RoundedRectangle(cornerRadius: 10))
             .buttonStyle(PressableButtonStyle()).disabled(simulationState == .loading)
 
@@ -110,13 +110,13 @@ struct CBNetworkingVisual: View {
             .frame(maxWidth: .infinity, minHeight: 40, alignment: .topLeading)
             .padding(8).background(Color(.systemFill)).clipShape(RoundedRectangle(cornerRadius: 8))
 
-            PlainCodeBlock(fgColor: Color.paletteOrange, bgColor: Color.paletteOrangeLight, code: ".retry(3)\n    .mapError { AppError.network($0) }\n    .decode(type: Response.self, decoder: JSONDecoder())\n    .catch { _ in Just(Response.empty) }")
+            PlainCodeBlock(fgColor: Color.appOrange, bgColor: Color.appOrangeLight, code: ".retry(3)\n    .mapError { AppError.network($0) }\n    .decode(type: Response.self, decoder: JSONDecoder())\n    .catch { _ in Just(Response.empty) }")
         }
     }
 
     var fullPipelineView: some View {
         VStack(spacing: 8) {
-            PlainCodeBlock(fgColor: Color.paletteOrange, bgColor: Color.paletteOrangeLight, code: """
+            PlainCodeBlock(fgColor: Color.appOrange, bgColor: Color.appOrangeLight, code: """
 // Complete production-grade network pipeline
 func fetchItems(page: Int) -> AnyPublisher<[Item], Never> {
     let url = URL(string: "https://api.example.com/items?page=\\(page)")!
@@ -165,7 +165,7 @@ fetchItems(page: 1)
     }
     var stateColor: Color {
         switch simulationState {
-        case .loading: return .paletteOrange
+        case .loading: return .appOrange
         case .success: return .formGreen
         case .failure: return .animCoral
         case .idle: return .secondary
@@ -183,11 +183,11 @@ fetchItems(page: 1)
     func simulateRequest() {
         simulationState = .loading; log = []
         let steps: [(Double, String, Color)] = [
-            (0.2, "dataTaskPublisher started", .paletteOrange),
+            (0.2, "dataTaskPublisher started", .appOrange),
             (0.5, ".retry(2) armed", Color(hex: "#7C3AED")),
             (0.8, "Response received: 200 OK, 1.2KB", Color(hex: "#0F766E")),
             (1.1, ".decode<[Item]> succeeded: 5 items", Color(hex: "#1D4ED8")),
-            (1.4, ".receive(on: RunLoop.main) hop", .paletteOrange),
+            (1.4, ".receive(on: RunLoop.main) hop", .appOrange),
             (1.7, "→ assign to $items ✓", Color.formGreen),
         ]
         for (delay, text, color) in steps {
@@ -223,9 +223,9 @@ fetchItems(page: 1)
                 } label: {
                     Text(demos[i])
                         .font(.system(size: 11, weight: selected.wrappedValue == i ? .semibold : .regular))
-                        .foregroundStyle(selected.wrappedValue == i ? Color.paletteOrange : .secondary)
+                        .foregroundStyle(selected.wrappedValue == i ? Color.appOrange : .secondary)
                         .frame(maxWidth: .infinity).padding(.vertical, 7)
-                        .background(selected.wrappedValue == i ? Color.paletteOrangeLight : Color(.systemFill))
+                        .background(selected.wrappedValue == i ? Color.appOrangeLight : Color(.systemFill))
                         .clipShape(RoundedRectangle(cornerRadius: 8))
                 }
                 .buttonStyle(PressableButtonStyle())
@@ -242,12 +242,12 @@ struct CBNetworkingExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "URLSession.shared.dataTaskPublisher(for: url) - async network request as a publisher.", color: .paletteOrange)
-                StepRow(number: 2, text: ".retry(3) - retry on failure. Best for transient network errors.", color: .paletteOrange)
-                StepRow(number: 3, text: ".tryMap - validate HTTP status code. Throws on 4xx/5xx to surface real errors.", color: .paletteOrange)
-                StepRow(number: 4, text: ".decode(type: T.self, decoder: JSONDecoder()) - parse JSON to Codable model.", color: .paletteOrange)
-                StepRow(number: 5, text: ".eraseToAnyPublisher() - hide concrete publisher type in function return type.", color: .paletteOrange)
-                StepRow(number: 6, text: "AnyPublisher<Output, Failure> - the type-erased return type for network functions.", color: .paletteOrange)
+                StepRow(number: 1, text: "URLSession.shared.dataTaskPublisher(for: url) - async network request as a publisher.", color: .appOrange)
+                StepRow(number: 2, text: ".retry(3) - retry on failure. Best for transient network errors.", color: .appOrange)
+                StepRow(number: 3, text: ".tryMap - validate HTTP status code. Throws on 4xx/5xx to surface real errors.", color: .appOrange)
+                StepRow(number: 4, text: ".decode(type: T.self, decoder: JSONDecoder()) - parse JSON to Codable model.", color: .appOrange)
+                StepRow(number: 5, text: ".eraseToAnyPublisher() - hide concrete publisher type in function return type.", color: .appOrange)
+                StepRow(number: 6, text: "AnyPublisher<Output, Failure> - the type-erased return type for network functions.", color: .appOrange)
             }
 
             CodeBlock(code: """

@@ -21,7 +21,7 @@ struct SDPatternsVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Patterns & pitfalls", systemImage: "exclamationmark.triangle.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.sdBlue)
+                    .foregroundStyle(Color.appPeriwinkle)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -30,9 +30,9 @@ struct SDPatternsVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.sdBlue : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appPeriwinkle : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.sdBlueLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appPeriwinkleLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -102,11 +102,11 @@ actor DataProcessor {
 """)
 
                         HStack(spacing: 6) {
-                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.sdBlue)
+                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.appPeriwinkle)
                             Text("Background contexts auto-merge changes to the main context - @Query updates automatically.")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
-                        .padding(8).background(Color.sdBlueLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appPeriwinkleLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     }
 
                 default:
@@ -174,8 +174,8 @@ extension ModelContainer {
             }
             if bad {
                 HStack(spacing: 4) {
-                    Image(systemName: "arrow.right").font(.system(size: 9)).foregroundStyle(Color.sdBlue)
-                    Text(fix).font(.system(size: 10)).foregroundStyle(Color.sdBlue)
+                    Image(systemName: "arrow.right").font(.system(size: 9)).foregroundStyle(Color.appPeriwinkle)
+                    Text(fix).font(.system(size: 10)).foregroundStyle(Color.appPeriwinkle)
                 }.padding(.leading, 18)
             }
         }.frame(maxWidth: .infinity, alignment: .leading)
@@ -183,8 +183,8 @@ extension ModelContainer {
     }
 
     func codeBlock(_ text: String) -> some View {
-        Text(text).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.sdBlue) 
-            .padding(8).background(Color.sdBlueLight).clipShape(RoundedRectangle(cornerRadius: 8))
+        Text(text).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.appPeriwinkle) 
+            .padding(8).background(Color.appPeriwinkleLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }
 
@@ -196,11 +196,11 @@ struct SDPatternsExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "VersionedSchema from day one - even if you never migrate, you need it to migrate later.", color: .sdBlue)
-                StepRow(number: 2, text: "@MainActor on your @Model class - guarantees all mutations happen on the main thread.", color: .sdBlue)
-                StepRow(number: 3, text: "@Query at the view level - don't over-use it. Pass items down as parameters to child views.", color: .sdBlue)
-                StepRow(number: 4, text: "In-memory ModelContainer for previews and tests - never touches the real database.", color: .sdBlue)
-                StepRow(number: 5, text: "Background contexts for bulk imports - create ModelContext(container) on a background Task.", color: .sdBlue)
+                StepRow(number: 1, text: "VersionedSchema from day one - even if you never migrate, you need it to migrate later.", color: .appPeriwinkle)
+                StepRow(number: 2, text: "@MainActor on your @Model class - guarantees all mutations happen on the main thread.", color: .appPeriwinkle)
+                StepRow(number: 3, text: "@Query at the view level - don't over-use it. Pass items down as parameters to child views.", color: .appPeriwinkle)
+                StepRow(number: 4, text: "In-memory ModelContainer for previews and tests - never touches the real database.", color: .appPeriwinkle)
+                StepRow(number: 5, text: "Background contexts for bulk imports - create ModelContext(container) on a background Task.", color: .appPeriwinkle)
             }
 
             CalloutBox(style: .danger, title: "Mark models @MainActor", contentBody: "SwiftData models are not thread-safe by default. Mutating model properties off the main thread causes data races and crashes. Mark @Model classes @MainActor to make mutations safe, or carefully use background ModelContext instances that are created and destroyed on the same thread.")

@@ -13,7 +13,7 @@ import SwiftUI
 
 // MARK: - Custom TextFieldStyles
 struct OutlinedTextFieldStyle: TextFieldStyle {
-    var color: Color = .tfOrange
+    var color: Color = .appOrange
     var isFocused: Bool = false
 
     func _body(configuration: TextField<Self._Label>) -> some View {
@@ -33,7 +33,7 @@ struct OutlinedTextFieldStyle: TextFieldStyle {
 }
 
 struct UnderlineTextFieldStyle: TextFieldStyle {
-    var color: Color = .tfOrange
+    var color: Color = .appOrange
     var isFocused: Bool = false
 
     func _body(configuration: TextField<Self._Label>) -> some View {
@@ -80,7 +80,7 @@ struct CustomTFStyleVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Custom TextField style", systemImage: "paintbrush.pointed.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.tfOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -89,9 +89,9 @@ struct CustomTFStyleVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.tfOrange : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appOrange : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.tfOrangeLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appOrangeLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -135,7 +135,7 @@ struct CustomTFStyleVisual: View {
                     // Animated focus border
                     VStack(spacing: 14) {
                         TextField("Focused orange border", text: $text1)
-                            .textFieldStyle(OutlinedTextFieldStyle(color: .tfOrange, isFocused: focus1))
+                            .textFieldStyle(OutlinedTextFieldStyle(color: .appOrange, isFocused: focus1))
                             .focused($focus1)
 
                         TextField("Focused blue border", text: $text2)
@@ -143,22 +143,22 @@ struct CustomTFStyleVisual: View {
                             .focused($focus2)
 
                         TextField("Focused purple border", text: $text3)
-                            .textFieldStyle(OutlinedTextFieldStyle(color: .ssPurple, isFocused: focus3))
+                            .textFieldStyle(OutlinedTextFieldStyle(color: .appPurple, isFocused: focus3))
                             .focused($focus3)
 
                         HStack(spacing: 6) {
-                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.tfOrange)
+                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.appOrange)
                             Text("Tap each field - the border animates in using @FocusState passed to the style")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
-                        .padding(8).background(Color.tfOrangeLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appOrangeLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     }
 
                 default:
                     // Shake on error
                     VStack(spacing: 12) {
                         HStack(spacing: 10) {
-                            Image(systemName: "lock.fill").foregroundStyle(Color.tfOrange)
+                            Image(systemName: "lock.fill").foregroundStyle(Color.appOrange)
                             TextField("Enter password", text: $text1)
                                 .textFieldStyle(.plain)
                         }
@@ -201,11 +201,11 @@ struct CustomTFStyleExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "struct MyStyle: TextFieldStyle { func _body(configuration:) -> some View { configuration … } }", color: .tfOrange)
-                StepRow(number: 2, text: "configuration is the TextField itself - wrap it with padding, background, overlay.", color: .tfOrange)
-                StepRow(number: 3, text: "Pass isFocused: Bool to the style struct - animate background/border based on it.", color: .tfOrange)
-                StepRow(number: 4, text: "ShakeModifier: GeometryEffect uses sin() to oscillate horizontal translation - classic error shake.", color: .tfOrange)
-                StepRow(number: 5, text: "Trigger shake: withAnimation(.default) { shakeAmount += 1 } - incrementing triggers the effect.", color: .tfOrange)
+                StepRow(number: 1, text: "struct MyStyle: TextFieldStyle { func _body(configuration:) -> some View { configuration … } }", color: .appOrange)
+                StepRow(number: 2, text: "configuration is the TextField itself - wrap it with padding, background, overlay.", color: .appOrange)
+                StepRow(number: 3, text: "Pass isFocused: Bool to the style struct - animate background/border based on it.", color: .appOrange)
+                StepRow(number: 4, text: "ShakeModifier: GeometryEffect uses sin() to oscillate horizontal translation - classic error shake.", color: .appOrange)
+                StepRow(number: 5, text: "Trigger shake: withAnimation(.default) { shakeAmount += 1 } - incrementing triggers the effect.", color: .appOrange)
             }
 
             CalloutBox(style: .warning, title: "_body is a private API", contentBody: "TextFieldStyle's _body(configuration:) uses an underscore - it's technically private API. It works reliably but Apple hasn't officially documented the protocol. For production, wrapping in a ViewModifier or View extension is safer and fully supported.")

@@ -32,7 +32,7 @@ struct BuiltInModifierVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Built-in modifier deep dive", systemImage: "square.on.square.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.vmGreen)
+                    .foregroundStyle(Color.appDeepGreen)
 
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 6) {
@@ -42,9 +42,9 @@ struct BuiltInModifierVisual: View {
                             } label: {
                                 Text(".\(modifiers[i])")
                                     .font(.system(size: 10, weight: selectedModifier == i ? .semibold : .regular, design: .monospaced))
-                                    .foregroundStyle(selectedModifier == i ? Color.vmGreen : .secondary)
+                                    .foregroundStyle(selectedModifier == i ? Color.appDeepGreen : .secondary)
                                     .padding(.horizontal, 10).padding(.vertical, 6)
-                                    .background(selectedModifier == i ? Color.vmGreenLight : Color(.systemFill))
+                                    .background(selectedModifier == i ? Color.appForestGreenLight : Color(.systemFill))
                                     .clipShape(Capsule())
                             }
                             .buttonStyle(PressableButtonStyle())
@@ -77,7 +77,7 @@ struct BuiltInModifierVisual: View {
                 RoundedRectangle(cornerRadius: 16)
                     .fill(Color(.systemBackground))
                     .frame(width: 120, height: 60)
-                    .shadow(color: Color.vmGreen.opacity(0.35), radius: shadowRadius, x: shadowX, y: shadowY)
+                    .shadow(color: Color.appDeepGreen.opacity(0.35), radius: shadowRadius, x: shadowX, y: shadowY)
                     .overlay(Text("Shadow").font(.system(size: 12)).foregroundStyle(.secondary)).padding(.bottom)
 
                 VStack(spacing: 5) {
@@ -93,7 +93,7 @@ struct BuiltInModifierVisual: View {
                 ZStack {
                     GradientPlaceholder(index: 9)
                         .frame(width: 120, height: 80)
-                        .background(LinearGradient(colors: [.vmGreen, Color(hex: "#4ADE80")], startPoint: .topLeading, endPoint: .bottomTrailing))
+                        .background(LinearGradient(colors: [.appDeepGreen, Color(hex: "#4ADE80")], startPoint: .topLeading, endPoint: .bottomTrailing))
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                         .overlay(alignment: alignments[overlayAlignment].1) {
                             if showOverlay {
@@ -112,9 +112,9 @@ struct BuiltInModifierVisual: View {
                 HStack(spacing: 4) {
                     Button { withAnimation { showOverlay.toggle() } } label: {
                         Text(showOverlay ? "Hide" : "Show")
-                            .font(.system(size: 10, weight: .semibold)).foregroundStyle(Color.vmGreen)
+                            .font(.system(size: 10, weight: .semibold)).foregroundStyle(Color.appDeepGreen)
                             .padding(.horizontal, 8).padding(.vertical, 4)
-                            .background(Color.vmGreenLight).clipShape(Capsule())
+                            .background(Color.appForestGreenLight).clipShape(Capsule())
                     }.buttonStyle(PressableButtonStyle())
                     Text("Alignment:").font(.system(size: 10)).foregroundStyle(.secondary)
                 }
@@ -126,7 +126,7 @@ struct BuiltInModifierVisual: View {
                                 .font(.system(size: 9, design: .monospaced))
                                 .foregroundStyle(overlayAlignment == i ? .white : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 8)
-                                .background(overlayAlignment == i ? Color.vmGreen : Color(.systemFill))
+                                .background(overlayAlignment == i ? Color.appDeepGreen : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 4))
                         }.buttonStyle(PressableButtonStyle())
                     }
@@ -140,13 +140,13 @@ struct BuiltInModifierVisual: View {
                     VStack(spacing: 4) {
                         Text("Color").font(.system(size: 11)).foregroundStyle(.secondary)
                         Text("Bg").font(.system(size: 14, weight: .bold))
-                            .padding(10).background(Color.vmGreenLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                            .padding(10).background(Color.appForestGreenLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     }
                     VStack(spacing: 4) {
                         Text("Gradient").font(.system(size: 11)).foregroundStyle(.secondary)
                         Text("Bg").font(.system(size: 14, weight: .bold)).foregroundStyle(.white)
                             .padding(10)
-                            .background(LinearGradient(colors: [.vmGreen, Color(hex: "#4ADE80")], startPoint: .topLeading, endPoint: .bottomTrailing))
+                            .background(LinearGradient(colors: [.appDeepGreen, Color(hex: "#4ADE80")], startPoint: .topLeading, endPoint: .bottomTrailing))
                             .clipShape(RoundedRectangle(cornerRadius: 8))
                     }
                     VStack(spacing: 4) {
@@ -158,7 +158,7 @@ struct BuiltInModifierVisual: View {
                         Text("Shape").font(.system(size: 11)).foregroundStyle(.secondary)
                         Text("Bg").font(.system(size: 14, weight: .bold))
                             .padding(10)
-                            .background(RoundedRectangle(cornerRadius: 8).fill(Color.vmGreenLight).stroke(Color.vmGreen, lineWidth: 1.5))
+                            .background(RoundedRectangle(cornerRadius: 8).fill(Color.appForestGreenLight).stroke(Color.appDeepGreen, lineWidth: 1.5))
                     }
                 }
                 Text(".background accepts Color, Gradient, Material, or any ShapeStyle")
@@ -188,7 +188,7 @@ struct BuiltInModifierVisual: View {
                 HStack(spacing: 20) {
                     VStack(spacing: 6) {
                         HStack(spacing: 10) {
-                            Image(systemName: "star").font(.system(size: 20)).foregroundStyle(Color.vmGreen)
+                            Image(systemName: "star").font(.system(size: 20)).foregroundStyle(Color.appDeepGreen)
                             Spacer().frame(width: 20)
                             Text("Title").font(.system(size: 13))
                         }
@@ -198,14 +198,14 @@ struct BuiltInModifierVisual: View {
                     }
                     VStack(spacing: 6) {
                         HStack(spacing: 10) {
-                            Image(systemName: "star").font(.system(size: 20)).foregroundStyle(Color.vmGreen)
+                            Image(systemName: "star").font(.system(size: 20)).foregroundStyle(Color.appDeepGreen)
                             Spacer().frame(width: 20)
                             Text("Title").font(.system(size: 13))
                         }
-                        .padding(10).background(Color.vmGreenLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(10).background(Color.appForestGreenLight).clipShape(RoundedRectangle(cornerRadius: 8))
                         .contentShape(Rectangle())
                         .onTapGesture { }
-                        Text(".contentShape(Rectangle())\nfull row tappable ✓").font(.system(size: 8)).foregroundStyle(Color.vmGreen).multilineTextAlignment(.center)
+                        Text(".contentShape(Rectangle())\nfull row tappable ✓").font(.system(size: 8)).foregroundStyle(Color.appDeepGreen).multilineTextAlignment(.center)
                     }
                 }
             }
@@ -215,9 +215,9 @@ struct BuiltInModifierVisual: View {
     func sliderRow(_ label: String, value: Binding<CGFloat>, range: ClosedRange<CGFloat>) -> some View {
         HStack(spacing: 8) {
             Text(label).font(.system(size: 10)).foregroundStyle(.secondary).frame(width: 36)
-            Slider(value: value, in: range).tint(.vmGreen)
+            Slider(value: value, in: range).tint(.appDeepGreen)
             Text(String(format: "%.0f", value.wrappedValue))
-                .font(.system(size: 10, design: .monospaced)).foregroundStyle(Color.vmGreen).frame(width: 24)
+                .font(.system(size: 10, design: .monospaced)).foregroundStyle(Color.appDeepGreen).frame(width: 24)
         }
     }
 }
@@ -230,11 +230,11 @@ struct BuiltInModifierExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: ".shadow(color:radius:x:y:) - color defaults to black at 33% opacity. Shadow is on the outside of clipShape.", color: .vmGreen)
-                StepRow(number: 2, text: ".overlay(alignment:) { view } - places a view on top. alignment controls where. Applied after clipShape follows the shape.", color: .vmGreen)
-                StepRow(number: 3, text: ".background accepts Color, Gradient, Material, or any ShapeStyle - even a custom Shape with fill+stroke.", color: .vmGreen)
-                StepRow(number: 4, text: ".clipShape(shape, style:) - any Shape works. .continuous on RoundedRectangle for smooth iOS-style corners.", color: .vmGreen)
-                StepRow(number: 5, text: ".contentShape(shape) - defines the interaction area. Critical for HStack rows where gaps would otherwise be non-tappable.", color: .vmGreen)
+                StepRow(number: 1, text: ".shadow(color:radius:x:y:) - color defaults to black at 33% opacity. Shadow is on the outside of clipShape.", color: .appDeepGreen)
+                StepRow(number: 2, text: ".overlay(alignment:) { view } - places a view on top. alignment controls where. Applied after clipShape follows the shape.", color: .appDeepGreen)
+                StepRow(number: 3, text: ".background accepts Color, Gradient, Material, or any ShapeStyle - even a custom Shape with fill+stroke.", color: .appDeepGreen)
+                StepRow(number: 4, text: ".clipShape(shape, style:) - any Shape works. .continuous on RoundedRectangle for smooth iOS-style corners.", color: .appDeepGreen)
+                StepRow(number: 5, text: ".contentShape(shape) - defines the interaction area. Critical for HStack rows where gaps would otherwise be non-tappable.", color: .appDeepGreen)
             }
 
             CalloutBox(style: .warning, title: "contentShape is required for HStack tap targets", contentBody: "HStack { Image(); Spacer(); Text() }.onTapGesture - only the Image and Text are tappable. The Spacer gap in the middle is not. Add .contentShape(Rectangle()) to make the entire row tappable.")

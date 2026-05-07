@@ -39,7 +39,7 @@ struct TFInListVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("TextField in Lists", systemImage: "list.bullet.rectangle.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.tfOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -48,9 +48,9 @@ struct TFInListVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.tfOrange : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appOrange : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.tfOrangeLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appOrangeLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -90,13 +90,13 @@ struct TFInListVisual: View {
                                         withAnimation { editingID = nil }
                                     } label: {
                                         Image(systemName: "checkmark.circle.fill")
-                                            .foregroundStyle(Color.tfOrange)
+                                            .foregroundStyle(Color.appOrange)
                                     }
                                     .buttonStyle(PressableButtonStyle())
                                 }
                             }
                             .padding(.horizontal, 14).padding(.vertical, 10)
-                            .background(editingID == item.id ? Color.tfOrangeLight : Color(.systemBackground))
+                            .background(editingID == item.id ? Color.appOrangeLight : Color(.systemBackground))
                             .animation(.spring(response: 0.25), value: editingID == item.id)
 
                             if item.id != items.last?.id { Divider().padding(.leading, 40) }
@@ -122,7 +122,7 @@ struct TFInListVisual: View {
                         }
                         Divider().padding(.leading, 40)
                         HStack(spacing: 10) {
-                            Image(systemName: "plus.circle.fill").foregroundStyle(Color.tfOrange).font(.system(size: 16))
+                            Image(systemName: "plus.circle.fill").foregroundStyle(Color.appOrange).font(.system(size: 16))
                             TextField("Add new item…", text: $newItemText)
                                 .textFieldStyle(.plain)
                                 .font(.system(size: 14))
@@ -164,7 +164,7 @@ struct TFInListVisual: View {
                                 }
                             }
                             .padding(.horizontal, 14).padding(.vertical, 10)
-                            .background(item.isEditing ? Color.tfOrangeLight : Color(.systemBackground))
+                            .background(item.isEditing ? Color.appOrangeLight : Color(.systemBackground))
                             .swipeActions(edge: .trailing) {
                                 Button {
                                     withAnimation(.spring(response: 0.25)) {
@@ -174,7 +174,7 @@ struct TFInListVisual: View {
                                 } label: {
                                     Label("Rename", systemImage: "pencil")
                                 }
-                                .tint(.tfOrange)
+                                .tint(.appOrange)
                             }
                             .animation(.spring(response: 0.25), value: item.isEditing)
 
@@ -199,12 +199,12 @@ struct TFInListExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Track editingID: UUID? - nil = display mode, non-nil = which row is editing.", color: .tfOrange)
-                StepRow(number: 2, text: "if editingID == item.id { TextField } else { Text } - swap on tap.", color: .tfOrange)
-                StepRow(number: 3, text: "DispatchQueue.main.async { focus = item.id } - set focus one run-loop after state change to ensure the field exists.", color: .tfOrange)
-                StepRow(number: 4, text: ".onSubmit { editingID = nil } - Return key commits and exits edit mode.", color: .tfOrange)
-                StepRow(number: 5, text: ".swipeActions { } - exposes Rename button in swipe tray that enters edit mode.", color: .tfOrange)
-                StepRow(number: 6, text: "For @Binding in ForEach: use ForEach($items) { $item in } to get a binding per item.", color: .tfOrange)
+                StepRow(number: 1, text: "Track editingID: UUID? - nil = display mode, non-nil = which row is editing.", color: .appOrange)
+                StepRow(number: 2, text: "if editingID == item.id { TextField } else { Text } - swap on tap.", color: .appOrange)
+                StepRow(number: 3, text: "DispatchQueue.main.async { focus = item.id } - set focus one run-loop after state change to ensure the field exists.", color: .appOrange)
+                StepRow(number: 4, text: ".onSubmit { editingID = nil } - Return key commits and exits edit mode.", color: .appOrange)
+                StepRow(number: 5, text: ".swipeActions { } - exposes Rename button in swipe tray that enters edit mode.", color: .appOrange)
+                StepRow(number: 6, text: "For @Binding in ForEach: use ForEach($items) { $item in } to get a binding per item.", color: .appOrange)
             }
 
             CalloutBox(style: .info, title: "Delay focus assignment", contentBody: "Setting focus immediately when switching from Text to TextField can fail because SwiftUI hasn't committed the view tree change yet. DispatchQueue.main.async { focus = id } delays by one run-loop, by which point the TextField exists and can receive focus.")

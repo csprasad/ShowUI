@@ -32,7 +32,7 @@ struct SCInteractiveVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Interactivity", systemImage: "hand.point.up.left.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteBlue)
+                    .foregroundStyle(Color.appBlue)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -41,9 +41,9 @@ struct SCInteractiveVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteBlue : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appBlue : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteBlueLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appBlueLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -56,7 +56,7 @@ struct SCInteractiveVisual: View {
                     VStack(spacing: 8) {
                         Chart(data) { d in
                             BarMark(x: .value("Month", d.month), y: .value("Revenue", d.revenue))
-                                .foregroundStyle(selectedMonth == d.month ? Color.paletteBlue : Color.paletteBlue.opacity(0.4))
+                                .foregroundStyle(selectedMonth == d.month ? Color.appBlue : Color.appBlue.opacity(0.4))
                                 .cornerRadius(4)
                         }
                         .chartXSelection(value: $selectedMonth)
@@ -65,14 +65,14 @@ struct SCInteractiveVisual: View {
 
                         if let m = selectedMonth, let d = data.first(where: { $0.month == m }) {
                             HStack(spacing: 10) {
-                                Image(systemName: "calendar.circle.fill").foregroundStyle(Color.paletteBlue).font(.system(size: 18))
+                                Image(systemName: "calendar.circle.fill").foregroundStyle(Color.appBlue).font(.system(size: 18))
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(d.month).font(.system(size: 13, weight: .semibold))
                                     Text("Revenue: $\(Int(d.revenue))k").font(.system(size: 11)).foregroundStyle(.secondary)
                                 }
                                 Spacer()
                             }
-                            .padding(10).background(Color.paletteBlueLight)
+                            .padding(10).background(Color.appBlueLight)
                             .clipShape(RoundedRectangle(cornerRadius: 10))
                             .transition(.opacity.combined(with: .move(edge: .bottom)))
                         } else {
@@ -88,24 +88,24 @@ struct SCInteractiveVisual: View {
                         Chart(data) { d in
                             AreaMark(x: .value("Month", d.month), y: .value("Revenue", d.revenue))
                                 .interpolationMethod(.catmullRom)
-                                .foregroundStyle(Color.paletteBlue.opacity(0.15))
+                                .foregroundStyle(Color.appBlue.opacity(0.15))
                             LineMark(x: .value("Month", d.month), y: .value("Revenue", d.revenue))
                                 .interpolationMethod(.catmullRom)
-                                .foregroundStyle(Color.paletteBlue)
+                                .foregroundStyle(Color.appBlue)
                                 .lineStyle(StrokeStyle(lineWidth: 2.5))
 
                             if let m = selectedMonth {
                                 RuleMark(x: .value("Selected", m))
-                                    .foregroundStyle(Color.paletteBlue.opacity(0.5))
+                                    .foregroundStyle(Color.appBlue.opacity(0.5))
                                     .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
                                     .annotation(position: .top) {
                                         if let d2 = data.first(where: { $0.month == m }) {
                                             VStack(spacing: 2) {
-                                                Text(d2.month).font(.system(size: 9, weight: .semibold)).foregroundStyle(Color.paletteBlue)
-                                                Text("$\(Int(d2.revenue))k").font(.system(size: 10, weight: .bold)).foregroundStyle(Color.paletteBlue)
+                                                Text(d2.month).font(.system(size: 9, weight: .semibold)).foregroundStyle(Color.appBlue)
+                                                Text("$\(Int(d2.revenue))k").font(.system(size: 10, weight: .bold)).foregroundStyle(Color.appBlue)
                                             }
                                             .padding(.horizontal, 8).padding(.vertical, 4)
-                                            .background(Color.paletteBlueLight)
+                                            .background(Color.appBlueLight)
                                             .clipShape(RoundedRectangle(cornerRadius: 6))
                                             .shadow(color: .black.opacity(0.1), radius: 4)
                                         }
@@ -124,7 +124,7 @@ struct SCInteractiveVisual: View {
                     VStack(spacing: 8) {
                         Chart(data) { d in
                             BarMark(x: .value("Month", d.month), y: .value("Revenue", d.revenue))
-                                .foregroundStyle(isInRange(d.month) ? Color.paletteBlue : Color.paletteBlue.opacity(0.3))
+                                .foregroundStyle(isInRange(d.month) ? Color.appBlue : Color.appBlue.opacity(0.3))
                                 .cornerRadius(3)
                         }
                         .chartXSelection(range: Binding(
@@ -143,11 +143,11 @@ struct SCInteractiveVisual: View {
                             let filtered = data.filter { isInRange($0.month) }
                             let total = filtered.map(\.revenue).reduce(0, +)
                             HStack(spacing: 8) {
-                                Image(systemName: "selection.pin.in.out").foregroundStyle(Color.paletteBlue)
+                                Image(systemName: "selection.pin.in.out").foregroundStyle(Color.appBlue)
                                 Text("\(s)–\(e): \(filtered.count) months, total $\(Int(total))k")
                                     .font(.system(size: 11)).foregroundStyle(.secondary)
                             }
-                            .padding(8).background(Color.paletteBlueLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                            .padding(8).background(Color.appBlueLight).clipShape(RoundedRectangle(cornerRadius: 8))
                         } else {
                             Text("Drag across bars to select a range").font(.system(size: 11)).foregroundStyle(.secondary)
                         }
@@ -173,11 +173,11 @@ struct SCInteractiveExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: ".chartXSelection(value: $selectedMonth) - binds a String? to the tapped X category.", color: .paletteBlue)
-                StepRow(number: 2, text: ".chartXSelection(value: $selectedDate) - works with Date, Int, Double on quantitative axes.", color: .paletteBlue)
-                StepRow(number: 3, text: "RuleMark + .annotation() when selected - creates crosshair tooltip effect.", color: .paletteBlue)
-                StepRow(number: 4, text: ".chartXSelection(range: $range) - drag to select a range of values.", color: .paletteBlue)
-                StepRow(number: 5, text: "Change mark opacity based on selection - highlight selected, dim others.", color: .paletteBlue)
+                StepRow(number: 1, text: ".chartXSelection(value: $selectedMonth) - binds a String? to the tapped X category.", color: .appBlue)
+                StepRow(number: 2, text: ".chartXSelection(value: $selectedDate) - works with Date, Int, Double on quantitative axes.", color: .appBlue)
+                StepRow(number: 3, text: "RuleMark + .annotation() when selected - creates crosshair tooltip effect.", color: .appBlue)
+                StepRow(number: 4, text: ".chartXSelection(range: $range) - drag to select a range of values.", color: .appBlue)
+                StepRow(number: 5, text: "Change mark opacity based on selection - highlight selected, dim others.", color: .appBlue)
             }
 
             CodeBlock(code: """

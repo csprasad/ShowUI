@@ -41,7 +41,7 @@ struct SDCRUDVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("CRUD operations", systemImage: "pencil.and.outline")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.sdBlue)
+                    .foregroundStyle(Color.appPeriwinkle)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -50,9 +50,9 @@ struct SDCRUDVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.sdBlue : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appPeriwinkle : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.sdBlueLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appPeriwinkleLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -78,7 +78,7 @@ struct SDCRUDVisual: View {
                                 }
                             } label: {
                                 Image(systemName: "plus.circle.fill")
-                                    .font(.system(size: 22)).foregroundStyle(Color.sdBlue)
+                                    .font(.system(size: 22)).foregroundStyle(Color.appPeriwinkle)
                             }
                             .buttonStyle(PressableButtonStyle())
                         }
@@ -151,12 +151,12 @@ struct SDCRUDVisual: View {
                                 } label: {
                                     Image(systemName: editingID == item.id ? "checkmark.circle.fill" : "pencil")
                                         .font(.system(size: 14))
-                                        .foregroundStyle(editingID == item.id ? Color.formGreen : Color.sdBlue)
+                                        .foregroundStyle(editingID == item.id ? Color.formGreen : Color.appPeriwinkle)
                                 }
                                 .buttonStyle(PressableButtonStyle())
                             }
                             .padding(.horizontal, 10).padding(.vertical, 8)
-                            .background(editingID == item.id ? Color.sdBlueLight : Color(.systemFill))
+                            .background(editingID == item.id ? Color.appPeriwinkleLight : Color(.systemFill))
                             .clipShape(RoundedRectangle(cornerRadius: 8))
                             .animation(.spring(response: 0.25), value: editingID == item.id)
                         }
@@ -181,13 +181,13 @@ struct SDCRUDVisual: View {
                             .disabled(items.isEmpty)
                             Button("↩ Undo") {
                                 withAnimation(.spring(bounce: 0.3)) { popUndo() }
-                            }.smallSDButton(color: undoStack.isEmpty ? .secondary : .sdBlue)
+                            }.smallSDButton(color: undoStack.isEmpty ? .secondary : .appPeriwinkle)
                             .disabled(undoStack.isEmpty)
                         }
 
                         ForEach(items) { item in
                             HStack(spacing: 8) {
-                                Circle().fill(Color.sdBlue).frame(width: 6, height: 6)
+                                Circle().fill(Color.appPeriwinkle).frame(width: 6, height: 6)
                                 Text(item.title).font(.system(size: 12))
                             }.frame(maxWidth: 120, alignment: .leading)
                             .padding(.horizontal, 10).padding(.vertical, 7)
@@ -195,11 +195,11 @@ struct SDCRUDVisual: View {
                         }
 
                         HStack(spacing: 6) {
-                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.sdBlue)
+                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.appPeriwinkle)
                             Text("Undo stack: \(undoStack.count) states saved · ModelContext has built-in undo support via context.undoManager")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
-                        .padding(8).background(Color.sdBlueLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appPeriwinkleLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     }
                 }
             }
@@ -211,15 +211,15 @@ struct SDCRUDVisual: View {
 
     func actionChip(_ text: String) -> some View {
         HStack(spacing: 6) {
-            Image(systemName: "arrow.right.circle.fill").font(.system(size: 11)).foregroundStyle(Color.sdBlue)
+            Image(systemName: "arrow.right.circle.fill").font(.system(size: 11)).foregroundStyle(Color.appPeriwinkle)
             Text(text).font(.system(size: 10, design: .monospaced)).foregroundStyle(.secondary)
         }
-        .padding(7).background(Color.sdBlueLight).clipShape(RoundedRectangle(cornerRadius: 7))
+        .padding(7).background(Color.appPeriwinkleLight).clipShape(RoundedRectangle(cornerRadius: 7))
     }
 
     func codeNote(_ text: String) -> some View {
-        Text(text).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.sdBlue)
-            .padding(7).background(Color.sdBlueLight).clipShape(RoundedRectangle(cornerRadius: 7))
+        Text(text).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.appPeriwinkle)
+            .padding(7).background(Color.appPeriwinkleLight).clipShape(RoundedRectangle(cornerRadius: 7))
     }
 }
 
@@ -240,11 +240,11 @@ struct SDCRUDExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Insert: context.insert(newItem) - adds to the context and schedules a save.", color: .sdBlue)
-                StepRow(number: 2, text: "Delete: context.delete(item) - removes from context. Cascade rules apply to relationships.", color: .sdBlue)
-                StepRow(number: 3, text: "Update: just mutate item.title = \"new\" - @Model observes and schedules a save.", color: .sdBlue)
-                StepRow(number: 4, text: "try context.save() - explicit save. Auto-save happens at run loop end, explicit is safer for error handling.", color: .sdBlue)
-                StepRow(number: 5, text: "context.undoManager - built-in undo/redo. Enable with context.undoManager = UndoManager().", color: .sdBlue)
+                StepRow(number: 1, text: "Insert: context.insert(newItem) - adds to the context and schedules a save.", color: .appPeriwinkle)
+                StepRow(number: 2, text: "Delete: context.delete(item) - removes from context. Cascade rules apply to relationships.", color: .appPeriwinkle)
+                StepRow(number: 3, text: "Update: just mutate item.title = \"new\" - @Model observes and schedules a save.", color: .appPeriwinkle)
+                StepRow(number: 4, text: "try context.save() - explicit save. Auto-save happens at run loop end, explicit is safer for error handling.", color: .appPeriwinkle)
+                StepRow(number: 5, text: "context.undoManager - built-in undo/redo. Enable with context.undoManager = UndoManager().", color: .appPeriwinkle)
             }
 
             CalloutBox(style: .info, title: "Auto-save vs explicit save", contentBody: "SwiftData automatically saves at the end of each run loop iteration. You only need try context.save() when you want to catch a save error, force a save before a background operation, or confirm data is flushed before navigation.")

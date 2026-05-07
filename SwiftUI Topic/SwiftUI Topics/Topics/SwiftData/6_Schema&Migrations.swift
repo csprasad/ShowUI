@@ -21,7 +21,7 @@ struct SDMigrationsVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Schema & migrations", systemImage: "arrow.triangle.2.circlepath.circle.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.sdBlue)
+                    .foregroundStyle(Color.appPeriwinkle)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -30,9 +30,9 @@ struct SDMigrationsVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.sdBlue : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appPeriwinkle : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.sdBlueLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appPeriwinkleLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -51,7 +51,7 @@ struct SDMigrationsVisual: View {
                             models: ["TodoItem: title, done, priority"],
                             desc: "Added priority Int property - lightweight migration handles this")
                         arrowDown
-                        versionBlock(v: "V3", icon: "3.circle.fill", color: .sdBlue,
+                        versionBlock(v: "V3", icon: "3.circle.fill", color: .appPeriwinkle,
                             models: ["TodoItem: title, done, priority", "Project: name, tasks"],
                             desc: "Added Project model + relationship - lightweight if only adds, custom if transforms data")
 
@@ -111,7 +111,7 @@ enum MyMigrationPlan: SchemaMigrationPlan {
                         migTypeRow(type: "Custom", color: .animAmber,
                                    when: "Splitting/merging models, transforming data, changing property types, complex relationship changes",
                                    how: "MigrationStage.custom(…, didMigrate: { context in … })")
-                        migTypeRow(type: "originalName", color: .sdBlue,
+                        migTypeRow(type: "originalName", color: .appPeriwinkle,
                                    when: "Renaming a property without data loss",
                                    how: "@Attribute(originalName: \"oldName\") var newName: String")
 
@@ -147,17 +147,17 @@ enum MyMigrationPlan: SchemaMigrationPlan {
             Text(how).font(.system(size: 9, design: .monospaced)).foregroundStyle(color)
                 .padding(5).background(color.opacity(0.08)).clipShape(RoundedRectangle(cornerRadius: 5))
         }.frame(maxWidth: .infinity, alignment: .leading)
-            .padding(8).background(Color.sdBlueLight).clipShape(RoundedRectangle(cornerRadius: 8))
+            .padding(8).background(Color.appPeriwinkleLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 
     func codeNote(_ text: String) -> some View {
-        Text(text).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.sdBlue)
-            .padding(7).background(Color.sdBlueLight).clipShape(RoundedRectangle(cornerRadius: 7))
+        Text(text).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.appPeriwinkle)
+            .padding(7).background(Color.appPeriwinkleLight).clipShape(RoundedRectangle(cornerRadius: 7))
     }
 
     func codeBlock(_ text: String) -> some View {
-        Text(text).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.sdBlue)
-            .padding(10).background(Color.sdBlueLight).clipShape(RoundedRectangle(cornerRadius: 8))
+        Text(text).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.appPeriwinkle)
+            .padding(10).background(Color.appPeriwinkleLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }
 
@@ -169,11 +169,11 @@ struct SDMigrationsExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "VersionedSchema enum - wraps all @Model types for one schema version.", color: .sdBlue)
-                StepRow(number: 2, text: "SchemaMigrationPlan - lists all schemas and stages in order. Register with ModelContainer.", color: .sdBlue)
-                StepRow(number: 3, text: "MigrationStage.lightweight - for additive changes (new properties, new models). Automatic.", color: .sdBlue)
-                StepRow(number: 4, text: "MigrationStage.custom - for data transformation. didMigrate closure runs on the context.", color: .sdBlue)
-                StepRow(number: 5, text: "@Attribute(originalName: \"old\") var new: Type - rename property without data loss.", color: .sdBlue)
+                StepRow(number: 1, text: "VersionedSchema enum - wraps all @Model types for one schema version.", color: .appPeriwinkle)
+                StepRow(number: 2, text: "SchemaMigrationPlan - lists all schemas and stages in order. Register with ModelContainer.", color: .appPeriwinkle)
+                StepRow(number: 3, text: "MigrationStage.lightweight - for additive changes (new properties, new models). Automatic.", color: .appPeriwinkle)
+                StepRow(number: 4, text: "MigrationStage.custom - for data transformation. didMigrate closure runs on the context.", color: .appPeriwinkle)
+                StepRow(number: 5, text: "@Attribute(originalName: \"old\") var new: Type - rename property without data loss.", color: .appPeriwinkle)
             }
 
             CalloutBox(style: .danger, title: "Always use VersionedSchema from day one", contentBody: "If you ship an app without VersionedSchema and later need to migrate, SwiftData will destroy and recreate the store (deleting all user data). Wrap your initial schema in a VersionedSchema from your first release.")

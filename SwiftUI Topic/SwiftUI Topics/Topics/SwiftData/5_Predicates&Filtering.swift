@@ -73,7 +73,7 @@ struct SDPredicatesVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Predicates & filtering", systemImage: "line.3.horizontal.decrease.circle.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.sdBlue)
+                    .foregroundStyle(Color.appPeriwinkle)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -82,9 +82,9 @@ struct SDPredicatesVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.sdBlue : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appPeriwinkle : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.sdBlueLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appPeriwinkleLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -101,18 +101,18 @@ struct SDPredicatesVisual: View {
                                     withAnimation(.spring(response: 0.3)) { activePredicateIndex = i }
                                 } label: {
                                     HStack(spacing: 8) {
-                                        Circle().fill(activePredicateIndex == i ? Color.sdBlue : Color(.systemGray4))
+                                        Circle().fill(activePredicateIndex == i ? Color.appPeriwinkle : Color(.systemGray4))
                                             .frame(width: 8, height: 8)
                                         Text(predicateDescs[i].label)
                                             .font(.system(size: 12, weight: activePredicateIndex == i ? .semibold : .regular))
-                                            .foregroundStyle(activePredicateIndex == i ? Color.sdBlue : .primary)
+                                            .foregroundStyle(activePredicateIndex == i ? Color.appPeriwinkle : .primary)
                                         Spacer()
                                         Text(predicateDescs[i].desc)
                                             .font(.system(size: 9, design: .monospaced))
                                             .foregroundStyle(.secondary)
                                     }
                                     .padding(.horizontal, 10).padding(.vertical, 7)
-                                    .background(activePredicateIndex == i ? Color.sdBlueLight : Color(.systemFill))
+                                    .background(activePredicateIndex == i ? Color.appPeriwinkleLight : Color(.systemFill))
                                     .clipShape(RoundedRectangle(cornerRadius: 8))
                                 }
                                 .buttonStyle(PressableButtonStyle())
@@ -143,7 +143,7 @@ struct SDPredicatesVisual: View {
                             code: "$0.tag == \"Work\" || $0.score >= 80",
                             items: andOrItems
                         )
-                    }.background(Color.sdBlueLight)
+                    }.background(Color.appPeriwinkleLight)
 
                 default:
                     // Dynamic predicate
@@ -159,9 +159,9 @@ struct SDPredicatesVisual: View {
 
                         HStack(spacing: 8) {
                             Text("Min score: \(minScore)").font(.system(size: 12)).foregroundStyle(.secondary).frame(width: 90)
-                            Slider(value: Binding(get: { CGFloat(minScore) }, set: { minScore = Int($0) }), in: 0...100, step: 5).tint(.sdBlue)
+                            Slider(value: Binding(get: { CGFloat(minScore) }, set: { minScore = Int($0) }), in: 0...100, step: 5).tint(.appPeriwinkle)
                         }
-                        Toggle("Active only", isOn: $showOnlyActive).tint(.sdBlue).font(.system(size: 12))
+                        Toggle("Active only", isOn: $showOnlyActive).tint(.appPeriwinkle).font(.system(size: 12))
 
                         resultRow(count: dynamicFiltered().count, total: allItems.count)
 
@@ -183,7 +183,7 @@ struct SDPredicatesVisual: View {
             Spacer()
             Text(item.tag).font(.system(size: 9)).foregroundStyle(.secondary)
                 .padding(.horizontal, 5).padding(.vertical, 2).background(Color(.systemFill)).clipShape(Capsule())
-            Text("\(item.score)").font(.system(size: 10, design: .monospaced)).foregroundStyle(Color.sdBlue).frame(width: 28)
+            Text("\(item.score)").font(.system(size: 10, design: .monospaced)).foregroundStyle(Color.appPeriwinkle).frame(width: 28)
         }
         .padding(.horizontal, 8).padding(.vertical, 6)
         .background(Color(.systemFill)).clipShape(RoundedRectangle(cornerRadius: 7))
@@ -191,24 +191,24 @@ struct SDPredicatesVisual: View {
 
     func resultRow(count: Int, total: Int) -> some View {
         HStack(spacing: 6) {
-            Image(systemName: "line.3.horizontal.decrease.circle.fill").font(.system(size: 11)).foregroundStyle(Color.sdBlue)
+            Image(systemName: "line.3.horizontal.decrease.circle.fill").font(.system(size: 11)).foregroundStyle(Color.appPeriwinkle)
             Text("\(count) of \(total) items match").font(.system(size: 11)).foregroundStyle(.secondary)
         }
-        .padding(7).background(Color.sdBlueLight).clipShape(RoundedRectangle(cornerRadius: 7))
+        .padding(7).background(Color.appPeriwinkleLight).clipShape(RoundedRectangle(cornerRadius: 7))
     }
 
     func compoundBlock(title: String, code: String, items: [FilterItem]) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
-                Text(title).font(.system(size: 10, weight: .semibold)).foregroundStyle(Color.sdBlue)
+                Text(title).font(.system(size: 10, weight: .semibold)).foregroundStyle(Color.appPeriwinkle)
                 Spacer()
                 Text("\(items.count) results").font(.system(size: 9)).foregroundStyle(.secondary)
             }
-            Text(code).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.sdBlue)
-                .padding(5).background(Color.sdBlueLight).clipShape(RoundedRectangle(cornerRadius: 5))
+            Text(code).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.appPeriwinkle)
+                .padding(5).background(Color.appPeriwinkleLight).clipShape(RoundedRectangle(cornerRadius: 5))
             ForEach(items) { item in itemRow(item) }
         }
-        .padding(8).background(Color.sdBlueLight).clipShape(RoundedRectangle(cornerRadius: 8))
+        .padding(8).background(Color.appPeriwinkleLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }
 
@@ -220,11 +220,11 @@ struct SDPredicatesExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "#Predicate<MyModel> { item in item.done == false } - basic type-safe predicate.", color: .sdBlue)
-                StepRow(number: 2, text: "Use && for AND, || for OR - standard Swift boolean operators.", color: .sdBlue)
-                StepRow(number: 3, text: "String operations: item.title.contains(\"search\") - works in predicates.", color: .sdBlue)
-                StepRow(number: 4, text: "Dynamic: capture variables from scope - #Predicate { $0.priority == minPriority }.", color: .sdBlue)
-                StepRow(number: 5, text: "Pass to @Query: @Query(filter: myPredicate) - or use FetchDescriptor manually.", color: .sdBlue)
+                StepRow(number: 1, text: "#Predicate<MyModel> { item in item.done == false } - basic type-safe predicate.", color: .appPeriwinkle)
+                StepRow(number: 2, text: "Use && for AND, || for OR - standard Swift boolean operators.", color: .appPeriwinkle)
+                StepRow(number: 3, text: "String operations: item.title.contains(\"search\") - works in predicates.", color: .appPeriwinkle)
+                StepRow(number: 4, text: "Dynamic: capture variables from scope - #Predicate { $0.priority == minPriority }.", color: .appPeriwinkle)
+                StepRow(number: 5, text: "Pass to @Query: @Query(filter: myPredicate) - or use FetchDescriptor manually.", color: .appPeriwinkle)
             }
 
             CalloutBox(style: .warning, title: "#Predicate is compiled - not all Swift works", contentBody: "#Predicate compiles to SQL - not every Swift expression is supported. Avoid method calls, initializers, or complex logic. Stick to comparisons (==, !=, <, >, <=, >=), boolean operators, and .contains() on strings.")

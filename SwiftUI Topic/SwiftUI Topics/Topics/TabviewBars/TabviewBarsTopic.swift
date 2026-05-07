@@ -40,9 +40,3 @@ enum TabViewBarsLessons {
         Lesson(number: 8, title: "Tab patterns",           subtitle: "Nested tabs, safe area, keyboard avoidance, common mistakes",        icon: "exclamationmark.triangle.fill",             visual: AnyView(TVPatternsVisual()),       explanation: AnyView(TVPatternsExplanation())),
     ]
 }
-
-extension Color {
-    static let tvBlue      = Color(hex: "#1E3A8A")
-    static let tvBlueLight = Color(hex: "#F0F4FE")
-    static let tvIndigo    = Color(hex: "#3730A3")
-}

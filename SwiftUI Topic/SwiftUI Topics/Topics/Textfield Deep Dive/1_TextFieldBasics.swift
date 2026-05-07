@@ -24,7 +24,7 @@ struct TFBasicsVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("TextField basics", systemImage: "text.cursor")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.tfOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -33,9 +33,9 @@ struct TFBasicsVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.tfOrange : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appOrange : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.tfOrangeLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appOrangeLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -56,7 +56,7 @@ struct TFBasicsVisual: View {
                                     .textFieldStyle(.plain)
                                 Divider().frame(height: 20)
                                 Image(systemName: "xmark.circle.fill")
-                                    .foregroundStyle(simple.isEmpty ? .secondary : Color.tfOrange)
+                                    .foregroundStyle(simple.isEmpty ? .secondary : Color.appOrange)
                                     .onTapGesture { simple = "" }
                             }
                             .padding(.horizontal, 12).padding(.vertical, 9)
@@ -92,11 +92,11 @@ struct TFBasicsVisual: View {
                                 .clipShape(RoundedRectangle(cornerRadius: 10))
                         }
                         HStack(spacing: 6) {
-                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.tfOrange)
+                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.appOrange)
                             Text("\(bio.count) chars · grows 2–6 lines")
                                 .font(.system(size: 11, design: .monospaced)).foregroundStyle(.secondary)
                         }
-                        .padding(8).background(Color.tfOrangeLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appOrangeLight).clipShape(RoundedRectangle(cornerRadius: 8))
 
                         fieldRow("lineLimit: 1 (truncates)") {
                             TextField("Long text gets truncated here on one line only", text: $simple)
@@ -119,7 +119,7 @@ struct TFBasicsVisual: View {
                         ZStack(alignment: .leading) {
                             Text("Email address")
                                 .font(.system(size: simple.isEmpty ? 14 : 11))
-                                .foregroundStyle(simple.isEmpty ? .secondary : Color.tfOrange)
+                                .foregroundStyle(simple.isEmpty ? .secondary : Color.appOrange)
                                 .offset(y: simple.isEmpty ? 0 : -16)
                                 .animation(.spring(response: 0.25), value: simple.isEmpty)
                             TextField("", text: $simple)
@@ -129,7 +129,7 @@ struct TFBasicsVisual: View {
                         }
                         .padding(.horizontal, 14).padding(.top, 16).padding(.bottom, 10)
                         .background(Color(.systemFill)).clipShape(RoundedRectangle(cornerRadius: 10))
-                        .overlay(RoundedRectangle(cornerRadius: 10).stroke(simple.isEmpty ? Color.clear : Color.tfOrange, lineWidth: 1.5))
+                        .overlay(RoundedRectangle(cornerRadius: 10).stroke(simple.isEmpty ? Color.clear : Color.appOrange, lineWidth: 1.5))
                     }
                 }
             }
@@ -152,12 +152,12 @@ struct TFBasicsExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "TextField(\"Placeholder\", text: $string) - title is the placeholder, text is the binding.", color: .tfOrange)
-                StepRow(number: 2, text: ".textFieldStyle(.roundedBorder / .plain) - roundedBorder adds system border; plain leaves styling to you.", color: .tfOrange)
-                StepRow(number: 3, text: "TextField(\"…\", text: $x, axis: .vertical) + .lineLimit(2...6) - multiline that grows.", color: .tfOrange)
-                StepRow(number: 4, text: ".lineLimit(n) - single-line truncation. .lineLimit(min...max) - multiline range.", color: .tfOrange)
-                StepRow(number: 5, text: ".multilineTextAlignment(.trailing) - right-aligns text. Good for form value cells.", color: .tfOrange)
-                StepRow(number: 6, text: "Use LabeledContent for the system key-value row layout inside Form.", color: .tfOrange)
+                StepRow(number: 1, text: "TextField(\"Placeholder\", text: $string) - title is the placeholder, text is the binding.", color: .appOrange)
+                StepRow(number: 2, text: ".textFieldStyle(.roundedBorder / .plain) - roundedBorder adds system border; plain leaves styling to you.", color: .appOrange)
+                StepRow(number: 3, text: "TextField(\"…\", text: $x, axis: .vertical) + .lineLimit(2...6) - multiline that grows.", color: .appOrange)
+                StepRow(number: 4, text: ".lineLimit(n) - single-line truncation. .lineLimit(min...max) - multiline range.", color: .appOrange)
+                StepRow(number: 5, text: ".multilineTextAlignment(.trailing) - right-aligns text. Good for form value cells.", color: .appOrange)
+                StepRow(number: 6, text: "Use LabeledContent for the system key-value row layout inside Form.", color: .appOrange)
             }
 
             CalloutBox(style: .info, title: "Floating label pattern", contentBody: "SwiftUI doesn't provide a floating label field natively. Build it with ZStack, animating the label's font size and y-offset based on whether the field is empty. Combine with .animation(.spring()) for smooth transition.")

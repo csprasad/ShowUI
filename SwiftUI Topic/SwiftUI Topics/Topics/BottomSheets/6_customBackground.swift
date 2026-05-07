@@ -175,7 +175,7 @@ struct CustomBackgroundExplanation: View {
         .presentationBackground(Color(.systemBackground))
         // Or gradient
         .presentationBackground {
-            LinearGradient(
+            MaskBaseGradient(
                 colors: [.blue, .purple],
                 startPoint: .top, endPoint: .bottom
             )

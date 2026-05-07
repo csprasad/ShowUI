@@ -29,7 +29,7 @@ struct RenderingModesVisual: View {
     let modes: [ModeOption] = [
         ModeOption(name: "Monochrome",    description: "Single color - the default. Uses foregroundStyle.",              code: ".symbolRenderingMode(.monochrome)"),
         ModeOption(name: "Hierarchical",  description: "Single color with opacity per layer - depth without complexity.", code: ".symbolRenderingMode(.hierarchical)"),
-        ModeOption(name: "Palette",       description: "Independent color per layer - full creative control.",            code: ".symbolRenderingMode(.palette)"),
+        ModeOption(name: "Palette",       description: "Independent color per layer - full creative control.",            code: ".symbolRenderingMode(.app)"),
         ModeOption(name: "Multicolor",    description: "Apple's preset colors - the symbol's intended look.",             code: ".symbolRenderingMode(.multicolor)"),
     ]
 
@@ -160,7 +160,7 @@ Image(systemName: "sun.max.fill")
 
 // Palette - full layer control
 Image(systemName: "sun.max.fill")
-    .symbolRenderingMode(.palette)
+    .symbolRenderingMode(.app)
     .foregroundStyle(.yellow, .orange)
 
 // Multicolor - Apple's preset

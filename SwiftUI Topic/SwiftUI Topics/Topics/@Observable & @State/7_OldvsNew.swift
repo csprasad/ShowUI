@@ -47,7 +47,7 @@ struct OldVsNewVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Old vs new patterns", systemImage: "arrow.triangle.2.circlepath")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteForestGreen)
+                    .foregroundStyle(Color.appForestGreen)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -56,9 +56,9 @@ struct OldVsNewVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteForestGreen : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appForestGreen : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteGreenLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appForestGreenLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -82,18 +82,18 @@ struct OldVsNewVisual: View {
                                 title: "@Observable",
                                 count: newModel.count,
                                 history: newModel.history,
-                                color: .paletteForestGreen,
+                                color: .appForestGreen,
                                 onIncrement: { newModel.increment() },
                                 onReset: { newModel.reset() }
                             )
                         }
 
                         HStack(spacing: 6) {
-                            Image(systemName: "checkmark.circle.fill").font(.system(size: 12)).foregroundStyle(Color.paletteForestGreen)
+                            Image(systemName: "checkmark.circle.fill").font(.system(size: 12)).foregroundStyle(Color.appForestGreen)
                             Text("Both work the same from a user perspective. @Observable is simpler to write and renders more efficiently.")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
-                        .padding(8).background(Color.paletteGreenLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appForestGreenLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     }
 
                 case 1:
@@ -180,8 +180,8 @@ struct InlineView: View {
                 .padding(5).background(Color(hex: "#FCEBEB")).clipShape(RoundedRectangle(cornerRadius: 5))
                 .frame(maxWidth: .infinity, alignment: .leading)
             Image(systemName: "arrow.right").font(.system(size: 10)).foregroundStyle(.secondary)
-            Text(new).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.paletteForestGreen)
-                .padding(5).background(Color.paletteGreenLight).clipShape(RoundedRectangle(cornerRadius: 5))
+            Text(new).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.appForestGreen)
+                .padding(5).background(Color.appForestGreenLight).clipShape(RoundedRectangle(cornerRadius: 5))
                 .frame(maxWidth: .infinity, alignment: .leading)
         } .frame(maxWidth: .infinity)
     }
@@ -198,12 +198,12 @@ struct BindableDemo: View {
                     .textFieldStyle(.roundedBorder).font(.system(size: 12))
             }
             HStack {
-                Text("Current: \"\(model.name)\"").font(.system(size: 11, design: .monospaced)).foregroundStyle(Color.paletteForestGreen)
+                Text("Current: \"\(model.name)\"").font(.system(size: 11, design: .monospaced)).foregroundStyle(Color.appForestGreen)
                 Spacer()
                 Text("count: \(model.count)").font(.system(size: 11, design: .monospaced)).foregroundStyle(.secondary)
             }
         }
-        .padding(10).background(Color.paletteGreenLight).clipShape(RoundedRectangle(cornerRadius: 10))
+        .padding(10).background(Color.appForestGreenLight).clipShape(RoundedRectangle(cornerRadius: 10))
     }
 }
 
@@ -215,11 +215,11 @@ struct OldVsNewExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "class Model: ObservableObject { @Published var x } → @Observable class Model { var x }", color: .paletteForestGreen)
-                StepRow(number: 2, text: "@StateObject → @State, @ObservedObject → let or @State passed in.", color: .paletteForestGreen)
-                StepRow(number: 3, text: ".environmentObject() → .environment(), @EnvironmentObject → @Environment(Type.self)", color: .paletteForestGreen)
-                StepRow(number: 4, text: "@Bindable var model: MyModel - creates $ bindings from @Observable properties.", color: .paletteForestGreen)
-                StepRow(number: 5, text: "Keep ObservableObject for iOS 14/15/16 targets. Use @Observable for iOS 17+ only.", color: .paletteForestGreen)
+                StepRow(number: 1, text: "class Model: ObservableObject { @Published var x } → @Observable class Model { var x }", color: .appForestGreen)
+                StepRow(number: 2, text: "@StateObject → @State, @ObservedObject → let or @State passed in.", color: .appForestGreen)
+                StepRow(number: 3, text: ".environmentObject() → .environment(), @EnvironmentObject → @Environment(Type.self)", color: .appForestGreen)
+                StepRow(number: 4, text: "@Bindable var model: MyModel - creates $ bindings from @Observable properties.", color: .appForestGreen)
+                StepRow(number: 5, text: "Keep ObservableObject for iOS 14/15/16 targets. Use @Observable for iOS 17+ only.", color: .appForestGreen)
             }
 
             CalloutBox(style: .info, title: "@Bindable for bindings", contentBody: "With @Observable, $ bindings don't work directly on a let constant. Use @Bindable var m = model at the top of body, or declare the property as @Bindable in the view struct. This gives you $m.name etc.")

@@ -23,7 +23,7 @@ struct BindingVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("@Binding", systemImage: "arrow.left.and.right.circle.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.sbOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 // Ownership diagram
                 ZStack {
@@ -32,12 +32,12 @@ struct BindingVisual: View {
                         // Parent owns state
                         HStack(spacing: 8) {
                             RoundedRectangle(cornerRadius: 8)
-                                .fill(Color.sbOrangeLight)
+                                .fill(Color.appOrangeLight)
                                 .frame(height: 36)
                                 .overlay(
                                     Text("Parent - @State private var isOn = \(isOn ? "true" : "false")")
                                         .font(.system(size: 10, design: .monospaced))
-                                        .foregroundStyle(Color.sbOrange)
+                                        .foregroundStyle(Color.appOrange)
                                 )
                         }
 
@@ -99,7 +99,7 @@ struct BindingToggleChild: View {
             Spacer()
             Toggle("", isOn: $isOn)
                 .labelsHidden()
-                .tint(.sbOrange)
+                .tint(.appOrange)
         }
         .padding(10)
         .background(Color(.systemFill))
@@ -114,7 +114,7 @@ struct BindingSliderChild: View {
         HStack(spacing: 10) {
             Text("Child slider")
                 .font(.system(size: 12)).foregroundStyle(.secondary)
-            Slider(value: $value, in: 0...1).tint(.sbOrange)
+            Slider(value: $value, in: 0...1).tint(.appOrange)
             Text("\(Int(value * 100))%")
                 .font(.system(size: 12, design: .monospaced)).foregroundStyle(.secondary)
                 .frame(width: 36)
@@ -128,7 +128,7 @@ struct BindingSliderChild: View {
 struct BindingColorChild: View {
     @Binding var selected: Int
     let colors: [(name: String, color: Color)] = [
-        ("Orange", .sbOrange), ("Teal", .animTeal), ("Purple", .animPurple)
+        ("Orange", .appOrange), ("Teal", .animTeal), ("Purple", .animPurple)
     ]
 
     var body: some View {
@@ -169,10 +169,10 @@ struct BindingExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Parent declares @State. Only the parent owns and initializes the value.", color: .sbOrange)
-                StepRow(number: 2, text: "Parent passes $stateName to the child - the $ prefix creates a Binding<T> from the @State.", color: .sbOrange)
-                StepRow(number: 3, text: "Child declares @Binding var name: T - no initial value, it receives the reference.", color: .sbOrange)
-                StepRow(number: 4, text: "Child writes to $name - the mutation propagates back to the parent's @State, triggering re-renders in both.", color: .sbOrange)
+                StepRow(number: 1, text: "Parent declares @State. Only the parent owns and initializes the value.", color: .appOrange)
+                StepRow(number: 2, text: "Parent passes $stateName to the child - the $ prefix creates a Binding<T> from the @State.", color: .appOrange)
+                StepRow(number: 3, text: "Child declares @Binding var name: T - no initial value, it receives the reference.", color: .appOrange)
+                StepRow(number: 4, text: "Child writes to $name - the mutation propagates back to the parent's @State, triggering re-renders in both.", color: .appOrange)
             }
 
             CalloutBox(style: .info, title: "The $ prefix explained", contentBody: "Writing count gives you the Int value. Writing $count gives you a Binding<Int> - a reference to the storage, not the value itself. Pass $count when you want a child to be able to write back.")

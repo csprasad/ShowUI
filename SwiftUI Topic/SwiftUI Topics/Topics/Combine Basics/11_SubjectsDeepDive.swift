@@ -32,7 +32,7 @@ struct CBSubjectsVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Subjects deep dive", systemImage: "dot.radiowaves.left.and.right")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 tabSelector(demos: demos, selected: $selectedDemo)
 
@@ -48,7 +48,7 @@ struct CBSubjectsVisual: View {
 
     var passthroughView: some View {
         VStack(spacing: 8) {
-            Text("PassthroughSubject - push values imperatively").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.paletteOrange)
+            Text("PassthroughSubject - push values imperatively").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.appOrange)
 
             HStack(spacing: 6) {
                 ForEach(["Hello", "World", "Combine", "Swift"], id: \.self) { word in
@@ -58,7 +58,7 @@ struct CBSubjectsVisual: View {
                     }
                     .font(.system(size: 11, weight: .semibold)).foregroundStyle(.white)
                     .padding(.horizontal, 10).padding(.vertical, 6)
-                    .background(Color.paletteOrange).clipShape(Capsule())
+                    .background(Color.appOrange).clipShape(Capsule())
                     .buttonStyle(PressableButtonStyle())
                 }
             }
@@ -74,7 +74,7 @@ struct CBSubjectsVisual: View {
 
             logBox(entries: ptLog)
 
-            PlainCodeBlock(fgColor: Color.paletteOrange, bgColor: Color.paletteOrangeLight, code: "let subject = PassthroughSubject<String, Never>()\n\n// Subscriber 1 attaches\nsubject.sink { print(\"S1:\", $0) }.store(in: &c)\n\nsubject.send(\"A\")  // S1: A\n\n// Subscriber 2 attaches later\nsubject.sink { print(\"S2:\", $0) }.store(in: &c)\n\nsubject.send(\"B\")  // S1: B, S2: B  - both receive\n// (S2 does NOT receive past values)")
+            PlainCodeBlock(fgColor: Color.appOrange, bgColor: Color.appOrangeLight, code: "let subject = PassthroughSubject<String, Never>()\n\n// Subscriber 1 attaches\nsubject.sink { print(\"S1:\", $0) }.store(in: &c)\n\nsubject.send(\"A\")  // S1: A\n\n// Subscriber 2 attaches later\nsubject.sink { print(\"S2:\", $0) }.store(in: &c)\n\nsubject.send(\"B\")  // S1: B, S2: B  - both receive\n// (S2 does NOT receive past values)")
         }
     }
 
@@ -101,7 +101,7 @@ struct CBSubjectsVisual: View {
 
             logBox(entries: cvLog)
 
-            PlainCodeBlock(fgColor: Color.paletteOrange, bgColor: Color.paletteOrangeLight, code: "// Late subscriber gets current value immediately\nlet subject = CurrentValueSubject<Bool, Never>(false)\n\nsubject.send(true)\n// Now subject.value == true\n\n// New subscriber:\nsubject.sink { print($0) }  // immediately prints: true")
+            PlainCodeBlock(fgColor: Color.appOrange, bgColor: Color.appOrangeLight, code: "// Late subscriber gets current value immediately\nlet subject = CurrentValueSubject<Bool, Never>(false)\n\nsubject.send(true)\n// Now subject.value == true\n\n// New subscriber:\nsubject.sink { print($0) }  // immediately prints: true")
         }
     }
 
@@ -119,22 +119,22 @@ struct CBSubjectsVisual: View {
                 }
                 .font(.system(size: 12, weight: .semibold)).foregroundStyle(.white)
                 .frame(maxWidth: .infinity).padding(.vertical, 8)
-                .background(Color.paletteOrange).clipShape(RoundedRectangle(cornerRadius: 8))
+                .background(Color.appOrange).clipShape(RoundedRectangle(cornerRadius: 8))
                 .buttonStyle(PressableButtonStyle())
 
                 Button("Reset") { withAnimation { sharedCount = 0; subscriber1Log = []; subscriber2Log = [] } }
-                    .font(.system(size: 11)).foregroundStyle(Color.paletteOrange)
+                    .font(.system(size: 11)).foregroundStyle(Color.appOrange)
                     .frame(maxWidth: .infinity).padding(.vertical, 8)
-                    .background(Color.paletteOrangeLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                    .background(Color.appOrangeLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     .buttonStyle(PressableButtonStyle())
             }
 
             HStack(spacing: 8) {
-                logBox2(title: "Subscriber 1", entries: subscriber1Log, color: .paletteOrange)
+                logBox2(title: "Subscriber 1", entries: subscriber1Log, color: .appOrange)
                 logBox2(title: "Subscriber 2", entries: subscriber2Log, color: Color(hex: "#1D4ED8"))
             }
 
-            PlainCodeBlock(fgColor: Color.paletteOrange, bgColor: Color.paletteOrangeLight, code: "// Without share: two separate network calls\nlet p = fetchData()   // Publisher\np.sink { ... }        // network call 1\np.sink { ... }        // network call 2!\n\n// With share: one call, two subscribers\nlet shared = fetchData().share()\nshared.sink { A in ... }  // one network call\nshared.sink { B in ... }  // same call, both get values")
+            PlainCodeBlock(fgColor: Color.appOrange, bgColor: Color.appOrangeLight, code: "// Without share: two separate network calls\nlet p = fetchData()   // Publisher\np.sink { ... }        // network call 1\np.sink { ... }        // network call 2!\n\n// With share: one call, two subscribers\nlet shared = fetchData().share()\nshared.sink { A in ... }  // one network call\nshared.sink { B in ... }  // same call, both get values")
         }
     }
 
@@ -174,9 +174,9 @@ struct CBSubjectsVisual: View {
                 } label: {
                     Text(demos[i])
                         .font(.system(size: 11, weight: selected.wrappedValue == i ? .semibold : .regular))
-                        .foregroundStyle(selected.wrappedValue == i ? Color.paletteOrange : .secondary)
+                        .foregroundStyle(selected.wrappedValue == i ? Color.appOrange : .secondary)
                         .frame(maxWidth: .infinity).padding(.vertical, 7)
-                        .background(selected.wrappedValue == i ? Color.paletteOrangeLight : Color(.systemFill))
+                        .background(selected.wrappedValue == i ? Color.appOrangeLight : Color(.systemFill))
                         .clipShape(RoundedRectangle(cornerRadius: 8))
                 }
                 .buttonStyle(PressableButtonStyle())
@@ -193,11 +193,11 @@ struct CBSubjectsExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "PassthroughSubject - .send(value), no memory. New subscribers miss past values.", color: .paletteOrange)
-                StepRow(number: 2, text: "CurrentValueSubject - .value property holds latest. New subscribers get it immediately.", color: .paletteOrange)
-                StepRow(number: 3, text: "subject.send(completion: .finished) - terminate the stream. Subsequent .send() calls are ignored.", color: .paletteOrange)
-                StepRow(number: 4, text: ".share() - multicasts one upstream subscription to all downstream subscribers. Prevents duplicate side effects.", color: .paletteOrange)
-                StepRow(number: 5, text: ".multicast(subject:) - manually controlled sharing. Call .connect() to start the upstream.", color: .paletteOrange)
+                StepRow(number: 1, text: "PassthroughSubject - .send(value), no memory. New subscribers miss past values.", color: .appOrange)
+                StepRow(number: 2, text: "CurrentValueSubject - .value property holds latest. New subscribers get it immediately.", color: .appOrange)
+                StepRow(number: 3, text: "subject.send(completion: .finished) - terminate the stream. Subsequent .send() calls are ignored.", color: .appOrange)
+                StepRow(number: 4, text: ".share() - multicasts one upstream subscription to all downstream subscribers. Prevents duplicate side effects.", color: .appOrange)
+                StepRow(number: 5, text: ".multicast(subject:) - manually controlled sharing. Call .connect() to start the upstream.", color: .appOrange)
             }
 
             CodeBlock(code: """

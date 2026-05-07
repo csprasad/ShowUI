@@ -35,7 +35,7 @@ struct CBRealWorldVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Real-world patterns", systemImage: "building.columns.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 tabSelector(demos: demos, selected: $selectedDemo)
 
@@ -83,11 +83,11 @@ struct CBRealWorldVisual: View {
             }
 
             HStack(spacing: 6) {
-                Image(systemName: "info.circle.fill").foregroundStyle(Color.paletteOrange).font(.system(size: 11))
+                Image(systemName: "info.circle.fill").foregroundStyle(Color.appOrange).font(.system(size: 11))
                 Text("debounce 300ms + removeDuplicates - try typing quickly vs slowly")
                     .font(.system(size: 11)).foregroundStyle(.secondary)
             }
-            .padding(7).background(Color.paletteOrangeLight).clipShape(RoundedRectangle(cornerRadius: 7))
+            .padding(7).background(Color.appOrangeLight).clipShape(RoundedRectangle(cornerRadius: 7))
         }
     }
 
@@ -110,13 +110,13 @@ struct CBRealWorldVisual: View {
             Button("Create Account") { }
                 .font(.system(size: 14, weight: .semibold)).foregroundStyle(.white)
                 .frame(maxWidth: .infinity).padding(.vertical, 12)
-                .background(isFormValid ? Color.paletteOrange : Color(.systemGray4))
+                .background(isFormValid ? Color.appOrange : Color(.systemGray4))
                 .clipShape(RoundedRectangle(cornerRadius: 12))
                 .buttonStyle(PressableButtonStyle())
                 .disabled(!isFormValid)
                 .animation(.spring(response: 0.3), value: isFormValid)
 
-            PlainCodeBlock(fgColor: Color.paletteOrange, bgColor: Color.paletteOrangeLight, code: "// combineLatest - form valid when ALL fields pass\nPublishers.CombineLatest3($username, $email, $password)\n    .map { u, e, p in\n        u.count >= 3 && e.contains(\"@\") && p.count >= 8\n    }\n    .assign(to: &$isFormValid)")
+            PlainCodeBlock(fgColor: Color.appOrange, bgColor: Color.appOrangeLight, code: "// combineLatest - form valid when ALL fields pass\nPublishers.CombineLatest3($username, $email, $password)\n    .map { u, e, p in\n        u.count >= 3 && e.contains(\"@\") && p.count >= 8\n    }\n    .assign(to: &$isFormValid)")
         }
     }
 
@@ -140,7 +140,7 @@ struct CBRealWorldVisual: View {
                     .padding(8).background(Color(.systemFill).opacity(0.5)).clipShape(RoundedRectangle(cornerRadius: 8))
             }
 
-            PlainCodeBlock(fgColor: Color.paletteOrange, bgColor: Color.paletteOrangeLight, code: "// Cancel manually\nlet token = publisher.sink { ... }\ntoken.cancel()  // stop receiving now\n\n// withLatestFrom pattern (Combine lacks it - simulate):\nlet combined = buttonTaps.withLatestFrom(currentState)")
+            PlainCodeBlock(fgColor: Color.appOrange, bgColor: Color.appOrangeLight, code: "// Cancel manually\nlet token = publisher.sink { ... }\ntoken.cancel()  // stop receiving now\n\n// withLatestFrom pattern (Combine lacks it - simulate):\nlet combined = buttonTaps.withLatestFrom(currentState)")
         }
     }
     
@@ -197,9 +197,9 @@ struct CBRealWorldVisual: View {
                 } label: {
                     Text(demos[i])
                         .font(.system(size: 11, weight: selected.wrappedValue == i ? .semibold : .regular))
-                        .foregroundStyle(selected.wrappedValue == i ? Color.paletteOrange : .secondary)
+                        .foregroundStyle(selected.wrappedValue == i ? Color.appOrange : .secondary)
                         .frame(maxWidth: .infinity).padding(.vertical, 7)
-                        .background(selected.wrappedValue == i ? Color.paletteOrangeLight : Color(.systemFill))
+                        .background(selected.wrappedValue == i ? Color.appOrangeLight : Color(.systemFill))
                         .clipShape(RoundedRectangle(cornerRadius: 8))
                 }
                 .buttonStyle(PressableButtonStyle())
@@ -216,11 +216,11 @@ struct CBRealWorldExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Search: $searchText.debounce().removeDuplicates().filter{count>=2}.flatMap{search($0)}.assign(to:)", color: .paletteOrange)
-                StepRow(number: 2, text: "Form: Publishers.CombineLatest3($f1,$f2,$f3).map{all valid}.assign(to: &$isValid)", color: .paletteOrange)
-                StepRow(number: 3, text: "Cancellation: .store(in: &bag) - bag lives on object. Deinit → all cancelled.", color: .paletteOrange)
-                StepRow(number: 4, text: "Retain cycle: assign(to:on:self) holds strong reference. Prefer assign(to: &$prop).", color: .paletteOrange)
-                StepRow(number: 5, text: "Combine vs async/await: use Combine for complex multi-publisher logic. Use async/await for sequential async calls.", color: .paletteOrange)
+                StepRow(number: 1, text: "Search: $searchText.debounce().removeDuplicates().filter{count>=2}.flatMap{search($0)}.assign(to:)", color: .appOrange)
+                StepRow(number: 2, text: "Form: Publishers.CombineLatest3($f1,$f2,$f3).map{all valid}.assign(to: &$isValid)", color: .appOrange)
+                StepRow(number: 3, text: "Cancellation: .store(in: &bag) - bag lives on object. Deinit → all cancelled.", color: .appOrange)
+                StepRow(number: 4, text: "Retain cycle: assign(to:on:self) holds strong reference. Prefer assign(to: &$prop).", color: .appOrange)
+                StepRow(number: 5, text: "Combine vs async/await: use Combine for complex multi-publisher logic. Use async/await for sequential async calls.", color: .appOrange)
             }
 
             CalloutBox(style: .info, title: "Combine vs async/await (iOS 15+)", contentBody: "async/await is better for: sequential async operations, simple network calls, task cancellation. Combine is better for: combining multiple publishers (combineLatest, merge), debounce/throttle, complex operator chains, @Published bindings. Both coexist via AsyncPublisher and publishers with .values.")

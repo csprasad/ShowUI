@@ -23,7 +23,7 @@ struct EnvironmentModelsVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("@Environment with models", systemImage: "arrow.down.left.and.arrow.up.right.circle.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteForestGreen)
+                    .foregroundStyle(Color.appForestGreen)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -32,9 +32,9 @@ struct EnvironmentModelsVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteForestGreen : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appForestGreen : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteGreenLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appForestGreenLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -52,7 +52,7 @@ struct EnvironmentModelsVisual: View {
                             }
                             HStack {
                                 Text("Size: \(Int(settings.fontSize))pt").font(.system(size: 12)).foregroundStyle(.secondary)
-                                Slider(value: $settings.fontSize, in: 10...22, step: 1).tint(.paletteForestGreen)
+                                Slider(value: $settings.fontSize, in: 10...22, step: 1).tint(.appForestGreen)
                             }
                             HStack(spacing: 8) {
                                 Text("Accent:").font(.system(size: 12)).foregroundStyle(.secondary)
@@ -60,7 +60,7 @@ struct EnvironmentModelsVisual: View {
                                     Button {
                                         withAnimation { settings.accentColor = name }
                                     } label: {
-                                        Circle().fill(name == "green" ? Color.paletteForestGreen : name == "blue" ? Color.navBlue : Color.scrollOrange)
+                                        Circle().fill(name == "green" ? Color.appForestGreen : name == "blue" ? Color.navBlue : Color.scrollOrange)
                                             .frame(width: 22, height: 22)
                                             .overlay(Circle().stroke(.white, lineWidth: settings.accentColor == name ? 2.5 : 0))
                                     }.buttonStyle(PressableButtonStyle())
@@ -83,13 +83,13 @@ struct EnvironmentModelsVisual: View {
                             Spacer()
                             Button("+ Add") {
                                 withAnimation(.spring(bounce: 0.3)) { notifs.addNew() }
-                            }.font(.system(size: 12)).foregroundStyle(Color.paletteForestGreen)
+                            }.font(.system(size: 12)).foregroundStyle(Color.appForestGreen)
                             .buttonStyle(PressableButtonStyle())
                         }
 
                         ForEach(notifs.messages.indices, id: \.self) { i in
                             HStack(spacing: 8) {
-                                Circle().fill(Color.paletteForestGreen).frame(width: 8, height: 8)
+                                Circle().fill(Color.appForestGreen).frame(width: 8, height: 8)
                                 Text(notifs.messages[i]).font(.system(size: 12))
                                 Spacer()
                                 Button {
@@ -128,11 +128,11 @@ struct EnvironmentModelsVisual: View {
                         )
 
                         HStack(spacing: 6) {
-                            Image(systemName: "checkmark.circle.fill").font(.system(size: 12)).foregroundStyle(Color.paletteForestGreen)
+                            Image(systemName: "checkmark.circle.fill").font(.system(size: 12)).foregroundStyle(Color.appForestGreen)
                             Text("Prefer @Observable + .environment() for new iOS 17+ code.")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
-                        .padding(8).background(Color.paletteGreenLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appForestGreenLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     }.frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
@@ -150,16 +150,16 @@ struct EnvironmentModelsVisual: View {
             Image(systemName: "arrow.right").font(.system(size: 11)).foregroundStyle(.secondary)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(newTitle).font(.system(size: 9, weight: .semibold)).foregroundStyle(Color.paletteForestGreen)
-                Text(newCode).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.paletteForestGreen)
+                Text(newTitle).font(.system(size: 9, weight: .semibold)).foregroundStyle(Color.appForestGreen)
+                Text(newCode).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.appForestGreen)
             }.frame(maxWidth: .infinity, alignment: .leading)
-            .padding(6).background(Color.paletteGreenLight).clipShape(RoundedRectangle(cornerRadius: 6)).frame(maxWidth: .infinity)
+            .padding(6).background(Color.appForestGreenLight).clipShape(RoundedRectangle(cornerRadius: 6)).frame(maxWidth: .infinity)
         }.frame(maxWidth: .infinity, alignment: .leading)
     }
 
     func codeChip(_ code: String) -> some View {
-        Text(code).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.paletteForestGreen)
-            .padding(8).background(Color.paletteGreenLight).clipShape(RoundedRectangle(cornerRadius: 8))
+        Text(code).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.appForestGreen)
+            .padding(8).background(Color.appForestGreenLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }
 
@@ -193,11 +193,11 @@ struct EnvironmentModelsExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Inject: SomeView().environment(myModel) - inject at any level in the hierarchy.", color: .paletteForestGreen)
-                StepRow(number: 2, text: "Read: @Environment(MyModel.self) var model - automatically subscribes to accessed properties.", color: .paletteForestGreen)
-                StepRow(number: 3, text: "Mutate: model.property = newValue - the change propagates back to the original model.", color: .paletteForestGreen)
-                StepRow(number: 4, text: "Optional environment: @Environment(M.self) var m? - nil if not injected, no crash.", color: .paletteForestGreen)
-                StepRow(number: 5, text: "Multiple models: inject each separately. .environment(settings).environment(cart).", color: .paletteForestGreen)
+                StepRow(number: 1, text: "Inject: SomeView().environment(myModel) - inject at any level in the hierarchy.", color: .appForestGreen)
+                StepRow(number: 2, text: "Read: @Environment(MyModel.self) var model - automatically subscribes to accessed properties.", color: .appForestGreen)
+                StepRow(number: 3, text: "Mutate: model.property = newValue - the change propagates back to the original model.", color: .appForestGreen)
+                StepRow(number: 4, text: "Optional environment: @Environment(M.self) var m? - nil if not injected, no crash.", color: .appForestGreen)
+                StepRow(number: 5, text: "Multiple models: inject each separately. .environment(settings).environment(cart).", color: .appForestGreen)
             }
 
             CalloutBox(style: .info, title: "Environment for truly global models", contentBody: "Only inject via environment if the model is needed by many views at different levels of the tree. For models needed by only 2-3 closely related views, passing as a parameter is cleaner and easier to reason about.")

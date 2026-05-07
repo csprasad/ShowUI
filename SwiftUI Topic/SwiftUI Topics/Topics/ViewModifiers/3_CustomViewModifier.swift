@@ -13,7 +13,7 @@ import SwiftUI
 
 // MARK: - Shared custom modifiers (used in lessons 3 & 4)
 struct CardModifier: ViewModifier {
-    var color: Color = .vmGreen
+    var color: Color = .appDeepGreen
     var radius: CGFloat = 14
 
     func body(content: Content) -> some View {
@@ -83,7 +83,7 @@ struct CustomModifierVisual: View {
 
     let demos = ["CardModifier", "BadgeModifier", "ShimmerModifier"]
     let colors: [(name: String, color: Color)] = [
-        ("Green", .vmGreen), ("Blue", .navBlue), ("Purple", .ssPurple), ("Orange", .gestureOrange)
+        ("Green", .appDeepGreen), ("Blue", .navBlue), ("Purple", .appPurple), ("Orange", .gestureOrange)
     ]
 
     var body: some View {
@@ -91,7 +91,7 @@ struct CustomModifierVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Custom ViewModifier", systemImage: "hammer.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.vmGreen)
+                    .foregroundStyle(Color.appDeepGreen)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -100,9 +100,9 @@ struct CustomModifierVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 10, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.vmGreen : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appDeepGreen : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.vmGreenLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appForestGreenLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -129,8 +129,8 @@ struct CustomModifierVisual: View {
                         // Radius slider
                         HStack(spacing: 8) {
                             Text("radius:").font(.system(size: 11)).foregroundStyle(.secondary).frame(width: 42)
-                            Slider(value: $cardRadius, in: 0...28, step: 2).tint(.vmGreen)
-                            Text("\(Int(cardRadius))").font(.system(size: 11, design: .monospaced)).foregroundStyle(Color.vmGreen).frame(width: 24)
+                            Slider(value: $cardRadius, in: 0...28, step: 2).tint(.appDeepGreen)
+                            Text("\(Int(cardRadius))").font(.system(size: 11, design: .monospaced)).foregroundStyle(Color.appDeepGreen).frame(width: 24)
                         }
                         // Three cards with modifier applied
                         HStack(spacing: 10) {
@@ -150,9 +150,9 @@ struct CustomModifierVisual: View {
                     HStack(spacing: 20) {
                         VStack(spacing: 8) {
                             Image(systemName: "bell.fill")
-                                .font(.system(size: 32)).foregroundStyle(Color.vmGreen)
+                                .font(.system(size: 32)).foregroundStyle(Color.appDeepGreen)
                                 .frame(width: 60, height: 60)
-                                .background(Color.vmGreenLight)
+                                .background(Color.appForestGreenLight)
                                 .clipShape(RoundedRectangle(cornerRadius: 14))
                                 .modifier(BadgeModifier(text: "3", color: .red))
                             Text(".badge(\"3\")").font(.system(size: 9, design: .monospaced)).foregroundStyle(.secondary)
@@ -164,14 +164,14 @@ struct CustomModifierVisual: View {
                                 .background(Color(.systemBackground))
                                 .clipShape(RoundedRectangle(cornerRadius: 10))
                                 .shadow(color: .black.opacity(0.06), radius: 4, y: 2)
-                                .modifier(BadgeModifier(text: "NEW", color: .vmGreen))
+                                .modifier(BadgeModifier(text: "NEW", color: .appDeepGreen))
                             Text(".badge(\"NEW\")").font(.system(size: 9, design: .monospaced)).foregroundStyle(.secondary)
                         }
                         VStack(spacing: 8) {
                             Image(systemName: "cart.fill")
                                 .font(.system(size: 28)).foregroundStyle(.white)
                                 .frame(width: 60, height: 60)
-                                .background(Color.vmGreen)
+                                .background(Color.appDeepGreen)
                                 .clipShape(Circle())
                                 .modifier(BadgeModifier(text: "12", color: .animCoral))
                             Text(".badge(\"12\")").font(.system(size: 9, design: .monospaced)).foregroundStyle(.secondary)
@@ -225,10 +225,10 @@ struct CustomModifierExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Declare a struct conforming to ViewModifier. Add any properties needed for customization.", color: .vmGreen)
-                StepRow(number: 2, text: "Implement body(content: Content) -> some View. Wrap content with your modifiers.", color: .vmGreen)
-                StepRow(number: 3, text: "Apply with .modifier(MyModifier()) or define a View extension for cleaner .myModifier() syntax.", color: .vmGreen)
-                StepRow(number: 4, text: "ViewModifier can hold @State - it persists as long as the modifier is applied to the view.", color: .vmGreen)
+                StepRow(number: 1, text: "Declare a struct conforming to ViewModifier. Add any properties needed for customization.", color: .appDeepGreen)
+                StepRow(number: 2, text: "Implement body(content: Content) -> some View. Wrap content with your modifiers.", color: .appDeepGreen)
+                StepRow(number: 3, text: "Apply with .modifier(MyModifier()) or define a View extension for cleaner .myModifier() syntax.", color: .appDeepGreen)
+                StepRow(number: 4, text: "ViewModifier can hold @State - it persists as long as the modifier is applied to the view.", color: .appDeepGreen)
             }
 
             CalloutBox(style: .success, title: "Extract repeated styling", contentBody: "If you find yourself writing the same 5-modifier chain on multiple views, put it in a ViewModifier. One change to the modifier updates every place it's used - DRY principle for UI code.")

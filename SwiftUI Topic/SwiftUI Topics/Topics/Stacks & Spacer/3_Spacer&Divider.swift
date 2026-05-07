@@ -25,7 +25,7 @@ struct SpacerDividerVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Spacer & Divider", systemImage: "arrow.left.and.right")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.ssPurple)
+                    .foregroundStyle(Color.appPurple)
 
                 let cols = Array(repeating: GridItem(.flexible(), spacing: 8), count: 2)
                 LazyVGrid(columns: cols, spacing: 8) {
@@ -35,9 +35,9 @@ struct SpacerDividerVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.ssPurple : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appPurple : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.ssPurpleLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appPurpleLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -72,11 +72,11 @@ struct SpacerDividerVisual: View {
         case 0:
             // Spacer in HStack
             HStack {
-                LayoutBlock(label: "A", color: .ssPurple, height: 40)
+                LayoutBlock(label: "A", color: .appPurple, height: 40)
                 // Spacer annotation
                 ZStack {
-                    Rectangle().fill(Color.ssPurple.opacity(0.15)).frame(height: 2)
-                    Text("Spacer()").font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.ssPurple)
+                    Rectangle().fill(Color.appPurple.opacity(0.15)).frame(height: 2)
+                    Text("Spacer()").font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.appPurple)
                         .padding(.horizontal, 4).background(Color(.secondarySystemBackground))
                 }
                 LayoutBlock(label: "B", color: Color(hex: "#9B67F5"), height: 40)
@@ -86,10 +86,10 @@ struct SpacerDividerVisual: View {
         case 1:
             // Spacer in VStack
             VStack {
-                LayoutBlock(label: "Top", color: .ssPurple, width: 160, height: 32)
+                LayoutBlock(label: "Top", color: .appPurple, width: 160, height: 32)
                 ZStack {
-                    Rectangle().fill(Color.ssPurple.opacity(0.15)).frame(width: 2)
-                    Text("Spacer()").font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.ssPurple)
+                    Rectangle().fill(Color.appPurple.opacity(0.15)).frame(width: 2)
+                    Text("Spacer()").font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.appPurple)
                         .padding(.vertical, 2).background(Color(.secondarySystemBackground))
                 }
                 LayoutBlock(label: "Bottom", color: Color(hex: "#9B67F5"), width: 160, height: 32)
@@ -99,20 +99,20 @@ struct SpacerDividerVisual: View {
             // Fixed space
             VStack(spacing: 10) {
                 HStack(spacing: 0) {
-                    LayoutBlock(label: "A", color: .ssPurple, height: 36)
+                    LayoutBlock(label: "A", color: .appPurple, height: 36)
                     Spacer(minLength: 40)
                     LayoutBlock(label: "B", color: Color(hex: "#9B67F5"), height: 36)
                 }
                 .overlay(
                     HStack {
                         Spacer().frame(minWidth: 40)
-                        Text("minLength: 40").font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.ssPurple)
+                        Text("minLength: 40").font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.appPurple)
                         Spacer()
                     }
                 )
 
                 HStack(spacing: 0) {
-                    LayoutBlock(label: "A", color: .ssPurple, height: 36)
+                    LayoutBlock(label: "A", color: .appPurple, height: 36)
                     Color.clear.frame(width: 24)  // fixed gap
                     LayoutBlock(label: "B", color: Color(hex: "#9B67F5"), height: 36)
                     Text("  ← 24pt fixed").font(.system(size: 9, design: .monospaced)).foregroundStyle(.secondary)
@@ -136,7 +136,7 @@ struct SpacerDividerVisual: View {
                     Text("Item 3").font(.system(size: 12))
                 }
                 .padding(.vertical, 8)
-                Divider().overlay(Color.ssPurple.opacity(0.4))  // tinted
+                Divider().overlay(Color.appPurple.opacity(0.4))  // tinted
                 Text("Section B").font(.system(size: 12, weight: .semibold))
                     .padding(.top, 6)
             }
@@ -152,11 +152,11 @@ struct SpacerDividerExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Spacer() in an HStack pushes views to opposite edges - the most common layout pattern.", color: .ssPurple)
-                StepRow(number: 2, text: "Spacer(minLength: n) guarantees at least n points of space even when compressed.", color: .ssPurple)
-                StepRow(number: 3, text: "Multiple Spacers divide remaining space equally - two Spacers = each gets half.", color: .ssPurple)
-                StepRow(number: 4, text: "For fixed gaps, use .padding() or Color.clear.frame(width:) - not Spacer.", color: .ssPurple)
-                StepRow(number: 5, text: "Divider() in HStack draws vertically. In VStack draws horizontally.", color: .ssPurple)
+                StepRow(number: 1, text: "Spacer() in an HStack pushes views to opposite edges - the most common layout pattern.", color: .appPurple)
+                StepRow(number: 2, text: "Spacer(minLength: n) guarantees at least n points of space even when compressed.", color: .appPurple)
+                StepRow(number: 3, text: "Multiple Spacers divide remaining space equally - two Spacers = each gets half.", color: .appPurple)
+                StepRow(number: 4, text: "For fixed gaps, use .padding() or Color.clear.frame(width:) - not Spacer.", color: .appPurple)
+                StepRow(number: 5, text: "Divider() in HStack draws vertically. In VStack draws horizontally.", color: .appPurple)
             }
 
             CalloutBox(style: .info, title: "Spacer has no visual appearance", contentBody: "Spacer() is invisible - it's purely a layout tool. If you want a visible gap with a specific color, use Color.clear.frame(width: n) or a Rectangle with your desired color.")

@@ -30,7 +30,7 @@ struct TKEventsVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Events & parameters", systemImage: "bolt.circle.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteAmber)
+                    .foregroundStyle(Color.appWarning)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -39,9 +39,9 @@ struct TKEventsVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteAmber : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appWarning : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteAmberLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appWarningLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -52,7 +52,7 @@ struct TKEventsVisual: View {
                 case 0:
                     // @Parameter live demo
                     VStack(spacing: 10) {
-                        PlainCodeBlock(fgColor: Color.paletteAmber, bgColor: Color.paletteAmberLight, code: """
+                        PlainCodeBlock(fgColor: Color.appWarning, bgColor: Color.appWarningLight, code: """
 struct FeatureTip: Tip {
     // Static @Parameter - observable by TipKit
     @Parameter
@@ -68,7 +68,7 @@ struct FeatureTip: Tip {
 
                         VStack(spacing: 8) {
                             Toggle("hasCompletedOnboarding", isOn: $parameterValue.animation())
-                                .tint(.paletteAmber).font(.system(size: 13))
+                                .tint(.appWarning).font(.system(size: 13))
                                 .padding(.horizontal, 12).padding(.vertical, 10)
                                 .background(Color(.systemFill)).clipShape(RoundedRectangle(cornerRadius: 10))
 
@@ -94,14 +94,14 @@ struct FeatureTip: Tip {
                             }
                             .animation(.spring(response: 0.4, dampingFraction: 0.8), value: parameterTipEligible)
 
-                            PlainCodeBlock(fgColor: Color.paletteAmber, bgColor: Color.paletteAmberLight, code: "// Update from anywhere:\nFeatureTip.hasCompletedOnboarding = true\n// TipKit observes the change - rule re-evaluates")
+                            PlainCodeBlock(fgColor: Color.appWarning, bgColor: Color.appWarningLight, code: "// Update from anywhere:\nFeatureTip.hasCompletedOnboarding = true\n// TipKit observes the change - rule re-evaluates")
                         }
                     }
 
                 case 1:
                     // Events.donate() demo
                     VStack(spacing: 10) {
-                        PlainCodeBlock(fgColor: Color.paletteAmber, bgColor: Color.paletteAmberLight, code: """
+                        PlainCodeBlock(fgColor: Color.appWarning, bgColor: Color.appWarningLight, code: """
 struct SearchTip: Tip {
     // Event counts how many times action occurs
     static let searchPerformed = Event(
@@ -122,7 +122,7 @@ struct SearchTip: Tip {
                             HStack(spacing: 10) {
                                 VStack(spacing: 3) {
                                     Text("\(donationCount)").font(.system(size: 32, weight: .bold, design: .monospaced))
-                                        .foregroundStyle(donationCount >= 3 ? Color.formGreen : Color.paletteAmber)
+                                        .foregroundStyle(donationCount >= 3 ? Color.formGreen : Color.appWarning)
                                         .contentTransition(.numericText()).animation(.spring(duration: 0.2), value: donationCount)
                                     Text("donations").font(.system(size: 10)).foregroundStyle(.secondary)
                                 }
@@ -131,7 +131,7 @@ struct SearchTip: Tip {
                                 VStack(spacing: 4) {
                                     Text("Need 3 to unlock").font(.system(size: 11)).foregroundStyle(.secondary)
                                     ProgressView(value: min(Double(donationCount), 3), total: 3)
-                                        .tint(donationCount >= 3 ? Color.formGreen : Color.paletteAmber)
+                                        .tint(donationCount >= 3 ? Color.formGreen : Color.appWarning)
                                         .animation(.spring(response: 0.3), value: donationCount)
                                 }
                             }
@@ -145,12 +145,12 @@ struct SearchTip: Tip {
                             }
                             .font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
                             .frame(maxWidth: .infinity).padding(.vertical, 10)
-                            .background(donationCount >= 3 ? Color.formGreen : Color.paletteAmber)
+                            .background(donationCount >= 3 ? Color.formGreen : Color.appWarning)
                             .clipShape(RoundedRectangle(cornerRadius: 10))
                             .buttonStyle(PressableButtonStyle())
 
                             if eventTipEligible {
-                                simulatedTipCard(icon: "magnifyingglass", iconColor: .paletteAmber,
+                                simulatedTipCard(icon: "magnifyingglass", iconColor: .appWarning,
                                                  title: "Try filters!", message: "Use filters to narrow your search results.",
                                                  badge: "UNLOCKED")
                                 .transition(.opacity.combined(with: .move(edge: .top)))
@@ -160,7 +160,7 @@ struct SearchTip: Tip {
                             VStack(alignment: .leading, spacing: 3) {
                                 ForEach(eventLog.prefix(3), id: \.self) { entry in
                                     HStack(spacing: 5) {
-                                        Circle().fill(Color.paletteAmber).frame(width: 5, height: 5)
+                                        Circle().fill(Color.appWarning).frame(width: 5, height: 5)
                                         Text(entry).font(.system(size: 9, design: .monospaced)).foregroundStyle(.secondary)
                                     }
                                 }
@@ -212,9 +212,9 @@ struct SearchTip: Tip {
 
     func triggerRow(pattern: String, code: String, desc: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(pattern).font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.paletteAmber)
-            Text(code).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.paletteAmber)
-                .padding(5).background(Color.paletteAmberLight).clipShape(RoundedRectangle(cornerRadius: 5))
+            Text(pattern).font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.appWarning)
+            Text(code).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.appWarning)
+                .padding(5).background(Color.appWarningLight).clipShape(RoundedRectangle(cornerRadius: 5))
             Text(desc).font(.system(size: 10)).foregroundStyle(.secondary)
         }.frame(maxWidth: .infinity, alignment: .leading)
         .padding(8).background(Color(.systemGray6)).clipShape(RoundedRectangle(cornerRadius: 8))
@@ -229,11 +229,11 @@ struct TKEventsExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "static let myEvent = Event(id: \"eventId\") - declare on the Tip struct.", color: .paletteAmber)
-                StepRow(number: 2, text: "await MyTip.myEvent.donate() - call when the action occurs. async, safe to call on main actor.", color: .paletteAmber)
-                StepRow(number: 3, text: "#Rule(Self.myEvent) { $0.donations.count >= 3 } - trigger after 3 donations.", color: .paletteAmber)
-                StepRow(number: 4, text: "@Parameter static var myFlag: Bool - observable boolean or integer state.", color: .paletteAmber)
-                StepRow(number: 5, text: "MyTip.myFlag = true - setting triggers immediate rule re-evaluation.", color: .paletteAmber)
+                StepRow(number: 1, text: "static let myEvent = Event(id: \"eventId\") - declare on the Tip struct.", color: .appWarning)
+                StepRow(number: 2, text: "await MyTip.myEvent.donate() - call when the action occurs. async, safe to call on main actor.", color: .appWarning)
+                StepRow(number: 3, text: "#Rule(Self.myEvent) { $0.donations.count >= 3 } - trigger after 3 donations.", color: .appWarning)
+                StepRow(number: 4, text: "@Parameter static var myFlag: Bool - observable boolean or integer state.", color: .appWarning)
+                StepRow(number: 5, text: "MyTip.myFlag = true - setting triggers immediate rule re-evaluation.", color: .appWarning)
             }
 
             CalloutBox(style: .info, title: "Events are persisted automatically", contentBody: "Event donations are stored in the TipKit datastore and persist across launches. You don't need to track them yourself - TipKit counts total lifetime donations and uses them to evaluate rules.")

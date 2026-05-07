@@ -25,7 +25,7 @@ struct FormattedFieldsVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Formatted fields", systemImage: "number.circle.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.tfOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -34,9 +34,9 @@ struct FormattedFieldsVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 12, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.tfOrange : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appOrange : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.tfOrangeLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appOrangeLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -118,7 +118,7 @@ struct FormattedFieldsVisual: View {
                             .font(.system(size: 11, weight: .semibold)).foregroundStyle(.secondary)
 
                         HStack(spacing: 10) {
-                            Image(systemName: "0.square.fill").foregroundStyle(Color.tfOrange)
+                            Image(systemName: "0.square.fill").foregroundStyle(Color.appOrange)
                             TextField("e.g. FF or 255", value: $integer, format: HexFormatStyle())
                                 .keyboardType(.asciiCapable)
                                 .textFieldStyle(.plain)
@@ -140,7 +140,7 @@ struct FormattedFieldsVisual: View {
 
     func formattedRow<C: View>(_ label: String, icon: String, @ViewBuilder content: () -> C) -> some View {
         HStack(spacing: 10) {
-            Image(systemName: icon).font(.system(size: 15)).foregroundStyle(Color.tfOrange).frame(width: 22)
+            Image(systemName: icon).font(.system(size: 15)).foregroundStyle(Color.appOrange).frame(width: 22)
             Text(label).font(.system(size: 13)).frame(width: 72, alignment: .leading)
             content()
         }
@@ -150,10 +150,10 @@ struct FormattedFieldsVisual: View {
 
     func resultChip(_ text: String) -> some View {
         HStack(spacing: 6) {
-            Image(systemName: "arrow.right.circle.fill").font(.system(size: 12)).foregroundStyle(Color.tfOrange)
+            Image(systemName: "arrow.right.circle.fill").font(.system(size: 12)).foregroundStyle(Color.appOrange)
             Text(text).font(.system(size: 11, design: .monospaced)).foregroundStyle(.secondary)
         }
-        .padding(8).background(Color.tfOrangeLight).clipShape(RoundedRectangle(cornerRadius: 8))
+        .padding(8).background(Color.appOrangeLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }
 
@@ -178,11 +178,11 @@ struct FormattedFieldsExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "TextField(\"…\", value: $double, format: .currency(code: \"USD\")) - formatted binding.", color: .tfOrange)
-                StepRow(number: 2, text: ".number - parses any numeric string. .number.precision(.fractionLength(2)) - two decimal places.", color: .tfOrange)
-                StepRow(number: 3, text: ".percent - user types 0.75 and sees 75%. Or types 75 and you get 0.75.", color: .tfOrange)
-                StepRow(number: 4, text: ".dateTime.month().day().year() - builds a date format from components.", color: .tfOrange)
-                StepRow(number: 5, text: "ParseableFormatStyle - create completely custom bidirectional formatters for domain types.", color: .tfOrange)
+                StepRow(number: 1, text: "TextField(\"…\", value: $double, format: .currency(code: \"USD\")) - formatted binding.", color: .appOrange)
+                StepRow(number: 2, text: ".number - parses any numeric string. .number.precision(.fractionLength(2)) - two decimal places.", color: .appOrange)
+                StepRow(number: 3, text: ".percent - user types 0.75 and sees 75%. Or types 75 and you get 0.75.", color: .appOrange)
+                StepRow(number: 4, text: ".dateTime.month().day().year() - builds a date format from components.", color: .appOrange)
+                StepRow(number: 5, text: "ParseableFormatStyle - create completely custom bidirectional formatters for domain types.", color: .appOrange)
             }
 
             CalloutBox(style: .success, title: "value: binding is type-safe", contentBody: "With value: $myDouble the field only accepts valid numbers - invalid input reverts to the previous value on dismiss. No manual string-to-Double conversion or validation needed for type parsing.")

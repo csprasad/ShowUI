@@ -64,13 +64,13 @@ struct ObservableVisual: View {
                 HStack {
                     Label("@Observable", systemImage: "eye.fill")
                         .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(Color.sbOrange)
+                        .foregroundStyle(Color.appOrange)
                     Spacer()
                     Text("iOS 17+")
                         .font(.system(size: 10, weight: .semibold))
-                        .foregroundStyle(Color.sbOrange)
+                        .foregroundStyle(Color.appOrange)
                         .padding(.horizontal, 8).padding(.vertical, 3)
-                        .background(Color.sbOrangeLight).clipShape(Capsule())
+                        .background(Color.appOrangeLight).clipShape(Capsule())
                 }
 
                 // Counter model demo
@@ -81,7 +81,7 @@ struct ObservableVisual: View {
                         VStack(spacing: 6) {
                             Text("\(counter.count)")
                                 .font(.system(size: 44, weight: .bold, design: .rounded))
-                                .foregroundStyle(Color.sbOrange)
+                                .foregroundStyle(Color.appOrange)
                                 .contentTransition(.numericText())
                                 .animation(.spring(duration: 0.3), value: counter.count)
                             Text(counter.label)
@@ -100,7 +100,7 @@ struct ObservableVisual: View {
                                 .font(.system(size: 13, weight: .semibold))
                                 .foregroundStyle(.white)
                                 .frame(maxWidth: .infinity).padding(.vertical, 9)
-                                .background(Color.sbOrange)
+                                .background(Color.appOrange)
                                 .clipShape(RoundedRectangle(cornerRadius: 10))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -110,9 +110,9 @@ struct ObservableVisual: View {
                         } label: {
                             Text("Reset")
                                 .font(.system(size: 13, weight: .semibold))
-                                .foregroundStyle(Color.sbOrange)
+                                .foregroundStyle(Color.appOrange)
                                 .frame(maxWidth: .infinity).padding(.vertical, 9)
-                                .background(Color.sbOrangeLight)
+                                .background(Color.appOrangeLight)
                                 .clipShape(RoundedRectangle(cornerRadius: 10))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -146,7 +146,7 @@ struct ObservableTimerDisplay: View {
         VStack(spacing: 4) {
             Text(timeString(model.seconds))
                 .font(.system(size: 28, weight: .bold, design: .monospaced))
-                .foregroundStyle(model.isRunning ? Color.sbOrange : .secondary)
+                .foregroundStyle(model.isRunning ? Color.appOrange : .secondary)
                 .animation(.easeInOut(duration: 0.2), value: model.isRunning)
             Text("Display view")
                 .font(.system(size: 9)).foregroundStyle(.tertiary)
@@ -173,7 +173,7 @@ struct ObservableTimerControls: View {
                 Text(model.isRunning ? "Stop" : "Start")
                     .font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
                     .frame(maxWidth: .infinity).padding(.vertical, 7)
-                    .background(model.isRunning ? Color.animCoral : Color.sbOrange)
+                    .background(model.isRunning ? Color.animCoral : Color.appOrange)
                     .clipShape(RoundedRectangle(cornerRadius: 8))
             }
             .buttonStyle(PressableButtonStyle())
@@ -202,10 +202,10 @@ struct ObservableExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Mark your class with @Observable - that's all the setup needed.", color: .sbOrange)
-                StepRow(number: 2, text: "In the view, use @State var model = MyModel() if this view owns it, or var model: MyModel if it's passed in.", color: .sbOrange)
-                StepRow(number: 3, text: "No @Published needed - every stored property is automatically observed.", color: .sbOrange)
-                StepRow(number: 4, text: "SwiftUI only re-renders views that actually read the changed property - finer granularity than ObservableObject.", color: .sbOrange)
+                StepRow(number: 1, text: "Mark your class with @Observable - that's all the setup needed.", color: .appOrange)
+                StepRow(number: 2, text: "In the view, use @State var model = MyModel() if this view owns it, or var model: MyModel if it's passed in.", color: .appOrange)
+                StepRow(number: 3, text: "No @Published needed - every stored property is automatically observed.", color: .appOrange)
+                StepRow(number: 4, text: "SwiftUI only re-renders views that actually read the changed property - finer granularity than ObservableObject.", color: .appOrange)
             }
 
             CalloutBox(style: .success, title: "vs ObservableObject", contentBody: "ObservableObject re-renders ALL views observing the object when ANY @Published property changes. @Observable re-renders only views that read the specific property that changed. Much more efficient.")

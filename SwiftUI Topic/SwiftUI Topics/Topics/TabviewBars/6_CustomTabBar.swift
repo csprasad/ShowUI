@@ -26,7 +26,7 @@ enum CustomTab: Int, CaseIterable {
         switch self { case .home: "Home"; case .explore: "Explore"; case .create: "Create"; case .messages: "Messages"; case .profile: "Profile" }
     }
     var color: Color {
-        switch self { case .home: .tvBlue; case .explore: Color(hex: "#0F766E"); case .create: Color(hex: "#C2410C"); case .messages: Color(hex: "#7C3AED"); case .profile: Color(hex: "#B45309") }
+        switch self { case .home: .appNavyBlue; case .explore: Color(hex: "#0F766E"); case .create: Color(hex: "#C2410C"); case .messages: Color(hex: "#7C3AED"); case .profile: Color(hex: "#B45309") }
     }
     var isSpecial: Bool { self == .create }
 }
@@ -36,14 +36,14 @@ struct TVCustomBarVisual: View {
     @State private var selectedDemo        = 0
     let demos = ["Floating pill bar", "Icon-only bar", "Highlighted center"]
 
-    let tabColors: [CustomTab: Color] = [.home: .tvBlue, .explore: Color(hex: "#0F766E"), .create: Color(hex: "#C2410C"), .messages: Color(hex: "#7C3AED"), .profile: Color(hex: "#B45309")]
+    let tabColors: [CustomTab: Color] = [.home: .appNavyBlue, .explore: Color(hex: "#0F766E"), .create: Color(hex: "#C2410C"), .messages: Color(hex: "#7C3AED"), .profile: Color(hex: "#B45309")]
 
     var body: some View {
         VisualCard {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Custom tab bar", systemImage: "dock.rectangle")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.tvBlue)
+                    .foregroundStyle(Color.appNavyBlue)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -52,9 +52,9 @@ struct TVCustomBarVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.tvBlue : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appNavyBlue : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.tvBlueLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appNavyBlueLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -204,11 +204,11 @@ struct TVCustomBarExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: ".toolbar(.hidden, for: .tabBar) - hides the system tab bar so your custom one shows.", color: .tvBlue)
-                StepRow(number: 2, text: "ZStack(alignment: .bottom) { content; customBar } - overlay bar on top of content.", color: .tvBlue)
-                StepRow(number: 3, text: ".background(.regularMaterial) on the bar - frosted glass that blurs content behind.", color: .tvBlue)
-                StepRow(number: 4, text: "Use @State var selected: Tab and if/else or switch for tab content.", color: .tvBlue)
-                StepRow(number: 5, text: ".safeAreaInset(edge: .bottom) - alternative to ZStack; insets content above the bar.", color: .tvBlue)
+                StepRow(number: 1, text: ".toolbar(.hidden, for: .tabBar) - hides the system tab bar so your custom one shows.", color: .appNavyBlue)
+                StepRow(number: 2, text: "ZStack(alignment: .bottom) { content; customBar } - overlay bar on top of content.", color: .appNavyBlue)
+                StepRow(number: 3, text: ".background(.regularMaterial) on the bar - frosted glass that blurs content behind.", color: .appNavyBlue)
+                StepRow(number: 4, text: "Use @State var selected: Tab and if/else or switch for tab content.", color: .appNavyBlue)
+                StepRow(number: 5, text: ".safeAreaInset(edge: .bottom) - alternative to ZStack; insets content above the bar.", color: .appNavyBlue)
             }
 
             CalloutBox(style: .info, title: "safeAreaInset vs ZStack", contentBody: "ZStack positions the bar on top of content - content can scroll under it. .safeAreaInset(edge: .bottom) adds the bar height to the bottom safe area so content scrolls just above it. Use safeAreaInset for lists/scrollviews to prevent content hiding behind the bar.")

@@ -25,7 +25,7 @@ struct BindingDeepDiveVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("@Binding deep dive", systemImage: "arrow.left.arrow.right.circle.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteForestGreen)
+                    .foregroundStyle(Color.appForestGreen)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -34,9 +34,9 @@ struct BindingDeepDiveVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteForestGreen : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appForestGreen : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteGreenLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appForestGreenLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -50,23 +50,23 @@ struct BindingDeepDiveVisual: View {
                         // Parent state display
                         VStack(alignment: .leading, spacing: 4) {
                             HStack(spacing: 6) {
-                                Image(systemName: "crown.fill").font(.system(size: 11)).foregroundStyle(Color.paletteForestGreen)
-                                Text("Parent owns @State").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.paletteForestGreen)
+                                Image(systemName: "crown.fill").font(.system(size: 11)).foregroundStyle(Color.appForestGreen)
+                                Text("Parent owns @State").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.appForestGreen)
                             }
                             HStack(spacing: 12) {
-                                stateChip("text", value: "\"\(parentText)\"", color: .paletteForestGreen)
-                                stateChip("toggle", value: parentToggle ? "true" : "false", color: .paletteGreen)
-                                stateChip("count", value: "\(parentCount)", color: .paletteForestGreen)
+                                stateChip("text", value: "\"\(parentText)\"", color: .appForestGreen)
+                                stateChip("toggle", value: parentToggle ? "true" : "false", color: .appForestGreen)
+                                stateChip("count", value: "\(parentCount)", color: .appForestGreen)
                             }.frame(maxWidth: .infinity)
                         }
-                        .padding(10).background(Color.paletteGreenLight).clipShape(RoundedRectangle(cornerRadius: 10))
+                        .padding(10).background(Color.appForestGreenLight).clipShape(RoundedRectangle(cornerRadius: 10))
 
                         // Arrow
                         HStack {
                             Spacer()
                             VStack(spacing: 2) {
-                                Image(systemName: "arrow.down").font(.system(size: 12)).foregroundStyle(Color.paletteForestGreen)
-                                Text("$binding").font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.paletteForestGreen)
+                                Image(systemName: "arrow.down").font(.system(size: 12)).foregroundStyle(Color.appForestGreen)
+                                Text("$binding").font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.appForestGreen)
                             }
                             Spacer()
                         }
@@ -91,7 +91,7 @@ struct BindingDeepDiveVisual: View {
                                     Spacer()
                                     Text("\(parentCount)")
                                         .font(.system(size: 18, weight: .bold, design: .monospaced))
-                                        .foregroundStyle(Color.paletteForestGreen)
+                                        .foregroundStyle(Color.appForestGreen)
                                         .contentTransition(.numericText())
                                         .animation(.spring(duration: 0.2), value: parentCount)
                                 }
@@ -108,7 +108,7 @@ struct BindingDeepDiveVisual: View {
                                 set: { parentCount = Int($0) ?? parentCount }
                             )
                             HStack(spacing: 8) {
-                                Text("Int source: \(parentCount)").font(.system(size: 13)).foregroundStyle(Color.paletteForestGreen)
+                                Text("Int source: \(parentCount)").font(.system(size: 13)).foregroundStyle(Color.appForestGreen)
                                 Spacer()
                                 TextField("type number", text: intAsString)
                                     .textFieldStyle(.roundedBorder)
@@ -127,7 +127,7 @@ struct BindingDeepDiveVisual: View {
                         HStack {
                             Text("isOn = \(parentToggle ? "true" : "false")").font(.system(size: 13))
                             Spacer()
-                            Toggle("", isOn: $parentToggle).labelsHidden().tint(.paletteForestGreen)
+                            Toggle("", isOn: $parentToggle).labelsHidden().tint(.appForestGreen)
                         }
                         .padding(.horizontal, 12).padding(.vertical, 8)
                         .background(Color(.systemFill)).clipShape(RoundedRectangle(cornerRadius: 10))
@@ -171,8 +171,8 @@ struct BindingDeepDiveVisual: View {
     func codeChip(_ code: String) -> some View {
         Text(code)
             .font(.system(size: 9, design: .monospaced))
-            .foregroundStyle(Color.paletteForestGreen)
-            .padding(7).background(Color.paletteGreenLight).clipShape(RoundedRectangle(cornerRadius: 6))
+            .foregroundStyle(Color.appForestGreen)
+            .padding(7).background(Color.appForestGreenLight).clipShape(RoundedRectangle(cornerRadius: 6))
     }
 }
 
@@ -192,7 +192,7 @@ struct BindingChildView: View {
                 TextField("Edit text", text: $text)
                     .textFieldStyle(.roundedBorder)
                     .font(.system(size: 13))
-                Toggle("", isOn: $isOn).labelsHidden().tint(.paletteForestGreen)
+                Toggle("", isOn: $isOn).labelsHidden().tint(.appForestGreen)
                 Stepper("", value: $count).labelsHidden()
             }
             Text("Changes here update the parent automatically")
@@ -210,11 +210,11 @@ struct BindingDeepDiveExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "struct Child { @Binding var value: Int } - declare. Parent passes: Child(value: $state).", color: .paletteForestGreen)
-                StepRow(number: 2, text: "Never @State in child for shared data - that creates a copy, changes don't propagate.", color: .paletteForestGreen)
-                StepRow(number: 3, text: "Binding(get:set:) - construct a custom binding with arbitrary logic (clamping, transforms, bridges).", color: .paletteForestGreen)
-                StepRow(number: 4, text: ".constant(value) - read-only binding. Perfect for SwiftUI previews or disabled controls.", color: .paletteForestGreen)
-                StepRow(number: 5, text: "$binding - prefix creates a Binding from an @State, @Binding, or @Published property.", color: .paletteForestGreen)
+                StepRow(number: 1, text: "struct Child { @Binding var value: Int } - declare. Parent passes: Child(value: $state).", color: .appForestGreen)
+                StepRow(number: 2, text: "Never @State in child for shared data - that creates a copy, changes don't propagate.", color: .appForestGreen)
+                StepRow(number: 3, text: "Binding(get:set:) - construct a custom binding with arbitrary logic (clamping, transforms, bridges).", color: .appForestGreen)
+                StepRow(number: 4, text: ".constant(value) - read-only binding. Perfect for SwiftUI previews or disabled controls.", color: .appForestGreen)
+                StepRow(number: 5, text: "$binding - prefix creates a Binding from an @State, @Binding, or @Published property.", color: .appForestGreen)
             }
 
             CalloutBox(style: .info, title: "Binding(get:set:) for logic", contentBody: "Custom Binding(get:set:) lets you clamp values (min 0), bridge types (String from Int), negate booleans, or derive a Binding from unrelated storage. All without extra @State.")

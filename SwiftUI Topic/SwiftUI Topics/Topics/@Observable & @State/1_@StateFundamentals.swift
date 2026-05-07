@@ -28,7 +28,7 @@ struct StateFoundationsVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("@State fundamentals", systemImage: "circle.dashed.inset.filled")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteForestGreen)
+                    .foregroundStyle(Color.appForestGreen)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -37,9 +37,9 @@ struct StateFoundationsVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteForestGreen : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appForestGreen : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteGreenLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appForestGreenLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -51,9 +51,9 @@ struct StateFoundationsVisual: View {
                     VStack(alignment:.leading, spacing: 10) {
                         // Visual ownership diagram
                         VStack(alignment:.leading, spacing: 0) {
-                            ownershipRow(icon: "rectangle.fill",     label: "View body",         desc: "Recomputed on state change",     color: .paletteForestGreen)
-                            ownershipRow(icon: "tray.fill",          label: "@State counter",    desc: "Persists between re-renders",    color: .paletteGreen)
-                            ownershipRow(icon: "tray.fill",          label: "@State text",       desc: "Lives as long as view exists",   color: .paletteGreen)
+                            ownershipRow(icon: "rectangle.fill",     label: "View body",         desc: "Recomputed on state change",     color: .appForestGreen)
+                            ownershipRow(icon: "tray.fill",          label: "@State counter",    desc: "Persists between re-renders",    color: .appForestGreen)
+                            ownershipRow(icon: "tray.fill",          label: "@State text",       desc: "Lives as long as view exists",   color: .appForestGreen)
                             ownershipRow(icon: "tray.fill",          label: "@State isOn",       desc: "Destroyed when view disappears", color: Color(hex: "#4ADE80"))
                         }
                         .background(Color(.systemBackground))
@@ -62,16 +62,16 @@ struct StateFoundationsVisual: View {
 
                         // Live state demo
                         HStack(spacing: 12) {
-                            counterCard("counter", value: counter, color: .paletteForestGreen)
-                            counterCard("items", value: items.count, color: .paletteGreen)
+                            counterCard("counter", value: counter, color: .appForestGreen)
+                            counterCard("items", value: items.count, color: .appForestGreen)
                         }
                         HStack(spacing: 8) {
                             Button("+ counter") {
                                 withAnimation(.spring(bounce: 0.3)) { counter += 1 }
-                            }.smallButton(color: .paletteForestGreen)
+                            }.smallButton(color: .appForestGreen)
                             Button("+ item") {
                                 withAnimation(.spring(bounce: 0.3)) { items.append("Item \(items.count + 1)") }
-                            }.smallButton(color: .paletteGreen)
+                            }.smallButton(color: .appForestGreen)
                             Button("reset") {
                                 withAnimation { counter = 0; items = ["Apple", "Banana", "Cherry"] }
                             }.smallButton(color: .animCoral)
@@ -109,27 +109,27 @@ struct StateFoundationsVisual: View {
                             VStack(spacing: 4) {
                                 Text("\(renderCount)")
                                     .font(.system(size: 36, weight: .bold, design: .monospaced))
-                                    .foregroundStyle(Color.paletteForestGreen)
+                                    .foregroundStyle(Color.appForestGreen)
                                     .contentTransition(.numericText())
                                     .animation(.spring(duration: 0.2), value: renderCount)
                                 Text("renders").font(.system(size: 11)).foregroundStyle(.secondary)
                             }
                             .frame(maxWidth: .infinity)
-                            .padding(12).background(Color.paletteGreenLight).clipShape(RoundedRectangle(cornerRadius: 12))
+                            .padding(12).background(Color.appForestGreenLight).clipShape(RoundedRectangle(cornerRadius: 12))
 
                             HStack(spacing: 8) {
-                                Button("Toggle") { isOn.toggle() }.smallButton(color: .paletteForestGreen).buttonStyle(PressableButtonStyle())
-                                Button("Type")   { text = text.isEmpty ? "Hello" : "" }.smallButton(color: .paletteGreen).buttonStyle(PressableButtonStyle())
+                                Button("Toggle") { isOn.toggle() }.smallButton(color: .appForestGreen).buttonStyle(PressableButtonStyle())
+                                Button("Type")   { text = text.isEmpty ? "Hello" : "" }.smallButton(color: .appForestGreen).buttonStyle(PressableButtonStyle())
                                 Button("Count")  { counter += 1 }.smallButton(color: Color(hex: "#4ADE80"))  .buttonStyle(PressableButtonStyle())
                             }
                         }
 
                         HStack(spacing: 6) {
-                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.paletteForestGreen)
+                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.appForestGreen)
                             Text("Every @State change triggers a body re-evaluation. SwiftUI diffs the result against the previous render - only changed views update in UIKit.")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
-                        .padding(8).background(Color.paletteGreenLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appForestGreenLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     }
                 }
             }
@@ -169,12 +169,12 @@ struct StateFoundationsVisual: View {
     func typeRow(_ type: String, code: String, ok: Bool) -> some View {
         HStack(spacing: 8) {
             Text(type).font(.system(size: 10, weight: .semibold)).foregroundStyle(.secondary).frame(width: 42)
-            Text(code).font(.system(size: 9, design: .monospaced)).foregroundStyle(ok ? Color.paletteForestGreen : Color.animCoral)
+            Text(code).font(.system(size: 9, design: .monospaced)).foregroundStyle(ok ? Color.appForestGreen : Color.animCoral)
             Spacer()
             Image(systemName: ok ? "checkmark.circle.fill" : "xmark.circle.fill")
-                .font(.system(size: 13)).foregroundStyle(ok ? Color.paletteForestGreen : Color.animCoral)
+                .font(.system(size: 13)).foregroundStyle(ok ? Color.appForestGreen : Color.animCoral)
         }
-        .padding(7).background(ok ? Color.paletteGreenLight.opacity(0.6) : Color(hex: "#FCEBEB")).clipShape(RoundedRectangle(cornerRadius: 6))
+        .padding(7).background(ok ? Color.appForestGreenLight.opacity(0.6) : Color(hex: "#FCEBEB")).clipShape(RoundedRectangle(cornerRadius: 6))
     }
 }
 
@@ -196,11 +196,11 @@ struct StateFoundationsExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "@State var x = 0 - SwiftUI owns the storage. Never put it in init without @State.", color: .paletteForestGreen)
-                StepRow(number: 2, text: "Always private - @State is local truth. If siblings need it, lift it to the parent.", color: .paletteForestGreen)
-                StepRow(number: 3, text: "Value types only - structs, enums, primitives. A class inside @State doesn't trigger re-renders.", color: .paletteForestGreen)
-                StepRow(number: 4, text: "Body re-evaluates on every @State mutation - SwiftUI diffs and only redraws what changed.", color: .paletteForestGreen)
-                StepRow(number: 5, text: "Initial value is only used when the view first appears - not on re-renders.", color: .paletteForestGreen)
+                StepRow(number: 1, text: "@State var x = 0 - SwiftUI owns the storage. Never put it in init without @State.", color: .appForestGreen)
+                StepRow(number: 2, text: "Always private - @State is local truth. If siblings need it, lift it to the parent.", color: .appForestGreen)
+                StepRow(number: 3, text: "Value types only - structs, enums, primitives. A class inside @State doesn't trigger re-renders.", color: .appForestGreen)
+                StepRow(number: 4, text: "Body re-evaluates on every @State mutation - SwiftUI diffs and only redraws what changed.", color: .appForestGreen)
+                StepRow(number: 5, text: "Initial value is only used when the view first appears - not on re-renders.", color: .appForestGreen)
             }
 
             CalloutBox(style: .warning, title: "@State is private source of truth", contentBody: "If two sibling views both need the same value, @State is in the wrong place - lift it to their shared parent and pass $binding down. @State should never be public or passed between unrelated views.")

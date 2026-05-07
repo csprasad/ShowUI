@@ -44,7 +44,7 @@ struct TKInlineTipVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("TipView - inline tips", systemImage: "rectangle.badge.plus")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteAmber)
+                    .foregroundStyle(Color.appWarning)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -53,9 +53,9 @@ struct TKInlineTipVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteAmber : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appWarning : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteAmberLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appWarningLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -89,7 +89,7 @@ struct TKInlineTipVisual: View {
                         }
                         .font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
                         .frame(maxWidth: .infinity).padding(.vertical, 10)
-                        .background(Color.paletteAmber).clipShape(RoundedRectangle(cornerRadius: 10))
+                        .background(Color.appWarning).clipShape(RoundedRectangle(cornerRadius: 10))
                         .buttonStyle(PressableButtonStyle())
                     }
 
@@ -110,9 +110,9 @@ struct TKInlineTipVisual: View {
                                     }
                                 }
                                 .font(.system(size: 11, weight: arrowEdge == edge ? .semibold : .regular))
-                                .foregroundStyle(arrowEdge == edge ? .white : .paletteAmber)
+                                .foregroundStyle(arrowEdge == edge ? .white : .appWarning)
                                 .padding(.horizontal, 10).padding(.vertical, 5)
-                                .background(arrowEdge == edge ? Color.paletteAmber : Color.paletteAmberLight)
+                                .background(arrowEdge == edge ? Color.appWarning : Color.appWarningLight)
                                 .clipShape(Capsule())
                                 .buttonStyle(PressableButtonStyle())
                             }
@@ -126,11 +126,11 @@ struct TKInlineTipVisual: View {
                             }
 
                         HStack(spacing: 6) {
-                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.paletteAmber)
+                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.appWarning)
                             Text("arrowEdge determines which edge the arrow points FROM. If nil, no arrow is shown.")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
-                        .padding(8).background(Color.paletteAmberLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appWarningLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     }
 
                 default:
@@ -221,7 +221,7 @@ struct TKInlineTipVisual: View {
 
     func settingsRow(icon: String, label: String) -> some View {
         HStack(spacing: 12) {
-            Image(systemName: icon).font(.system(size: 16)).foregroundStyle(Color.paletteAmber).frame(width: 30)
+            Image(systemName: icon).font(.system(size: 16)).foregroundStyle(Color.appWarning).frame(width: 30)
             Text(label).font(.system(size: 14))
             Spacer()
             Image(systemName: "chevron.right").font(.system(size: 12)).foregroundStyle(Color(.systemGray3))
@@ -230,21 +230,21 @@ struct TKInlineTipVisual: View {
     }
 
     func codeSnip(_ text: String) -> some View {
-        Text(text).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.paletteAmber)
-            .padding(8).background(Color.paletteAmberLight).clipShape(RoundedRectangle(cornerRadius: 8))
+        Text(text).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.appWarning)
+            .padding(8).background(Color.appWarningLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
     
     // MARK: - Subviews
         private var infoNote: some View {
             HStack(alignment: .top, spacing: 8) {
-                Image(systemName: "info.circle.fill").foregroundStyle(Color.paletteAmber)
+                Image(systemName: "info.circle.fill").foregroundStyle(Color.appWarning)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("TipKit Persistence").font(.system(size: 11, weight: .bold))
                     Text("Dismissing via 'X' is permanent. 'Show tip again' increments the Tip ID to bypass system memory.")
                         .font(.system(size: 10)).foregroundStyle(.secondary)
                 }
             }
-            .padding(10).background(Color.paletteAmberLight.opacity(0.5)).clipShape(RoundedRectangle(cornerRadius: 8))
+            .padding(10).background(Color.appWarningLight.opacity(0.5)).clipShape(RoundedRectangle(cornerRadius: 8))
         }
 }
 
@@ -269,12 +269,12 @@ struct TKInlineTipExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "TipView(myTip) - basic inline card. Appears in the view hierarchy like any other view.", color: .paletteAmber)
-                StepRow(number: 2, text: "TipView(myTip, arrowEdge: .bottom) - adds an arrow pointing to a specific edge.", color: .paletteAmber)
-                StepRow(number: 3, text: "arrowEdge: nil - disables the arrow entirely for standalone cards.", color: .paletteAmber)
-                StepRow(number: 4, text: ".tipBackground(Color) - customise the tip card's background colour.", color: .paletteAmber)
-                StepRow(number: 5, text: "Wrap in if tip.status == .available { TipView(tip) } for conditional display.", color: .paletteAmber)
-                StepRow(number: 6, text: ".transition() on the TipView - controls insertion/removal animation.", color: .paletteAmber)
+                StepRow(number: 1, text: "TipView(myTip) - basic inline card. Appears in the view hierarchy like any other view.", color: .appWarning)
+                StepRow(number: 2, text: "TipView(myTip, arrowEdge: .bottom) - adds an arrow pointing to a specific edge.", color: .appWarning)
+                StepRow(number: 3, text: "arrowEdge: nil - disables the arrow entirely for standalone cards.", color: .appWarning)
+                StepRow(number: 4, text: ".tipBackground(Color) - customise the tip card's background colour.", color: .appWarning)
+                StepRow(number: 5, text: "Wrap in if tip.status == .available { TipView(tip) } for conditional display.", color: .appWarning)
+                StepRow(number: 6, text: ".transition() on the TipView - controls insertion/removal animation.", color: .appWarning)
             }
 
             CalloutBox(style: .info, title: "TipView takes space in the layout", contentBody: "Unlike .popoverTip(), TipView is part of the layout flow. When it appears, it pushes other views. If the tip is dismissed, the space collapses. Wrap in a conditional if statement for smooth animated layout changes.")

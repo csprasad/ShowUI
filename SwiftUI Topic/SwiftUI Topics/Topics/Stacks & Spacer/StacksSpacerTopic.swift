@@ -40,8 +40,3 @@ enum StacksSpacerLessons {
         Lesson(number: 8, title: "Layout priority",    subtitle: ".layoutPriority() - controlling which views expand and shrink",   icon: "scale.3d",                           visual: AnyView(LayoutPriorityVisual()),   explanation: AnyView(LayoutPriorityExplanation())),
     ]
 }
-
-extension Color {
-    static let ssPurple      = Color(hex: "#6B3FA0")
-    static let ssPurpleLight = Color(hex: "#F3EFFE")
-}

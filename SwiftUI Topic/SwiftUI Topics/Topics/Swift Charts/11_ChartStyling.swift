@@ -20,8 +20,8 @@ struct SCStylingVisual: View {
 
     let data = SalesData.stacked
 
-    let palettes: [[Color]] = [
-        [Color.paletteBlue, Color(hex: "#0F766E"), Color(hex: "#7C3AED"), Color(hex: "#D97706")],
+    let apps: [[Color]] = [
+        [Color.appBlue, Color(hex: "#0F766E"), Color(hex: "#7C3AED"), Color(hex: "#D97706")],
         [Color(hex: "#EC4899"), Color(hex: "#8B5CF6"), Color(hex: "#06B6D4"), Color(hex: "#10B981")],
         [Color(hex: "#F97316"), Color(hex: "#EAB308"), Color(hex: "#84CC16"), Color(hex: "#22C55E")],
     ]
@@ -31,7 +31,7 @@ struct SCStylingVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Chart styling", systemImage: "paintpalette.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteBlue)
+                    .foregroundStyle(Color.appBlue)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -40,9 +40,9 @@ struct SCStylingVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteBlue : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appBlue : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteBlueLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appBlueLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -51,16 +51,16 @@ struct SCStylingVisual: View {
 
                 switch selectedDemo {
                 case 0:
-                    // Series colour palettes
+                    // Series colour apps
                     VStack(spacing: 8) {
                         HStack(spacing: 6) {
                             Text("Palette:").font(.system(size: 12)).foregroundStyle(.secondary)
-                            ForEach(palettes.indices, id: \.self) { i in
+                            ForEach(apps.indices, id: \.self) { i in
                                 Button {
                                     withAnimation(.spring(response: 0.3)) { selectedPalette = i }
                                 } label: {
                                     HStack(spacing: 2) {
-                                        ForEach(palettes[i].prefix(3), id: \.self) { c in
+                                        ForEach(apps[i].prefix(3), id: \.self) { c in
                                             Circle().fill(c).frame(width: 8, height: 8)
                                         }
                                     }
@@ -78,8 +78,8 @@ struct SCStylingVisual: View {
                                 .cornerRadius(3)
                         }
                         .chartForegroundStyleScale([
-                            "iOS":     palettes[selectedPalette][0],
-                            "Android": palettes[selectedPalette][1],
+                            "iOS":     apps[selectedPalette][0],
+                            "Android": apps[selectedPalette][1],
                         ])
                         .chartLegend(position: .bottom, alignment: .leading)
                         .frame(height: 150)
@@ -94,7 +94,7 @@ struct SCStylingVisual: View {
                             BarMark(x: .value("Month", d.month), y: .value("Revenue", d.revenue))
                                 .foregroundStyle(
                                     LinearGradient(
-                                        colors: [Color(hex: "#7C3AED"), Color.paletteBlue],
+                                        colors: [Color(hex: "#7C3AED"), Color.appBlue],
                                         startPoint: .bottom, endPoint: .top
                                     )
                                 )
@@ -107,13 +107,13 @@ struct SCStylingVisual: View {
                                 .interpolationMethod(.catmullRom)
                                 .foregroundStyle(
                                     LinearGradient(
-                                        colors: [Color.paletteBlue.opacity(0.5), Color.paletteBlue.opacity(0.02)],
+                                        colors: [Color.appBlue.opacity(0.5), Color.appBlue.opacity(0.02)],
                                         startPoint: .top, endPoint: .bottom
                                     )
                                 )
                             LineMark(x: .value("Month", d.month), y: .value("Revenue", d.revenue))
                                 .interpolationMethod(.catmullRom)
-                                .foregroundStyle(Color.paletteBlue)
+                                .foregroundStyle(Color.appBlue)
                                 .lineStyle(StrokeStyle(lineWidth: 2.5))
                         }
                         .frame(height: 80)
@@ -166,11 +166,11 @@ struct SCStylingExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: ".foregroundStyle(by: .value(\"S\", series)) - auto colour by series.", color: .paletteBlue)
-                StepRow(number: 2, text: ".chartForegroundStyleScale([\"A\": .blue, \"B\": .green]) - explicit series → colour map.", color: .paletteBlue)
-                StepRow(number: 3, text: "LinearGradient on mark - vertical gradient on bars or area fills.", color: .paletteBlue)
-                StepRow(number: 4, text: "Color.accentColor / .primary - adapt automatically between light and dark mode.", color: .paletteBlue)
-                StepRow(number: 5, text: ".chartForegroundStyleScale(range: Gradient(colors:)) - map numeric value to gradient.", color: .paletteBlue)
+                StepRow(number: 1, text: ".foregroundStyle(by: .value(\"S\", series)) - auto colour by series.", color: .appBlue)
+                StepRow(number: 2, text: ".chartForegroundStyleScale([\"A\": .blue, \"B\": .green]) - explicit series → colour map.", color: .appBlue)
+                StepRow(number: 3, text: "MaskBaseGradient on mark - vertical gradient on bars or area fills.", color: .appBlue)
+                StepRow(number: 4, text: "Color.accentColor / .primary - adapt automatically between light and dark mode.", color: .appBlue)
+                StepRow(number: 5, text: ".chartForegroundStyleScale(range: Gradient(colors:)) - map numeric value to gradient.", color: .appBlue)
             }
 
             CodeBlock(code: """
@@ -184,7 +184,7 @@ struct SCStylingExplanation: View {
 // Gradient on a bar
 BarMark(...)
     .foregroundStyle(
-        LinearGradient(
+        MaskBaseGradient(
             colors: [.blue.opacity(0.4), .blue],
             startPoint: .bottom, endPoint: .top
         )

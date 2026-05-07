@@ -28,7 +28,7 @@ struct TVWithNavVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Tab + NavigationStack", systemImage: "rectangle.stack.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.tvBlue)
+                    .foregroundStyle(Color.appNavyBlue)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -37,9 +37,9 @@ struct TVWithNavVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.tvBlue : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appNavyBlue : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.tvBlueLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appNavyBlueLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -50,14 +50,14 @@ struct TVWithNavVisual: View {
                 case 0:
                     // Architecture diagram
                     VStack(spacing: 8) {
-                        archRow("TabView", level: 0, color: .tvBlue)
-                        archRow("├── HomeTab", level: 1, color: .tvBlue)
+                        archRow("TabView", level: 0, color: .appNavyBlue)
+                        archRow("├── HomeTab", level: 1, color: .appNavyBlue)
                         archRow("│   └── NavigationStack(path: $homePath)", level: 2, color: Color(hex: "#0F766E"))
                         archRow("│       └── HomeView → DetailView → …", level: 3, color: .secondary)
-                        archRow("├── SearchTab", level: 1, color: .tvBlue)
+                        archRow("├── SearchTab", level: 1, color: .appNavyBlue)
                         archRow("│   └── NavigationStack(path: $searchPath)", level: 2, color: Color(hex: "#C2410C"))
                         archRow("│       └── SearchView → ResultView → …", level: 3, color: .secondary)
-                        archRow("└── ProfileTab", level: 1, color: .tvBlue)
+                        archRow("└── ProfileTab", level: 1, color: .appNavyBlue)
                         archRow("    └── NavigationStack(path: $profilePath)", level: 2, color: Color(hex: "#7C3AED"))
                         archRow("        └── ProfileView → EditView → …", level: 3, color: .secondary)
 
@@ -74,7 +74,7 @@ struct TVWithNavVisual: View {
                     VStack(spacing: 10) {
                         TabView(selection: $selectedTab) {
                             NavigationStack(path: $homePath) {
-                                tabNavContent(tab: "Home", path: $homePath, color: .tvBlue, depth: homePath.count)
+                                tabNavContent(tab: "Home", path: $homePath, color: .appNavyBlue, depth: homePath.count)
                             }
                             .tabItem { Label("Home", systemImage: "house.fill") }.tag(0)
 
@@ -105,23 +105,23 @@ struct TVWithNavVisual: View {
                             }
                             .font(.system(size: 12, weight: .semibold)).foregroundStyle(.white)
                             .padding(.horizontal, 12).padding(.vertical, 8)
-                            .background(Color.tvBlue).clipShape(RoundedRectangle(cornerRadius: 8))
+                            .background(Color.appNavyBlue).clipShape(RoundedRectangle(cornerRadius: 8))
                             .buttonStyle(PressableButtonStyle())
 
                             Button("Back to root") {
                                 withAnimation { homePath.removeLast(homePath.count) }
                                 selectedTab = 0
                             }
-                            .font(.system(size: 12, weight: .semibold)).foregroundStyle(Color.tvBlue)
+                            .font(.system(size: 12, weight: .semibold)).foregroundStyle(Color.appNavyBlue)
                             .padding(.horizontal, 12).padding(.vertical, 8)
-                            .background(Color.tvBlueLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                            .background(Color.appNavyBlueLight).clipShape(RoundedRectangle(cornerRadius: 8))
                             .buttonStyle(PressableButtonStyle())
                             .disabled(homePath.isEmpty)
                         }
 
                         TabView(selection: $selectedTab) {
                             NavigationStack(path: $homePath) {
-                                tabNavContent(tab: "Home", path: $homePath, color: .tvBlue, depth: homePath.count)
+                                tabNavContent(tab: "Home", path: $homePath, color: .appNavyBlue, depth: homePath.count)
                             }
                             .tabItem { Label("Home", systemImage: "house.fill") }.tag(0)
 
@@ -193,11 +193,11 @@ struct TVWithNavExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "One NavigationStack per tab - wrap each tab's root view in its own NavigationStack.", color: .tvBlue)
-                StepRow(number: 2, text: "@State private var homePath = NavigationPath() - one path per tab, owned by the parent.", color: .tvBlue)
-                StepRow(number: 3, text: "NavigationStack(path: $homePath) - bound path enables programmatic navigation.", color: .tvBlue)
-                StepRow(number: 4, text: "Back to root: homePath.removeLast(homePath.count) - clears all pushed views.", color: .tvBlue)
-                StepRow(number: 5, text: "Retap to root: in onChange(of: selectedTab) { if old == new { clearPath() } }", color: .tvBlue)
+                StepRow(number: 1, text: "One NavigationStack per tab - wrap each tab's root view in its own NavigationStack.", color: .appNavyBlue)
+                StepRow(number: 2, text: "@State private var homePath = NavigationPath() - one path per tab, owned by the parent.", color: .appNavyBlue)
+                StepRow(number: 3, text: "NavigationStack(path: $homePath) - bound path enables programmatic navigation.", color: .appNavyBlue)
+                StepRow(number: 4, text: "Back to root: homePath.removeLast(homePath.count) - clears all pushed views.", color: .appNavyBlue)
+                StepRow(number: 5, text: "Retap to root: in onChange(of: selectedTab) { if old == new { clearPath() } }", color: .appNavyBlue)
             }
 
             CalloutBox(style: .warning, title: "Don't put NavigationStack outside TabView", contentBody: "NavigationStack outside TabView means the tab bar disappears on push - the navigation overlays everything including the tab bar. Always put NavigationStack inside each tab, not wrapping TabView.")

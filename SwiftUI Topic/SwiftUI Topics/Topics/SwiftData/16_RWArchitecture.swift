@@ -21,7 +21,7 @@ struct ArchitectureVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Real-world architecture", systemImage: "building.columns.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.sdPurple)
+                    .foregroundStyle(Color.appPurple)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -30,9 +30,9 @@ struct ArchitectureVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.sdPurple : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appPurple : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.sdPurpleLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appPurpleLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -181,9 +181,9 @@ struct TodoListView: View {
     var layerDiagram: some View {
         VStack(spacing: 4) {
             ForEach([
-                (color: Color.sdPurple, label: "SwiftUI View", note: "@Query / @Environment"),
-                (color: Color.sdViolet, label: "Repository / Service", note: "business logic, FetchDescriptor"),
-                (color: Color.sdBlue,    label: "ModelContext", note: "insert / delete / fetch"),
+                (color: Color.appPurple, label: "SwiftUI View", note: "@Query / @Environment"),
+                (color: Color.appViolet, label: "Repository / Service", note: "business logic, FetchDescriptor"),
+                (color: Color.appPeriwinkle,    label: "ModelContext", note: "insert / delete / fetch"),
                 (color: Color(hex: "#0891B2"), label: "SwiftData (SQLite)", note: "persisted data on disk"),
             ], id: \.label) { layer in
                 HStack(spacing: 10) {
@@ -204,8 +204,8 @@ struct TodoListView: View {
     }
 
     func codeBlock(_ text: String) -> some View {
-        Text(text).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.sdPurple).frame(maxWidth: .infinity, alignment: .leading)
-            .padding().background(Color.sdPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
+        Text(text).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.appPurple).frame(maxWidth: .infinity, alignment: .leading)
+            .padding().background(Color.appPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }
 
@@ -217,11 +217,11 @@ struct ArchitectureExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Repository pattern - class that wraps ModelContext operations behind a protocol.", color: .sdPurple)
-                StepRow(number: 2, text: "Protocol-backed repositories - swap real impl for mock in tests without changing views.", color: .sdPurple)
-                StepRow(number: 3, text: "@Observable AppEnvironment - inject all repos via a single environment object.", color: .sdPurple)
-                StepRow(number: 4, text: "MVVM: @Observable ViewModel holds FetchDescriptor-based fetches + business logic.", color: .sdPurple)
-                StepRow(number: 5, text: "Views stay thin - only layout and user interaction. All data logic lives in the model layer.", color: .sdPurple)
+                StepRow(number: 1, text: "Repository pattern - class that wraps ModelContext operations behind a protocol.", color: .appPurple)
+                StepRow(number: 2, text: "Protocol-backed repositories - swap real impl for mock in tests without changing views.", color: .appPurple)
+                StepRow(number: 3, text: "@Observable AppEnvironment - inject all repos via a single environment object.", color: .appPurple)
+                StepRow(number: 4, text: "MVVM: @Observable ViewModel holds FetchDescriptor-based fetches + business logic.", color: .appPurple)
+                StepRow(number: 5, text: "Views stay thin - only layout and user interaction. All data logic lives in the model layer.", color: .appPurple)
             }
 
             CalloutBox(style: .info, title: "Keep @Query where it belongs", contentBody: "@Query in a view is perfectly fine for simple screens. Only reach for a ViewModel/Repository when you need: business logic on top of fetches, multiple data sources combined, testability, or complex filtering that changes at runtime.")

@@ -32,7 +32,7 @@ struct CBSchedulersVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Schedulers & threading", systemImage: "cpu.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 tabSelector(demos: demos, selected: $selectedDemo)
 
@@ -59,7 +59,7 @@ struct CBSchedulersVisual: View {
                 schedulerCard(
                     icon: "arrow.up.to.line.circle.fill",
                     title: "receive(on:)",
-                    color: .paletteOrange,
+                    color: .appOrange,
                     desc: "Where VALUES are delivered DOWNSTREAM",
                     example: ".receive(on: RunLoop.main)\n// UI updates on main thread"
                 )
@@ -71,7 +71,7 @@ struct CBSchedulersVisual: View {
             }
             .font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
             .frame(maxWidth: .infinity).padding(.vertical, 10)
-            .background(isRunning ? Color(.systemGray4) : Color.paletteOrange)
+            .background(isRunning ? Color(.systemGray4) : Color.appOrange)
             .clipShape(RoundedRectangle(cornerRadius: 10))
             .buttonStyle(PressableButtonStyle()).disabled(isRunning)
 
@@ -87,14 +87,14 @@ struct CBSchedulersVisual: View {
             .frame(maxWidth: .infinity, minHeight: 56, alignment: .topLeading)
             .padding(8).background(Color(.systemFill)).clipShape(RoundedRectangle(cornerRadius: 8))
 
-            PlainCodeBlock(fgColor: Color.paletteOrange, bgColor: Color.paletteOrangeLight, code: "// Classic pattern: work on bg, deliver on main\nexpensivePublisher\n    .subscribe(on: DispatchQueue.global(qos: .userInitiated))\n    .map { doExpensiveWork($0) }  // runs on global queue\n    .receive(on: RunLoop.main)    // deliver here\n    .sink { updateUI($0) }        // main thread ✓")
+            PlainCodeBlock(fgColor: Color.appOrange, bgColor: Color.appOrangeLight, code: "// Classic pattern: work on bg, deliver on main\nexpensivePublisher\n    .subscribe(on: DispatchQueue.global(qos: .userInitiated))\n    .map { doExpensiveWork($0) }  // runs on global queue\n    .receive(on: RunLoop.main)    // deliver here\n    .sink { updateUI($0) }        // main thread ✓")
         }
     }
 
     var schedulerTypesView: some View {
         VStack(spacing: 8) {
             ForEach([
-                ("RunLoop.main", Color.paletteOrange,
+                ("RunLoop.main", Color.appOrange,
                  "The main run loop. Used for UI updates. Same as DispatchQueue.main but run-loop aware. Best for .receive(on:) in views.",
                  ".receive(on: RunLoop.main)"),
                 ("DispatchQueue.main", Color(hex: "#1D4ED8"),
@@ -120,7 +120,7 @@ struct CBSchedulersVisual: View {
             patternCard(
                 icon: "iphone.gen3",
                 title: "UI update from network",
-                color: .paletteOrange,
+                color: .appOrange,
                 code: "networkPublisher\n    .subscribe(on: DispatchQueue.global())\n    .receive(on: RunLoop.main)\n    .sink { items in self.items = items }"
             )
             patternCard(
@@ -149,8 +149,8 @@ struct CBSchedulersVisual: View {
             (0.0,  "1. .subscribe(on: DispatchQueue.global()) - setup on background", false, Color(hex: "#7C3AED")),
             (0.4,  "2. Publisher starts work on global queue (background)", false, Color(hex: "#0F766E")),
             (0.8,  "3. Heavy computation running on background thread…", false, Color(hex: "#0F766E")),
-            (1.2,  "4. .receive(on: RunLoop.main) - hop to main thread", true,  .paletteOrange),
-            (1.6,  "5. Value delivered on main thread ✓", true,  .paletteOrange),
+            (1.2,  "4. .receive(on: RunLoop.main) - hop to main thread", true,  .appOrange),
+            (1.6,  "5. Value delivered on main thread ✓", true,  .appOrange),
             (2.0,  "6. Sink receives value → safe to update UI", true,  Color.formGreen),
         ]
         for (delay, text, isMain, color) in steps {
@@ -182,7 +182,7 @@ struct CBSchedulersVisual: View {
             Text(example).font(.system(size: 8, design: .monospaced)).foregroundStyle(color)
                 .padding(5).background(color.opacity(0.08)).clipShape(RoundedRectangle(cornerRadius: 5))
         }.frame(maxWidth: .infinity, alignment: .leading)
-            .padding(8).background(Color.paletteOrangeLight).clipShape(RoundedRectangle(cornerRadius: 8))
+            .padding(8).background(Color.appOrangeLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 
     func patternCard(icon: String, title: String, color: Color, code: String) -> some View {
@@ -194,7 +194,7 @@ struct CBSchedulersVisual: View {
                     .padding(5).background(color.opacity(0.08)).clipShape(RoundedRectangle(cornerRadius: 5))
             }
         }.frame(maxWidth: .infinity, alignment: .leading)
-            .padding(8).background(Color.paletteOrangeLight).clipShape(RoundedRectangle(cornerRadius: 8))
+            .padding(8).background(Color.appOrangeLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 
     func tabSelector(demos: [String], selected: Binding<Int>) -> some View {
@@ -205,9 +205,9 @@ struct CBSchedulersVisual: View {
                 } label: {
                     Text(demos[i])
                         .font(.system(size: 11, weight: selected.wrappedValue == i ? .semibold : .regular))
-                        .foregroundStyle(selected.wrappedValue == i ? Color.paletteOrange : .secondary)
+                        .foregroundStyle(selected.wrappedValue == i ? Color.appOrange : .secondary)
                         .frame(maxWidth: .infinity).padding(.vertical, 7)
-                        .background(selected.wrappedValue == i ? Color.paletteOrangeLight : Color(.systemFill))
+                        .background(selected.wrappedValue == i ? Color.appOrangeLight : Color(.systemFill))
                         .clipShape(RoundedRectangle(cornerRadius: 8))
                 }
                 .buttonStyle(PressableButtonStyle())
@@ -224,11 +224,11 @@ struct CBSchedulersExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "subscribe(on: DispatchQueue.global()) - run upstream work (network calls, parsing) on background.", color: .paletteOrange)
-                StepRow(number: 2, text: "receive(on: RunLoop.main) - deliver values to main thread. REQUIRED before UI updates.", color: .paletteOrange)
-                StepRow(number: 3, text: "RunLoop.main vs DispatchQueue.main - both work for .receive(on:). RunLoop.main is preferred in SwiftUI.", color: .paletteOrange)
-                StepRow(number: 4, text: "ImmediateScheduler - synchronous, no thread hopping. Use in unit tests to avoid async complexity.", color: .paletteOrange)
-                StepRow(number: 5, text: "Missing .receive(on: RunLoop.main) causes purple Xcode warnings for @Published mutations from background threads.", color: .paletteOrange)
+                StepRow(number: 1, text: "subscribe(on: DispatchQueue.global()) - run upstream work (network calls, parsing) on background.", color: .appOrange)
+                StepRow(number: 2, text: "receive(on: RunLoop.main) - deliver values to main thread. REQUIRED before UI updates.", color: .appOrange)
+                StepRow(number: 3, text: "RunLoop.main vs DispatchQueue.main - both work for .receive(on:). RunLoop.main is preferred in SwiftUI.", color: .appOrange)
+                StepRow(number: 4, text: "ImmediateScheduler - synchronous, no thread hopping. Use in unit tests to avoid async complexity.", color: .appOrange)
+                StepRow(number: 5, text: "Missing .receive(on: RunLoop.main) causes purple Xcode warnings for @Published mutations from background threads.", color: .appOrange)
             }
 
             CalloutBox(style: .danger, title: "Always receive on main before UI updates", contentBody: "Any @Published property that drives a SwiftUI view MUST be updated on the main thread. Combine pipelines from network calls run on background threads. Always add .receive(on: RunLoop.main) as the last operator before .sink or .assign that touches UI state.")

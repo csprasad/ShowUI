@@ -222,7 +222,7 @@ private struct FeatureFlagChild: View {
                 Image(systemName: "flag.fill").foregroundStyle(Color.envGreen).font(.system(size: 11))
                 Text("Feature flag state:").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.envGreen)
             }
-            flagRow("showBeta",  value: flags.showBeta,  color: flags.showBeta ? .ssPurple : .secondary)
+            flagRow("showBeta",  value: flags.showBeta,  color: flags.showBeta ? .appPurple : .secondary)
             flagRow("debugMode", value: flags.debugMode, color: flags.debugMode ? .animAmber : .secondary)
             HStack(spacing: 8) {
                 Text("maxItems").font(.system(size: 10, design: .monospaced)).foregroundStyle(Color.envGreen)

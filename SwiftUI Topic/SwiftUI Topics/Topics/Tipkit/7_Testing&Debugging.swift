@@ -38,7 +38,7 @@ struct TKTestingVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Testing & debugging", systemImage: "checkmark.seal.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteAmber)
+                    .foregroundStyle(Color.appWarning)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -47,9 +47,9 @@ struct TKTestingVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteAmber : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appWarning : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteAmberLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appWarningLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -65,7 +65,7 @@ struct TKTestingVisual: View {
                         }
                         .font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
                         .frame(maxWidth: .infinity).padding(.vertical, 10)
-                        .background(isRunning ? Color(.systemGray4) : Color.paletteAmber)
+                        .background(isRunning ? Color(.systemGray4) : Color.appWarning)
                         .clipShape(RoundedRectangle(cornerRadius: 10))
                         .buttonStyle(PressableButtonStyle()).disabled(isRunning)
 
@@ -94,7 +94,7 @@ struct TKTestingVisual: View {
                             .padding(8).background(Color(hex: "#E1F5EE")).clipShape(RoundedRectangle(cornerRadius: 8))
                         }
 
-                        PlainCodeBlock(fgColor: Color.paletteAmber, bgColor: Color.paletteAmberLight, code: """
+                        PlainCodeBlock(fgColor: Color.appWarning, bgColor: Color.appWarningLight, code: """
 // Unit tests - in-memory datastore
 func testTipEligibility() async throws {
     try Tips.configure([
@@ -122,7 +122,7 @@ func testTipEligibility() async throws {
                         }
                         .pickerStyle(.segmented)
 
-                        PlainCodeBlock(fgColor: Color.paletteAmber, bgColor: Color.paletteAmberLight, code: """
+                        PlainCodeBlock(fgColor: Color.appWarning, bgColor: Color.appWarningLight, code: """
 // In #Preview - control which tips show
 
 // 1. Show ALL tips regardless of rules (development)
@@ -222,11 +222,11 @@ struct TKTestingExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Tips.showAllTipsForTesting() - ignore all rules, show every tip. Call after configure().", color: .paletteAmber)
-                StepRow(number: 2, text: "Tips.hideAllTipsForTesting() - suppress all tips. Use when testing other UI.", color: .paletteAmber)
-                StepRow(number: 3, text: "Tips.showTipsForTesting([MyTip.self]) - show only specific tip types.", color: .paletteAmber)
-                StepRow(number: 4, text: "Tips.resetDatastore() - clear all display counts and dismissal history.", color: .paletteAmber)
-                StepRow(number: 5, text: ".datastoreLocation(.inMemory) - use in unit tests for full isolation.", color: .paletteAmber)
+                StepRow(number: 1, text: "Tips.showAllTipsForTesting() - ignore all rules, show every tip. Call after configure().", color: .appWarning)
+                StepRow(number: 2, text: "Tips.hideAllTipsForTesting() - suppress all tips. Use when testing other UI.", color: .appWarning)
+                StepRow(number: 3, text: "Tips.showTipsForTesting([MyTip.self]) - show only specific tip types.", color: .appWarning)
+                StepRow(number: 4, text: "Tips.resetDatastore() - clear all display counts and dismissal history.", color: .appWarning)
+                StepRow(number: 5, text: ".datastoreLocation(.inMemory) - use in unit tests for full isolation.", color: .appWarning)
             }
 
             CalloutBox(style: .success, title: "Always test with showAllTipsForTesting()", contentBody: "During UI development, wrap your preview content with Tips.showAllTipsForTesting() so tips always appear regardless of display rules. This lets you iterate on tip layout and copy without fighting rule conditions.")

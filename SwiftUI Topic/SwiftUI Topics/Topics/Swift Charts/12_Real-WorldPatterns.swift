@@ -20,7 +20,7 @@ struct SCRealWorldVisual: View {
     let demos = ["Dashboard", "Animated entry", "Accessibility"]
 
     let kpiData: [(String, Double, Color)] = [
-        ("Revenue",  87,  Color.paletteBlue),
+        ("Revenue",  87,  Color.appBlue),
         ("Users",    64,  Color(hex: "#0F766E")),
         ("Sessions", 92,  Color(hex: "#7C3AED")),
         ("Churn",    18,  Color.animCoral),
@@ -33,7 +33,7 @@ struct SCRealWorldVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Real-world patterns", systemImage: "rectangle.3.group.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteBlue)
+                    .foregroundStyle(Color.appBlue)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -42,9 +42,9 @@ struct SCRealWorldVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteBlue : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appBlue : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteBlueLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appBlueLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -77,12 +77,12 @@ struct SCRealWorldVisual: View {
                         Chart(data) { d in
                             if chartType == 0 {
                                 BarMark(x: .value("Month", d.month), y: .value("Revenue", d.revenue))
-                                    .foregroundStyle(Color.paletteBlue.gradient).cornerRadius(4)
+                                    .foregroundStyle(Color.appBlue.gradient).cornerRadius(4)
                             } else {
                                 AreaMark(x: .value("Month", d.month), y: .value("Revenue", d.revenue))
-                                    .foregroundStyle(Color.paletteBlue.opacity(0.2)).interpolationMethod(.catmullRom)
+                                    .foregroundStyle(Color.appBlue.opacity(0.2)).interpolationMethod(.catmullRom)
                                 LineMark(x: .value("Month", d.month), y: .value("Revenue", d.revenue))
-                                    .foregroundStyle(Color.paletteBlue).lineStyle(StrokeStyle(lineWidth: 2.5))
+                                    .foregroundStyle(Color.appBlue).lineStyle(StrokeStyle(lineWidth: 2.5))
                                     .interpolationMethod(.catmullRom)
                             }
                         }
@@ -100,7 +100,7 @@ struct SCRealWorldVisual: View {
                     VStack(spacing: 8) {
                         Chart(data) { d in
                             BarMark(x: .value("Month", d.month), y: .value("Revenue", animTrigger ? d.revenue : 0))
-                                .foregroundStyle(Color.paletteBlue.gradient)
+                                .foregroundStyle(Color.appBlue.gradient)
                                 .cornerRadius(4)
                         }
                         .frame(height: 150)
@@ -119,7 +119,7 @@ struct SCRealWorldVisual: View {
                         }
                         .font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
                         .frame(maxWidth: .infinity).padding(.vertical, 10)
-                        .background(animTrigger ? Color.animCoral : Color.paletteBlue)
+                        .background(animTrigger ? Color.animCoral : Color.appBlue)
                         .clipShape(RoundedRectangle(cornerRadius: 10))
                         .buttonStyle(PressableButtonStyle())
 
@@ -131,7 +131,7 @@ struct SCRealWorldVisual: View {
                     VStack(spacing: 8) {
                         Chart(data) { d in
                             BarMark(x: .value("Month", d.month), y: .value("Revenue", d.revenue))
-                                .foregroundStyle(Color.paletteBlue.gradient)
+                                .foregroundStyle(Color.appBlue.gradient)
                                 .cornerRadius(4)
                                 .accessibilityLabel(d.month)
                                 .accessibilityValue("Revenue: \(Int(d.revenue)) thousand dollars")
@@ -146,11 +146,11 @@ struct SCRealWorldVisual: View {
                             (".chartAccessibilityEnabled(false)", "Opt out of default chart accessibility"),
                         ], id: \.0) { code, desc in
                             HStack(spacing: 8) {
-                                Text(code).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.paletteBlue)
+                                Text(code).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.appBlue)
                                 Spacer()
                                 Text(desc).font(.system(size: 9)).foregroundStyle(.secondary)
                             }
-                            .padding(6).background(Color.paletteBlueLight.opacity(0.6)).clipShape(RoundedRectangle(cornerRadius: 6))
+                            .padding(6).background(Color.appBlueLight.opacity(0.6)).clipShape(RoundedRectangle(cornerRadius: 6))
                         }
                     }
                 }
@@ -181,8 +181,8 @@ struct SCRealWorldVisual: View {
     }
 
     func codeSnip(_ t: String) -> some View {
-        Text(t).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.paletteBlue)
-            .padding(7).background(Color.paletteBlueLight).clipShape(RoundedRectangle(cornerRadius: 7))
+        Text(t).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.appBlue)
+            .padding(7).background(Color.appBlueLight).clipShape(RoundedRectangle(cornerRadius: 7))
     }
 }
 
@@ -226,11 +226,11 @@ struct SCRealWorldExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Sparklines: hide axes, reduce frame height, use lightweight marks - tiny summary charts.", color: .paletteBlue)
-                StepRow(number: 2, text: "Entry animation: start y at 0, set to real value in .onAppear - charts animate from zero.", color: .paletteBlue)
-                StepRow(number: 3, text: "Staggered entry: .animation(curve.delay(Double(i) * 0.05)) - bars grow in sequence.", color: .paletteBlue)
-                StepRow(number: 4, text: ".accessibilityLabel() + .accessibilityValue() per mark - VoiceOver reads each data point.", color: .paletteBlue)
-                StepRow(number: 5, text: "AXChartDescriptorRepresentable - full structured chart description for assistive tech.", color: .paletteBlue)
+                StepRow(number: 1, text: "Sparklines: hide axes, reduce frame height, use lightweight marks - tiny summary charts.", color: .appBlue)
+                StepRow(number: 2, text: "Entry animation: start y at 0, set to real value in .onAppear - charts animate from zero.", color: .appBlue)
+                StepRow(number: 3, text: "Staggered entry: .animation(curve.delay(Double(i) * 0.05)) - bars grow in sequence.", color: .appBlue)
+                StepRow(number: 4, text: ".accessibilityLabel() + .accessibilityValue() per mark - VoiceOver reads each data point.", color: .appBlue)
+                StepRow(number: 5, text: "AXChartDescriptorRepresentable - full structured chart description for assistive tech.", color: .appBlue)
             }
 
             CalloutBox(style: .success, title: "Always implement accessibility", contentBody: "Swift Charts generates basic VoiceOver by default, but add .accessibilityLabel() and .accessibilityValue() to each mark for meaningful spoken values. AXChartDescriptorRepresentable provides a full tabular data summary for users who can't see charts.")

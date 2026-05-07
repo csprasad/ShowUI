@@ -18,7 +18,7 @@ struct TVPageStyleVisual: View {
     let demos = ["Horizontal", "Indicator styles", "Vertical"]
 
     let pages: [(color: Color, icon: String, title: String)] = [
-        (.tvBlue,            "house.fill",         "Welcome Home"),
+        (.appNavyBlue,            "house.fill",         "Welcome Home"),
         (Color(hex: "#0F766E"), "leaf.fill",        "Nature"),
         (Color(hex: "#C2410C"), "flame.fill",       "Hot Topics"),
         (Color(hex: "#7C3AED"), "star.fill",        "Featured"),
@@ -30,7 +30,7 @@ struct TVPageStyleVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("PageTabViewStyle", systemImage: "rectangle.portrait.on.rectangle.portrait.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.tvBlue)
+                    .foregroundStyle(Color.appNavyBlue)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -39,9 +39,9 @@ struct TVPageStyleVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.tvBlue : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appNavyBlue : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.tvBlueLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appNavyBlueLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -73,12 +73,12 @@ struct TVPageStyleVisual: View {
                         HStack(spacing: 8) {
                             Button("← Prev") {
                                 withAnimation { currentPage = max(0, currentPage - 1) }
-                            }.disabled(currentPage == 0).foregroundStyle(Color.tvBlue).buttonStyle(PressableButtonStyle())
+                            }.disabled(currentPage == 0).foregroundStyle(Color.appNavyBlue).buttonStyle(PressableButtonStyle())
                             Text("Page \(currentPage + 1)/\(pages.count)")
                                 .font(.system(size: 12, design: .monospaced)).foregroundStyle(.secondary)
                             Button("Next →") {
                                 withAnimation { currentPage = min(pages.count - 1, currentPage + 1) }
-                            }.disabled(currentPage == pages.count - 1).foregroundStyle(Color.tvBlue).buttonStyle(PressableButtonStyle())
+                            }.disabled(currentPage == pages.count - 1).foregroundStyle(Color.appNavyBlue).buttonStyle(PressableButtonStyle())
                         }
                         .frame(maxWidth: .infinity)
                     }
@@ -129,11 +129,11 @@ struct TVPageStyleVisual: View {
                         .frame(maxWidth: .infinity)
 
                         HStack(spacing: 6) {
-                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.tvBlue)
+                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.appNavyBlue)
                             Text("Vertical paging: rotate TabView +90° and each page -90°. iOS 17 adds native .page.vertical axis.")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
-                        .padding(8).background(Color.tvBlueLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appNavyBlueLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     }
 
                 }
@@ -150,11 +150,11 @@ struct TVPageStyleExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: ".tabViewStyle(.page) - horizontal swipe pager. Tab bar replaced with dot indicators.", color: .tvBlue)
-                StepRow(number: 2, text: ".tabViewStyle(.page(indexDisplayMode: .always / .never / .automatic))", color: .tvBlue)
-                StepRow(number: 3, text: ".indexViewStyle(.page(backgroundDisplayMode: .always)) - pill background behind dots.", color: .tvBlue)
-                StepRow(number: 4, text: "Bind selection to navigate programmatically - perfect for Next/Skip buttons in onboarding.", color: .tvBlue)
-                StepRow(number: 5, text: "iOS 17: .tabViewStyle(.page(verticalPage)) - native vertical paging (TikTok-style).", color: .tvBlue)
+                StepRow(number: 1, text: ".tabViewStyle(.page) - horizontal swipe pager. Tab bar replaced with dot indicators.", color: .appNavyBlue)
+                StepRow(number: 2, text: ".tabViewStyle(.page(indexDisplayMode: .always / .never / .automatic))", color: .appNavyBlue)
+                StepRow(number: 3, text: ".indexViewStyle(.page(backgroundDisplayMode: .always)) - pill background behind dots.", color: .appNavyBlue)
+                StepRow(number: 4, text: "Bind selection to navigate programmatically - perfect for Next/Skip buttons in onboarding.", color: .appNavyBlue)
+                StepRow(number: 5, text: "iOS 17: .tabViewStyle(.page(verticalPage)) - native vertical paging (TikTok-style).", color: .appNavyBlue)
             }
 
             CalloutBox(style: .success, title: "PageTabViewStyle for onboarding", contentBody: "The canonical pattern: TabView(selection: $page) with .tabViewStyle(.page), a Page N/Total counter, and Next/Skip buttons that set page = page + 1 or page = total. Much cleaner than the old UIPageViewController.")

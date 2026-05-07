@@ -54,12 +54,3 @@ enum SwiftDataLessons {
         Lesson(number: 16, title: "Real-world architecture",     subtitle: "Repository pattern, app store + model layer, dependency injection, MVVM with SwiftData", icon: "building.columns.fill",                 visual: AnyView(ArchitectureVisual()),       explanation: AnyView(ArchitectureExplanation())),
     ]
 }
-
-extension Color {
-    static let sdBlue        = Color(hex: "#3B5BDB")
-    static let sdBlueLight   = Color(hex: "#F0F4FF")
-    static let sdIndigo      = Color(hex: "#4C3BCF")
-    static let sdPurple      = Color(hex: "#6D28D9")
-    static let sdPurpleLight = Color(hex: "#F5F0FF")
-    static let sdViolet      = Color(hex: "#7C3AED")
-}

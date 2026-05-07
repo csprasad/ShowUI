@@ -24,7 +24,7 @@ struct ModelActorVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Actor isolation & concurrency", systemImage: "cpu.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.sdPurple)
+                    .foregroundStyle(Color.appPurple)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -33,9 +33,9 @@ struct ModelActorVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.sdPurple : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appPurple : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.sdPurpleLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appPurpleLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -83,14 +83,14 @@ try await service.importArticles(rawData)
                         }
                         .font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
                         .frame(maxWidth: .infinity).padding(.vertical, 10)
-                        .background(isRunning ? Color(.systemGray4) : Color.sdPurple)
+                        .background(isRunning ? Color(.systemGray4) : Color.appPurple)
                         .clipShape(RoundedRectangle(cornerRadius: 10))
                         .buttonStyle(PressableButtonStyle())
                         .disabled(isRunning)
 
                         if isRunning {
                             ProgressView(value: progress)
-                                .tint(.sdPurple)
+                                .tint(.appPurple)
                                 .animation(.easeInOut(duration: 0.2), value: progress)
                         }
 
@@ -133,16 +133,16 @@ Task {
     var architectureDiagram: some View {
         VStack(spacing: 4) {
             HStack(spacing: 8) {
-                layerBox("Main Thread", icon: "iphone", color: .sdBlue, note: "@Environment(\\.modelContext) UI reads & writes")
+                layerBox("Main Thread", icon: "iphone", color: .appPeriwinkle, note: "@Environment(\\.modelContext) UI reads & writes")
                 Image(systemName: "arrow.left.arrow.right").font(.system(size: 12)).foregroundStyle(.secondary)
-                layerBox("@ModelActor", icon: "cpu.fill", color: .sdPurple, note: "Background context Import, processing, bulk ops")
+                layerBox("@ModelActor", icon: "cpu.fill", color: .appPurple, note: "Background context Import, processing, bulk ops")
             }
             HStack(spacing: 6) {
-                Image(systemName: "info.circle.fill").font(.system(size: 11)).foregroundStyle(Color.sdPurple)
+                Image(systemName: "info.circle.fill").font(.system(size: 11)).foregroundStyle(Color.appPurple)
                 Text("Changes from @ModelActor auto-merge into the main context via NSPersistentStore notifications")
                     .font(.system(size: 10)).foregroundStyle(.secondary)
             }.frame(maxWidth: .infinity, alignment: .leading)
-            .padding(7).background(Color.sdPurpleLight).clipShape(RoundedRectangle(cornerRadius: 7))
+            .padding(7).background(Color.appPurpleLight).clipShape(RoundedRectangle(cornerRadius: 7))
         }
     }
 
@@ -163,7 +163,7 @@ Task {
             ForEach(log.suffix(6), id: \.self) { entry in
                 HStack(spacing: 6) {
                     Circle()
-                        .fill(entry.hasPrefix("✓") ? Color.formGreen : entry.hasPrefix("→") ? Color.sdPurple : Color.animAmber)
+                        .fill(entry.hasPrefix("✓") ? Color.formGreen : entry.hasPrefix("→") ? Color.appPurple : Color.animAmber)
                         .frame(width: 6, height: 6)
                     Text(entry).font(.system(size: 10, design: .monospaced)).foregroundStyle(.secondary)
                 }
@@ -208,8 +208,8 @@ Task {
             }
             if bad {
                 HStack(spacing: 4) {
-                    Image(systemName: "arrow.right").font(.system(size: 9)).foregroundStyle(Color.sdPurple)
-                    Text(fix).font(.system(size: 10)).foregroundStyle(Color.sdPurple)
+                    Image(systemName: "arrow.right").font(.system(size: 9)).foregroundStyle(Color.appPurple)
+                    Text(fix).font(.system(size: 10)).foregroundStyle(Color.appPurple)
                 }.padding(.leading, 18)
             }
         }.frame(maxWidth: .infinity, alignment: .leading)
@@ -217,8 +217,8 @@ Task {
     }
 
     func codeBlock(_ text: String) -> some View {
-        Text(text).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.sdPurple)
-            .padding(8).background(Color.sdPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
+        Text(text).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.appPurple)
+            .padding(8).background(Color.appPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }
 
@@ -230,11 +230,11 @@ struct ModelActorExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "@ModelActor actor MyService - creates an actor with modelContext and modelContainer properties.", color: .sdPurple)
-                StepRow(number: 2, text: "Use modelContext inside the actor - fully isolated, no data races.", color: .sdPurple)
-                StepRow(number: 3, text: "Never pass @Model objects across actor boundaries - pass PersistentIdentifier instead.", color: .sdPurple)
-                StepRow(number: 4, text: "await MainActor.run { self.items = results } - safely bridge results back to the main thread.", color: .sdPurple)
-                StepRow(number: 5, text: "Background context changes merge automatically - @Query views refresh without manual work.", color: .sdPurple)
+                StepRow(number: 1, text: "@ModelActor actor MyService - creates an actor with modelContext and modelContainer properties.", color: .appPurple)
+                StepRow(number: 2, text: "Use modelContext inside the actor - fully isolated, no data races.", color: .appPurple)
+                StepRow(number: 3, text: "Never pass @Model objects across actor boundaries - pass PersistentIdentifier instead.", color: .appPurple)
+                StepRow(number: 4, text: "await MainActor.run { self.items = results } - safely bridge results back to the main thread.", color: .appPurple)
+                StepRow(number: 5, text: "Background context changes merge automatically - @Query views refresh without manual work.", color: .appPurple)
             }
 
             CalloutBox(style: .danger, title: "Never pass @Model objects across actors", contentBody: "@Model objects are bound to their ModelContext's thread. Passing them to a different actor causes a data race. Pass PersistentIdentifier (item.persistentModelID) across the boundary, then fetch a fresh copy inside the receiving actor.")

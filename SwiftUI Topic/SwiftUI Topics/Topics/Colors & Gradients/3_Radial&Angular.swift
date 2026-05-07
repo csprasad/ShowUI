@@ -22,7 +22,7 @@ struct RadialAngularVisual: View {
     @State private var selectedPalette = 0
 
     let types = ["Radial", "Angular", "Elliptical"]
-    let palettes: [[Color]] = [
+    let apps: [[Color]] = [
         [Color(hex: "#667EEA"), Color(hex: "#764BA2"), Color(hex: "#F5576C")],
         [Color(hex: "#43E97B"), Color(hex: "#38F9D7"), Color(hex: "#667EEA")],
         [Color(hex: "#FA709A"), Color(hex: "#FEE140"), Color(hex: "#4FACFE")],
@@ -55,11 +55,11 @@ struct RadialAngularVisual: View {
                 // Palette selector
                 HStack(spacing: 8) {
                     Text("Palette:").font(.system(size: 11)).foregroundStyle(.secondary)
-                    ForEach(palettes.indices, id: \.self) { i in
+                    ForEach(apps.indices, id: \.self) { i in
                         Button {
                             withAnimation(.spring(response: 0.3)) { selectedPalette = i }
                         } label: {
-                            LinearGradient(colors: palettes[i], startPoint: .leading, endPoint: .trailing)
+                            LinearGradient(colors: apps[i], startPoint: .leading, endPoint: .trailing)
                                 .frame(width: 32, height: 20).clipShape(Capsule())
                                 .overlay(Capsule().stroke(.white, lineWidth: selectedPalette == i ? 2 : 0))
                         }
@@ -101,7 +101,7 @@ struct RadialAngularVisual: View {
 
     @ViewBuilder
     private var gradientPreview: some View {
-        let colors = palettes[selectedPalette]
+        let colors = apps[selectedPalette]
         switch selectedType {
         case 0:
             RadialGradient(

@@ -13,7 +13,7 @@ import SwiftUI
 
 // MARK: - LESSON 4: View Extensions
 extension View {
-    func cardStyle(color: Color = .vmGreen, radius: CGFloat = 14) -> some View {
+    func cardStyle(color: Color = .appDeepGreen, radius: CGFloat = 14) -> some View {
         modifier(CardModifier(color: color, radius: radius))
     }
 
@@ -51,7 +51,7 @@ struct ViewExtensionVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("View extensions", systemImage: "puzzlepiece.extension.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.vmGreen)
+                    .foregroundStyle(Color.appDeepGreen)
 
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 6) {
@@ -61,9 +61,9 @@ struct ViewExtensionVisual: View {
                             } label: {
                                 Text(demos[i])
                                     .font(.system(size: 10, weight: selectedDemo == i ? .semibold : .regular, design: .monospaced))
-                                    .foregroundStyle(selectedDemo == i ? Color.vmGreen : .secondary)
+                                    .foregroundStyle(selectedDemo == i ? Color.appDeepGreen : .secondary)
                                     .padding(.horizontal, 10).padding(.vertical, 6)
-                                    .background(selectedDemo == i ? Color.vmGreenLight : Color(.systemFill))
+                                    .background(selectedDemo == i ? Color.appForestGreenLight : Color(.systemFill))
                                     .clipShape(Capsule())
                             }
                             .buttonStyle(PressableButtonStyle())
@@ -88,21 +88,21 @@ struct ViewExtensionVisual: View {
         case 0:
             // cardStyle()
             HStack(spacing: 10) {
-                Text("Default").font(.system(size: 13)).foregroundStyle(Color.vmGreen).cardStyle()
+                Text("Default").font(.system(size: 13)).foregroundStyle(Color.appDeepGreen).cardStyle()
                 Text("Blue").font(.system(size: 13)).foregroundStyle(Color.navBlue).cardStyle(color: .navBlue)
-                Text("r = 24").font(.system(size: 13)).foregroundStyle(Color.ssPurple).cardStyle(color: .ssPurple, radius: 24)
+                Text("r = 24").font(.system(size: 13)).foregroundStyle(Color.appPurple).cardStyle(color: .appPurple, radius: 24)
             }
         case 1:
             // badge()
             HStack(spacing: 24) {
-                Image(systemName: "bell.fill").font(.system(size: 32)).foregroundStyle(Color.vmGreen)
-                    .frame(width: 56, height: 56).background(Color.vmGreenLight).clipShape(RoundedRectangle(cornerRadius: 14))
+                Image(systemName: "bell.fill").font(.system(size: 32)).foregroundStyle(Color.appDeepGreen)
+                    .frame(width: 56, height: 56).background(Color.appForestGreenLight).clipShape(RoundedRectangle(cornerRadius: 14))
                     .badge("5")
                 Text("Messages").font(.system(size: 14, weight: .semibold))
                     .padding(.horizontal, 14).padding(.vertical, 8)
                     .background(Color(.systemBackground)).clipShape(RoundedRectangle(cornerRadius: 10))
                     .shadow(color: .black.opacity(0.06), radius: 4, y: 2)
-                    .badge("NEW", color: .vmGreen)
+                    .badge("NEW", color: .appDeepGreen)
             }
         case 2:
             // shimmer()
@@ -124,7 +124,7 @@ struct ViewExtensionVisual: View {
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(.white)
                             .padding(.horizontal, 14).padding(.vertical, 10)
-                            .background(Color.vmGreen)
+                            .background(Color.appDeepGreen)
                             .clipShape(RoundedRectangle(cornerRadius: 10))
                             .pressable()
                     }
@@ -143,10 +143,10 @@ struct ViewExtensionExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "extension View { func myModifier() -> some View { modifier(MyModifier()) } } - one line per extension.", color: .vmGreen)
-                StepRow(number: 2, text: "Add parameters to both the extension and the ViewModifier struct for customizable modifiers.", color: .vmGreen)
-                StepRow(number: 3, text: "Default parameter values make modifiers easy to use for the common case while allowing customization.", color: .vmGreen)
-                StepRow(number: 4, text: "Group related modifiers in an extension in their own file - keeps your codebase organized.", color: .vmGreen)
+                StepRow(number: 1, text: "extension View { func myModifier() -> some View { modifier(MyModifier()) } } - one line per extension.", color: .appDeepGreen)
+                StepRow(number: 2, text: "Add parameters to both the extension and the ViewModifier struct for customizable modifiers.", color: .appDeepGreen)
+                StepRow(number: 3, text: "Default parameter values make modifiers easy to use for the common case while allowing customization.", color: .appDeepGreen)
+                StepRow(number: 4, text: "Group related modifiers in an extension in their own file - keeps your codebase organized.", color: .appDeepGreen)
             }
 
             CalloutBox(style: .success, title: "This is how SwiftUI itself works", contentBody: "Text.bold(), View.padding(), View.foregroundStyle() - all of these are View extension methods returning modified views. Your custom modifiers are first-class citizens alongside the built-in ones.")

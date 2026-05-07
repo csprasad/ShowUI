@@ -37,7 +37,7 @@ struct CustomAttributeVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Custom @Attribute types", systemImage: "lock.doc.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.sdPurple)
+                    .foregroundStyle(Color.appPurple)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -46,9 +46,9 @@ struct CustomAttributeVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.sdPurple : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appPurple : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.sdPurpleLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appPurpleLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -79,7 +79,7 @@ struct CustomAttributeVisual: View {
                             }
                             codeSnip("// Stored as JSON: {\"rawValue\":1}\n@Model class Item {\n    var priority: Priority = .low\n}")
                         } .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(8).background(Color.sdPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                            .padding(8).background(Color.appPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
 
                         // TagList Codable struct
                         VStack(alignment: .leading, spacing: 6) {
@@ -87,13 +87,13 @@ struct CustomAttributeVisual: View {
                             FlowLayout(spacing: 6) {
                                 ForEach(tagList.tags, id: \.self) { tag in
                                     HStack(spacing: 3) {
-                                        Text("#\(tag)").font(.system(size: 11)).foregroundStyle(Color.sdPurple)
+                                        Text("#\(tag)").font(.system(size: 11)).foregroundStyle(Color.appPurple)
                                         Button { withAnimation { tagList.tags.removeAll { $0 == tag } } } label: {
                                             Image(systemName: "xmark").font(.system(size: 8, weight: .bold)).foregroundStyle(.secondary)
                                         }.buttonStyle(PressableButtonStyle())
                                     }
                                     .padding(.horizontal, 8).padding(.vertical, 4)
-                                    .background(Color.sdPurpleLight).clipShape(Capsule())
+                                    .background(Color.appPurpleLight).clipShape(Capsule())
                                 }
                             }
                             HStack(spacing: 6) {
@@ -106,12 +106,12 @@ struct CustomAttributeVisual: View {
                                         if !t.isEmpty { withAnimation { tagList.tags.append(t); newTag = "" } }
                                     }
                                 Button { let t = newTag.trimmingCharacters(in: .whitespaces); if !t.isEmpty { withAnimation { tagList.tags.append(t); newTag = "" } } } label: {
-                                    Image(systemName: "plus.circle.fill").foregroundStyle(Color.sdPurple)
+                                    Image(systemName: "plus.circle.fill").foregroundStyle(Color.appPurple)
                                 }.buttonStyle(PressableButtonStyle())
                             }
                             codeSnip("// Stored as JSON blob in DB\nvar tags: TagList = TagList()")
                         }
-                        .padding(8).background(Color.sdPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     }
 
                 case 1:
@@ -155,19 +155,19 @@ struct CustomAttributeVisual: View {
     func typeCard(icon: String, title: String, desc: String, code: String) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             HStack(spacing: 6) {
-                Image(systemName: icon).font(.system(size: 13)).foregroundStyle(Color.sdPurple)
+                Image(systemName: icon).font(.system(size: 13)).foregroundStyle(Color.appPurple)
                 Text(title).font(.system(size: 11, weight: .semibold))
             }
             Text(desc).font(.system(size: 10)).foregroundStyle(.secondary)
-            Text(code).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.sdPurple)
-                .padding(6).background(Color.sdPurpleLight).clipShape(RoundedRectangle(cornerRadius: 5))
+            Text(code).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.appPurple)
+                .padding(6).background(Color.appPurpleLight).clipShape(RoundedRectangle(cornerRadius: 5))
         }.frame(maxWidth: .infinity)
-        .padding(8).background(Color.sdPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
+        .padding(8).background(Color.appPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 
     func codeSnip(_ text: String) -> some View {
-        Text(text).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.sdPurple)
-            .padding(6).background(Color.sdPurpleLight).clipShape(RoundedRectangle(cornerRadius: 5))
+        Text(text).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.appPurple)
+            .padding(6).background(Color.appPurpleLight).clipShape(RoundedRectangle(cornerRadius: 5))
     }
 }
 
@@ -179,11 +179,11 @@ struct CustomAttributeExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Any Codable property is stored as JSON - structs, enums, arrays, nested types.", color: .sdPurple)
-                StepRow(number: 2, text: "@Attribute(.externalStorage) var data: Data? - blob stored on disk, reference in DB.", color: .sdPurple)
-                StepRow(number: 3, text: "@Attribute(.allowsCloudEncryption) - field encrypted in iCloud. User must be signed in.", color: .sdPurple)
-                StepRow(number: 4, text: "@Attribute(originalName: \"old\") var new - rename column without data loss in migration.", color: .sdPurple)
-                StepRow(number: 5, text: "Enums must be RawRepresentable + Codable - stored as their rawValue JSON.", color: .sdPurple)
+                StepRow(number: 1, text: "Any Codable property is stored as JSON - structs, enums, arrays, nested types.", color: .appPurple)
+                StepRow(number: 2, text: "@Attribute(.externalStorage) var data: Data? - blob stored on disk, reference in DB.", color: .appPurple)
+                StepRow(number: 3, text: "@Attribute(.allowsCloudEncryption) - field encrypted in iCloud. User must be signed in.", color: .appPurple)
+                StepRow(number: 4, text: "@Attribute(originalName: \"old\") var new - rename column without data loss in migration.", color: .appPurple)
+                StepRow(number: 5, text: "Enums must be RawRepresentable + Codable - stored as their rawValue JSON.", color: .appPurple)
             }
 
             CalloutBox(style: .info, title: "Codable vs transformable", contentBody: "If your type conforms to Codable, just declare it as a property - SwiftData handles JSON serialisation automatically. ValueTransformer is the old CoreData approach; only use it for types you cannot make Codable.")

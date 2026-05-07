@@ -21,7 +21,7 @@ struct TVPatternsVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Tab patterns", systemImage: "exclamationmark.triangle.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.tvBlue)
+                    .foregroundStyle(Color.appNavyBlue)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -30,9 +30,9 @@ struct TVPatternsVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.tvBlue : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appNavyBlue : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.tvBlueLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appNavyBlueLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -106,11 +106,11 @@ struct TVPatternsVisual: View {
                         ], id: \.0) { text, isAuto in
                             HStack(spacing: 6) {
                                 Image(systemName: isAuto ? "checkmark.circle.fill" : "info.circle.fill")
-                                    .font(.system(size: 11)).foregroundStyle(isAuto ? Color.formGreen : Color.tvBlue)
+                                    .font(.system(size: 11)).foregroundStyle(isAuto ? Color.formGreen : Color.appNavyBlue)
                                 Text(text).font(.system(size: 11)).foregroundStyle(.secondary)
                             }
                         }
-                        .padding(8).background(Color.tvBlueLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appNavyBlueLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     }
 
                 default:
@@ -129,11 +129,11 @@ struct TVPatternsVisual: View {
 
                         // PageTabViewStyle as nested tabs alternative
                         VStack(alignment: .leading, spacing: 6) {
-                            Text("Alternative: PageTabViewStyle for sub-tabs").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.tvBlue)
+                            Text("Alternative: PageTabViewStyle for sub-tabs").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.appNavyBlue)
                             Text("Put a .page style TabView inside a tab's NavigationStack for a horizontal swipe sub-section - clean and native-feeling.")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
-                        .padding(8).background(Color.tvBlueLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appNavyBlueLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     }
                 }
             }
@@ -176,11 +176,11 @@ struct TVPatternsExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Never wrap TabView in NavigationStack - tab bar disappears on push. NavigationStack goes inside.", color: .tvBlue)
-                StepRow(number: 2, text: ".tabItem only accepts Label, Text, Image - VStack, HStack etc. silently render nothing.", color: .tvBlue)
-                StepRow(number: 3, text: "5 tabs max - system shows 'More' beyond 5 on iPhone. If you need more, reconsider IA.", color: .tvBlue)
-                StepRow(number: 4, text: "Safe area: ScrollView and List automatically inset for the tab bar. Custom layouts need care.", color: .tvBlue)
-                StepRow(number: 5, text: "Tab state is preserved - switching away and back keeps the tab's view alive (good for performance).", color: .tvBlue)
+                StepRow(number: 1, text: "Never wrap TabView in NavigationStack - tab bar disappears on push. NavigationStack goes inside.", color: .appNavyBlue)
+                StepRow(number: 2, text: ".tabItem only accepts Label, Text, Image - VStack, HStack etc. silently render nothing.", color: .appNavyBlue)
+                StepRow(number: 3, text: "5 tabs max - system shows 'More' beyond 5 on iPhone. If you need more, reconsider IA.", color: .appNavyBlue)
+                StepRow(number: 4, text: "Safe area: ScrollView and List automatically inset for the tab bar. Custom layouts need care.", color: .appNavyBlue)
+                StepRow(number: 5, text: "Tab state is preserved - switching away and back keeps the tab's view alive (good for performance).", color: .appNavyBlue)
             }
 
             CalloutBox(style: .warning, title: "5-tab limit", contentBody: "iOS truncates tabs beyond 5 with a 'More' row - an older UIKit behaviour that still applies in SwiftUI. If your app needs more than 5 sections, consider a sidebar (iPad), NavigationSplitView, or restructuring the information architecture.")

@@ -28,7 +28,7 @@ struct ZStackVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("ZStack", systemImage: "square.2.layers.3d.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.ssPurple)
+                    .foregroundStyle(Color.appPurple)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -37,9 +37,9 @@ struct ZStackVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.ssPurple : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appPurple : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.ssPurpleLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appPurpleLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -66,9 +66,9 @@ struct ZStackVisual: View {
                                 } label: {
                                     Text(alignments[i].name)
                                         .font(.system(size: 8, design: .monospaced))
-                                        .foregroundStyle(zAlignment == i ? Color.ssPurple : .secondary)
+                                        .foregroundStyle(zAlignment == i ? Color.appPurple : .secondary)
                                         .frame(maxWidth: .infinity).padding(.vertical, 5)
-                                        .background(zAlignment == i ? Color.ssPurpleLight : Color(.systemFill))
+                                        .background(zAlignment == i ? Color.appPurpleLight : Color(.systemFill))
                                         .clipShape(RoundedRectangle(cornerRadius: 5))
                                 }
                                 .buttonStyle(PressableButtonStyle())
@@ -96,7 +96,7 @@ struct ZStackVisual: View {
                     .frame(width: 120, height: 80)
                 // Top
                 RoundedRectangle(cornerRadius: 8)
-                    .fill(Color.ssPurple)
+                    .fill(Color.appPurple)
                     .frame(width: 60, height: 40)
                     .overlay(Text("Top").font(.system(size: 10, weight: .bold)).foregroundStyle(.white))
             }
@@ -108,7 +108,7 @@ struct ZStackVisual: View {
                     Text("First written").font(.system(size: 9, weight: .semibold)).foregroundStyle(.secondary)
                     ZStack {
                         RoundedRectangle(cornerRadius: 8).fill(Color.animCoral).frame(width: 60, height: 60)
-                        RoundedRectangle(cornerRadius: 8).fill(Color.ssPurple).frame(width: 45, height: 45).offset(x: 10, y: 10)
+                        RoundedRectangle(cornerRadius: 8).fill(Color.appPurple).frame(width: 45, height: 45).offset(x: 10, y: 10)
                         RoundedRectangle(cornerRadius: 8).fill(Color(hex: "#9B67F5")).frame(width: 30, height: 30).offset(x: 20, y: 20)
                     }.frame(width: 80, height: 80)
                     Text("↑ last view\non top").font(.system(size: 8)).foregroundStyle(.secondary).multilineTextAlignment(.center)
@@ -116,7 +116,7 @@ struct ZStackVisual: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("ZStack {").font(.system(size: 10, design: .monospaced)).foregroundStyle(.secondary)
                     Text("  Red     // bottom").font(.system(size: 10, design: .monospaced)).foregroundStyle(Color.animCoral)
-                    Text("  Purple  // middle").font(.system(size: 10, design: .monospaced)).foregroundStyle(Color.ssPurple)
+                    Text("  Purple  // middle").font(.system(size: 10, design: .monospaced)).foregroundStyle(Color.appPurple)
                     Text("  Light   // top ↑").font(.system(size: 10, design: .monospaced)).foregroundStyle(Color(hex: "#9B67F5"))
                     Text("}").font(.system(size: 10, design: .monospaced)).foregroundStyle(.secondary)
                 }
@@ -128,18 +128,18 @@ struct ZStackVisual: View {
                 VStack(spacing: 6) {
                     Text("ZStack").font(.system(size: 10, weight: .semibold)).foregroundStyle(.secondary)
                     ZStack {
-                        Color.ssPurpleLight.frame(width: 90, height: 70).clipShape(RoundedRectangle(cornerRadius: 8))
-                        Text("Full\ncanvas").font(.system(size: 9)).foregroundStyle(Color.ssPurple).multilineTextAlignment(.center)
-                        Image(systemName: "star.fill").font(.system(size: 14)).foregroundStyle(Color.ssPurple).offset(x: 28, y: -24)
+                        Color.appPurpleLight.frame(width: 90, height: 70).clipShape(RoundedRectangle(cornerRadius: 8))
+                        Text("Full\ncanvas").font(.system(size: 9)).foregroundStyle(Color.appPurple).multilineTextAlignment(.center)
+                        Image(systemName: "star.fill").font(.system(size: 14)).foregroundStyle(Color.appPurple).offset(x: 28, y: -24)
                     }
                     Text("All children\nsize canvas").font(.system(size: 8)).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 }
 
                 VStack(spacing: 6) {
                     Text(".overlay").font(.system(size: 10, weight: .semibold)).foregroundStyle(.secondary)
-                    Color.ssPurpleLight.frame(width: 90, height: 70).clipShape(RoundedRectangle(cornerRadius: 8))
+                    Color.appPurpleLight.frame(width: 90, height: 70).clipShape(RoundedRectangle(cornerRadius: 8))
                         .overlay(alignment: .topTrailing) {
-                            Image(systemName: "star.fill").font(.system(size: 14)).foregroundStyle(Color.ssPurple)
+                            Image(systemName: "star.fill").font(.system(size: 14)).foregroundStyle(Color.appPurple)
                                 .padding(6)
                         }
                     Text("Sized by\nbase view").font(.system(size: 8)).foregroundStyle(.secondary).multilineTextAlignment(.center)
@@ -157,11 +157,11 @@ struct ZStackExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Views are drawn back to front - first in code = furthest back, last = frontmost.", color: .ssPurple)
-                StepRow(number: 2, text: "ZStack(alignment: .topTrailing) - all children align to that corner unless they have their own frame.", color: .ssPurple)
-                StepRow(number: 3, text: "ZStack sizes to the largest child. Smaller children sit centered (or at alignment) within that space.", color: .ssPurple)
-                StepRow(number: 4, text: ".overlay - like ZStack but sized to the base view, not the largest. Use for badges, indicators.", color: .ssPurple)
-                StepRow(number: 5, text: ".background - same as .overlay but places the added view behind, not in front.", color: .ssPurple)
+                StepRow(number: 1, text: "Views are drawn back to front - first in code = furthest back, last = frontmost.", color: .appPurple)
+                StepRow(number: 2, text: "ZStack(alignment: .topTrailing) - all children align to that corner unless they have their own frame.", color: .appPurple)
+                StepRow(number: 3, text: "ZStack sizes to the largest child. Smaller children sit centered (or at alignment) within that space.", color: .appPurple)
+                StepRow(number: 4, text: ".overlay - like ZStack but sized to the base view, not the largest. Use for badges, indicators.", color: .appPurple)
+                StepRow(number: 5, text: ".background - same as .overlay but places the added view behind, not in front.", color: .appPurple)
             }
 
             CalloutBox(style: .success, title: "Prefer .overlay over ZStack for badges", contentBody: "When adding a badge or indicator on top of a view, .overlay is cleaner - the layout is driven by the base view's size. ZStack would size to the badge if it were larger.")

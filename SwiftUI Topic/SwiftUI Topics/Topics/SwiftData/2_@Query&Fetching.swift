@@ -58,7 +58,7 @@ struct SDQueryVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("@Query & fetching", systemImage: "magnifyingglass.circle.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.sdBlue)
+                    .foregroundStyle(Color.appPeriwinkle)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -67,9 +67,9 @@ struct SDQueryVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.sdBlue : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appPeriwinkle : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.sdBlueLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appPeriwinkleLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -81,13 +81,13 @@ struct SDQueryVisual: View {
                     // @Query live simulation
                     VStack(spacing: 8) {
                         HStack(spacing: 6) {
-                            Image(systemName: "bolt.fill").font(.system(size: 11)).foregroundStyle(Color.sdBlue)
+                            Image(systemName: "bolt.fill").font(.system(size: 11)).foregroundStyle(Color.appPeriwinkle)
                             Text("@Query auto-updates this list - simulated live with in-memory data")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
-                        .padding(8).background(Color.sdBlueLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appPeriwinkleLight).clipShape(RoundedRectangle(cornerRadius: 8))
 
-                        Toggle("Show completed", isOn: $showDone.animation()).tint(.sdBlue)
+                        Toggle("Show completed", isOn: $showDone.animation()).tint(.appPeriwinkle)
                             .font(.system(size: 13))
 
                         ForEach(demoItems.filter { showDone || !$0.done }) { item in
@@ -130,9 +130,9 @@ struct SDQueryVisual: View {
                                     withAnimation(.spring(response: 0.3)) { sortBy = i }
                                 }
                                 .font(.system(size: 11, weight: sortBy == i ? .semibold : .regular))
-                                .foregroundStyle(sortBy == i ? .white : .sdBlue)
+                                .foregroundStyle(sortBy == i ? .white : .appPeriwinkle)
                                 .padding(.horizontal, 10).padding(.vertical, 5)
-                                .background(sortBy == i ? Color.sdBlue : Color.sdBlueLight)
+                                .background(sortBy == i ? Color.appPeriwinkle : Color.appPeriwinkleLight)
                                 .clipShape(Capsule())
                                 .buttonStyle(PressableButtonStyle())
                             }
@@ -165,9 +165,9 @@ struct SDQueryVisual: View {
                                         withAnimation(.spring(response: 0.3)) { tagFilter = tag }
                                     }
                                     .font(.system(size: 11, weight: tagFilter == tag ? .semibold : .regular))
-                                    .foregroundStyle(tagFilter == tag ? .white : .sdBlue)
+                                    .foregroundStyle(tagFilter == tag ? .white : .appPeriwinkle)
                                     .padding(.horizontal, 12).padding(.vertical, 6)
-                                    .background(tagFilter == tag ? Color.sdBlue : Color.sdBlueLight)
+                                    .background(tagFilter == tag ? Color.appPeriwinkle : Color.appPeriwinkleLight)
                                     .clipShape(Capsule())
                                     .buttonStyle(PressableButtonStyle())
                                 }
@@ -184,8 +184,8 @@ struct SDQueryVisual: View {
                                 Spacer()
                                 Text(item.tag).font(.system(size: 9))
                                     .padding(.horizontal, 6).padding(.vertical, 2)
-                                    .background(Color.sdBlueLight).clipShape(Capsule())
-                                    .foregroundStyle(Color.sdBlue)
+                                    .background(Color.appPeriwinkleLight).clipShape(Capsule())
+                                    .foregroundStyle(Color.appPeriwinkle)
                             }
                             .padding(.horizontal, 10).padding(.vertical, 8)
                             .background(Color(.systemFill)).clipShape(RoundedRectangle(cornerRadius: 8))
@@ -209,11 +209,11 @@ struct SDQueryExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "@Query var items: [MyModel] - fetches all items, re-renders view on any change.", color: .sdBlue)
-                StepRow(number: 2, text: "@Query(sort: \\.title) - sort by a key path. .reverse for descending.", color: .sdBlue)
-                StepRow(number: 3, text: "@Query(sort: [SortDescriptor(\\.priority, order: .reverse), SortDescriptor(\\.title)]) - multi-sort.", color: .sdBlue)
-                StepRow(number: 4, text: "@Query(filter: #Predicate { $0.isCompleted == false }) - filter with type-safe predicate.", color: .sdBlue)
-                StepRow(number: 5, text: "@Query(filter:sort:) - combine filter and sort in one query.", color: .sdBlue)
+                StepRow(number: 1, text: "@Query var items: [MyModel] - fetches all items, re-renders view on any change.", color: .appPeriwinkle)
+                StepRow(number: 2, text: "@Query(sort: \\.title) - sort by a key path. .reverse for descending.", color: .appPeriwinkle)
+                StepRow(number: 3, text: "@Query(sort: [SortDescriptor(\\.priority, order: .reverse), SortDescriptor(\\.title)]) - multi-sort.", color: .appPeriwinkle)
+                StepRow(number: 4, text: "@Query(filter: #Predicate { $0.isCompleted == false }) - filter with type-safe predicate.", color: .appPeriwinkle)
+                StepRow(number: 5, text: "@Query(filter:sort:) - combine filter and sort in one query.", color: .appPeriwinkle)
             }
 
             CalloutBox(style: .success, title: "@Query is always in sync", contentBody: "@Query is backed by a live database observer. Any insert, update or delete - even from another context - automatically re-fetches and updates the view. You never need to manually refresh.")

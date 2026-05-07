@@ -70,7 +70,7 @@ struct ModifierCompositionVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Modifier composition", systemImage: "square.stack.3d.up.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.vmGreen)
+                    .foregroundStyle(Color.appDeepGreen)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -79,9 +79,9 @@ struct ModifierCompositionVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.vmGreen : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appDeepGreen : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.vmGreenLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appForestGreenLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -104,13 +104,13 @@ struct ModifierCompositionVisual: View {
                                 } label: {
                                     HStack(spacing: 8) {
                                         Image(systemName: selected.contains(i) ? "checkmark.circle.fill" : "circle")
-                                            .foregroundStyle(selected.contains(i) ? Color.vmGreen : .secondary)
+                                            .foregroundStyle(selected.contains(i) ? Color.appDeepGreen : .secondary)
                                         Text(items[i])
                                             .font(.system(size: 14, weight: .medium))
-                                            .foregroundStyle(selected.contains(i) ? Color.vmGreen : .primary)
+                                            .foregroundStyle(selected.contains(i) ? Color.appDeepGreen : .primary)
                                     }
                                 }
-                                .modifier(InteractiveCardModifier(color: .vmGreen, isSelected: selected.contains(i)))
+                                .modifier(InteractiveCardModifier(color: .appDeepGreen, isSelected: selected.contains(i)))
                             }
                         }
                     }
@@ -125,7 +125,7 @@ struct ModifierCompositionVisual: View {
                             ForEach(["Hello", "World", "Swift"], id: \.self) { word in
                                 Text(word)
                                     .font(.system(size: 18, weight: .bold))
-                                    .foregroundStyle(Color.vmGreen)
+                                    .foregroundStyle(Color.appDeepGreen)
                                     .modifier(ScaleAndFadeModifier(
                                         scale: triggerAnim ? 1.0 : 0.5,
                                         opacity: triggerAnim ? 1.0 : 0.5
@@ -146,7 +146,7 @@ struct ModifierCompositionVisual: View {
                             Text("Trigger ScaleAndFade")
                                 .font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
                                 .frame(maxWidth: .infinity).padding(.vertical, 10)
-                                .background(Color.vmGreen).clipShape(RoundedRectangle(cornerRadius: 10))
+                                .background(Color.appDeepGreen).clipShape(RoundedRectangle(cornerRadius: 10))
                         }
                         .buttonStyle(PressableButtonStyle())
                     }
@@ -158,9 +158,9 @@ struct ModifierCompositionVisual: View {
                         let layers: [(String, Color)] = [
                             ("ShadowView", .animAmber),
                             ("OverlayView", .navBlue),
-                            ("ClipView", .vmGreen),
-                            ("BackgroundView", .vmGreen.opacity(0.6)),
-                            ("PaddingView", .vmGreen.opacity(0.4)),
+                            ("ClipView", .appDeepGreen),
+                            ("BackgroundView", .appDeepGreen.opacity(0.6)),
+                            ("PaddingView", .appDeepGreen.opacity(0.4)),
                             ("Text(\"Hello\")", Color(hex: "#4ADE80")),
                         ]
                         ForEach(layers.indices, id: \.self) { i in
@@ -193,10 +193,10 @@ struct ModifierCompositionExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Compose background + overlay + shadow + gesture in one ViewModifier for a complete interactive card.", color: .vmGreen)
-                StepRow(number: 2, text: "AnimatableModifier lets a custom modifier participate in SwiftUI animations via animatableData.", color: .vmGreen)
-                StepRow(number: 3, text: "animatableData uses AnimatablePair to interpolate multiple values simultaneously.", color: .vmGreen)
-                StepRow(number: 4, text: "@GestureState inside ViewModifier - the modifier manages its own interaction state.", color: .vmGreen)
+                StepRow(number: 1, text: "Compose background + overlay + shadow + gesture in one ViewModifier for a complete interactive card.", color: .appDeepGreen)
+                StepRow(number: 2, text: "AnimatableModifier lets a custom modifier participate in SwiftUI animations via animatableData.", color: .appDeepGreen)
+                StepRow(number: 3, text: "animatableData uses AnimatablePair to interpolate multiple values simultaneously.", color: .appDeepGreen)
+                StepRow(number: 4, text: "@GestureState inside ViewModifier - the modifier manages its own interaction state.", color: .appDeepGreen)
             }
 
             CalloutBox(style: .info, title: "AnimatableModifier interpolates modifier values", contentBody: "When you animate a view using a custom modifier, SwiftUI calls body(content:) many times per second with interpolated values. AnimatableModifier tells SwiftUI how to interpolate your custom values.")

@@ -31,7 +31,7 @@ struct CBBuiltInPublishersVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Built-in publishers", systemImage: "shippingbox.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -40,9 +40,9 @@ struct CBBuiltInPublishersVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteOrange : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appOrange : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteOrangeLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appOrangeLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -54,7 +54,7 @@ struct CBBuiltInPublishersVisual: View {
                     // Just / Empty / Fail gallery
                     VStack(spacing: 8) {
                         ForEach([
-                            ("Just(42)",          "Emits 42, then .finished immediately", "→ 42, .finished",           Color.paletteOrange),
+                            ("Just(42)",          "Emits 42, then .finished immediately", "→ 42, .finished",           Color.appOrange),
                             ("Empty()",           "Emits .finished with no values",       "→ .finished",               Color(hex: "#0F766E")),
                             ("Fail(URLError…)",   "Immediately emits .failure(error)",    "→ .failure(URLError(…))",   Color(hex: "#E11D48")),
                             ("[1,2,3].publisher", "Synchronously emits all, then done",   "→ 1 → 2 → 3 → .finished",  Color(hex: "#1D4ED8")),
@@ -70,7 +70,7 @@ struct CBBuiltInPublishersVisual: View {
                                 }
                                 .font(.system(size: 11, weight: .semibold)).foregroundStyle(.white)
                                 .padding(.horizontal, 8).padding(.vertical, 6)
-                                .background(Color.paletteOrange).clipShape(RoundedRectangle(cornerRadius: 7))
+                                .background(Color.appOrange).clipShape(RoundedRectangle(cornerRadius: 7))
                                 .buttonStyle(PressableButtonStyle())
                             }
                         }
@@ -83,7 +83,7 @@ struct CBBuiltInPublishersVisual: View {
                     VStack(spacing: 8) {
                         // PassthroughSubject
                         VStack(alignment: .leading, spacing: 6) {
-                            Text("PassthroughSubject<String, Never>").font(.system(size: 10, weight: .semibold)).foregroundStyle(Color.paletteOrange)
+                            Text("PassthroughSubject<String, Never>").font(.system(size: 10, weight: .semibold)).foregroundStyle(Color.appOrange)
                             Text("Emits only NEW values - no memory of past").font(.system(size: 10)).foregroundStyle(.secondary)
                             HStack(spacing: 8) {
                                 TextField("Send value…", text: $subjectValue)
@@ -96,11 +96,11 @@ struct CBBuiltInPublishersVisual: View {
                                 }
                                 .font(.system(size: 12, weight: .semibold)).foregroundStyle(.white)
                                 .padding(.horizontal, 12).padding(.vertical, 6)
-                                .background(Color.paletteOrange).clipShape(RoundedRectangle(cornerRadius: 7))
+                                .background(Color.appOrange).clipShape(RoundedRectangle(cornerRadius: 7))
                                 .buttonStyle(PressableButtonStyle())
                             }
                         }
-                        .padding(8).background(Color.paletteOrangeLight.opacity(0.5)).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appOrangeLight.opacity(0.5)).clipShape(RoundedRectangle(cornerRadius: 8))
 
                         // CurrentValueSubject
                         VStack(alignment: .leading, spacing: 6) {
@@ -136,7 +136,7 @@ struct CBBuiltInPublishersVisual: View {
     var futureCard: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
-                Image(systemName: "clock.arrow.circlepath").foregroundStyle(Color.paletteOrange)
+                Image(systemName: "clock.arrow.circlepath").foregroundStyle(Color.appOrange)
                 Text("Future - single async value").font(.system(size: 11, weight: .semibold))
             }
             Text("Wraps a callback-based async operation. Executes immediately (even without a subscriber).").font(.system(size: 10)).foregroundStyle(.secondary)
@@ -151,7 +151,7 @@ struct CBBuiltInPublishersVisual: View {
                 }
                 .font(.system(size: 12, weight: .semibold)).foregroundStyle(.white)
                 .frame(maxWidth: .infinity).padding(.vertical, 8)
-                .background(futureRunning ? Color(.systemGray4) : Color.paletteOrange)
+                .background(futureRunning ? Color(.systemGray4) : Color.appOrange)
                 .clipShape(RoundedRectangle(cornerRadius: 8))
                 .buttonStyle(PressableButtonStyle())
                 .disabled(futureRunning)
@@ -161,7 +161,7 @@ struct CBBuiltInPublishersVisual: View {
                 }
             }
 
-            PlainCodeBlock(fgColor: Color.paletteOrange, bgColor: Color.paletteOrangeLight, code: "Future<Int, Never> { promise in\n    DispatchQueue.global().asyncAfter(deadline: .now() + 1) {\n        promise(.success(42))  // or .failure(error)\n    }\n}")
+            PlainCodeBlock(fgColor: Color.appOrange, bgColor: Color.appOrangeLight, code: "Future<Int, Never> { promise in\n    DispatchQueue.global().asyncAfter(deadline: .now() + 1) {\n        promise(.success(42))  // or .failure(error)\n    }\n}")
         }
         .padding(8).background(Color(.systemFill)).clipShape(RoundedRectangle(cornerRadius: 8))
     }
@@ -173,7 +173,7 @@ struct CBBuiltInPublishersVisual: View {
                 Text("Deferred - lazy publisher factory").font(.system(size: 11, weight: .semibold))
             }
             Text("Wraps a publisher factory closure. Unlike Future, only creates the publisher when subscribed - no early side effects.").font(.system(size: 10)).foregroundStyle(.secondary)
-            PlainCodeBlock(fgColor: Color.paletteOrange, bgColor: Color.paletteOrangeLight, code: "Deferred {\n    Future<Int, Never> { promise in\n        promise(.success(Int.random(in: 1...100)))\n    }\n}\n// Each subscriber gets a FRESH Future → different random value")
+            PlainCodeBlock(fgColor: Color.appOrange, bgColor: Color.appOrangeLight, code: "Deferred {\n    Future<Int, Never> { promise in\n        promise(.success(Int.random(in: 1...100)))\n    }\n}\n// Each subscriber gets a FRESH Future → different random value")
         }
         .padding(8).background(Color(.systemFill)).clipShape(RoundedRectangle(cornerRadius: 8))
     }
@@ -225,13 +225,13 @@ struct CBBuiltInPublishersExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Just(value) - emits one value then finishes. Failure type is Never.", color: .paletteOrange)
-                StepRow(number: 2, text: "Empty() - immediately sends .finished. Useful as a no-op placeholder.", color: .paletteOrange)
-                StepRow(number: 3, text: "Fail(error:) - immediately sends .failure(error). Useful for error injection in tests.", color: .paletteOrange)
-                StepRow(number: 4, text: "PassthroughSubject - push values imperatively. send(_:), send(completion:). No stored value.", color: .paletteOrange)
-                StepRow(number: 5, text: "CurrentValueSubject - like PassthroughSubject but stores current value. New subscribers get it immediately via .value.", color: .paletteOrange)
-                StepRow(number: 6, text: "Future - wraps a single async Promise callback. Executes eagerly (even without subscribers).", color: .paletteOrange)
-                StepRow(number: 7, text: "Deferred - wraps a publisher factory closure. Only creates the publisher on subscription - lazy evaluation.", color: .paletteOrange)
+                StepRow(number: 1, text: "Just(value) - emits one value then finishes. Failure type is Never.", color: .appOrange)
+                StepRow(number: 2, text: "Empty() - immediately sends .finished. Useful as a no-op placeholder.", color: .appOrange)
+                StepRow(number: 3, text: "Fail(error:) - immediately sends .failure(error). Useful for error injection in tests.", color: .appOrange)
+                StepRow(number: 4, text: "PassthroughSubject - push values imperatively. send(_:), send(completion:). No stored value.", color: .appOrange)
+                StepRow(number: 5, text: "CurrentValueSubject - like PassthroughSubject but stores current value. New subscribers get it immediately via .value.", color: .appOrange)
+                StepRow(number: 6, text: "Future - wraps a single async Promise callback. Executes eagerly (even without subscribers).", color: .appOrange)
+                StepRow(number: 7, text: "Deferred - wraps a publisher factory closure. Only creates the publisher on subscription - lazy evaluation.", color: .appOrange)
             }
 
             CalloutBox(style: .info, title: "PassthroughSubject vs CurrentValueSubject", contentBody: "Use PassthroughSubject for events (button taps, notifications) where new subscribers should NOT get the last event. Use CurrentValueSubject for state (isLoggedIn, currentUser) where new subscribers should receive the current state immediately via .value.")

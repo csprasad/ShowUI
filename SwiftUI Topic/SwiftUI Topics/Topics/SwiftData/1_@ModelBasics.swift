@@ -22,7 +22,7 @@ struct SDModelBasicsVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("@Model basics", systemImage: "cylinder.split.1x2.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.sdBlue)
+                    .foregroundStyle(Color.appPeriwinkle)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -31,9 +31,9 @@ struct SDModelBasicsVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.sdBlue : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appPeriwinkle : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.sdBlueLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appPeriwinkleLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -48,7 +48,7 @@ struct SDModelBasicsVisual: View {
                             title: "@Model - the macro",
                             code: "@Model\nclass TodoItem {",
                             desc: "Marks the class as a SwiftData model. Synthesises PersistentModel conformance, observation, and the schema.",
-                            color: .sdBlue
+                            color: .appPeriwinkle
                         )
                         annotatedBlock(
                             title: "Stored properties → columns",
@@ -91,11 +91,11 @@ struct SDModelBasicsVisual: View {
                                  desc: "Reactive fetch - auto-updates the view when data changes. Defined directly in the view.")
 
                         HStack(spacing: 6) {
-                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.sdBlue)
+                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.appPeriwinkle)
                             Text(".modelContainer(for:) at the App level sets up everything. All child views inherit the context automatically.")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
-                        .padding(8).background(Color.sdBlueLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appPeriwinkleLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     }
 
                 default:
@@ -123,35 +123,35 @@ struct SDModelBasicsVisual: View {
                 .padding(7).background(color.opacity(0.08)).clipShape(RoundedRectangle(cornerRadius: 6))
             Text(desc).font(.system(size: 10)).foregroundStyle(.secondary)
         } .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(8).background(Color.sdPurpleLight.opacity(0.7)).clipShape(RoundedRectangle(cornerRadius: 8))
+        .padding(8).background(Color.appPurpleLight.opacity(0.7)).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 
     func setupRow(step: String, icon: String, title: String, code: String, desc: String) -> some View {
         HStack(alignment: .top, spacing: 10) {
             ZStack {
-                Circle().fill(Color.sdBlue).frame(width: 24, height: 24)
+                Circle().fill(Color.appPeriwinkle).frame(width: 24, height: 24)
                 Text(step).font(.system(size: 11, weight: .bold)).foregroundStyle(.white)
             }
             VStack(alignment: .leading, spacing: 3) {
                 Text(title).font(.system(size: 11, weight: .semibold))
-                Text(code).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.sdBlue)
+                Text(code).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.appPeriwinkle)
                 Text(desc).font(.system(size: 10)).foregroundStyle(.secondary)
             }
         }.frame(maxWidth: .infinity, alignment: .leading)
-        .padding(8).background(Color.sdBlueLight.opacity(0.5)).clipShape(RoundedRectangle(cornerRadius: 8))
+        .padding(8).background(Color.appPeriwinkleLight.opacity(0.5)).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 
     func contextRow(icon: String, title: String, code: String, desc: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 6) {
-                Image(systemName: icon).font(.system(size: 12)).foregroundStyle(Color.sdBlue)
+                Image(systemName: icon).font(.system(size: 12)).foregroundStyle(Color.appPeriwinkle)
                 Text(title).font(.system(size: 11, weight: .semibold))
             }
-            Text(code).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.sdBlue)
-                .padding(6).background(Color.sdBlueLight).clipShape(RoundedRectangle(cornerRadius: 5))
+            Text(code).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.appPeriwinkle)
+                .padding(6).background(Color.appPeriwinkleLight).clipShape(RoundedRectangle(cornerRadius: 5))
             Text(desc).font(.system(size: 10)).foregroundStyle(.secondary)
         }.frame(maxWidth: .infinity, alignment: .leading)
-            .padding(8).background(Color.sdBlueLight.opacity(0.7)).clipShape(RoundedRectangle(cornerRadius: 8))
+            .padding(8).background(Color.appPeriwinkleLight.opacity(0.7)).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }
 
@@ -163,11 +163,11 @@ struct SDModelBasicsExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "@Model class MyModel { } - macro does all the work. Must be a class, not a struct.", color: .sdBlue)
-                StepRow(number: 2, text: "All stored var properties become columns automatically. No manual schema definition.", color: .sdBlue)
-                StepRow(number: 3, text: "@Attribute(.unique) - enforce uniqueness. @Attribute(.externalStorage) for large blobs.", color: .sdBlue)
-                StepRow(number: 4, text: ".modelContainer(for: MyModel.self) on WindowGroup - creates DB and injects context.", color: .sdBlue)
-                StepRow(number: 5, text: "@Environment(\\.modelContext) var context - access the context in any child view.", color: .sdBlue)
+                StepRow(number: 1, text: "@Model class MyModel { } - macro does all the work. Must be a class, not a struct.", color: .appPeriwinkle)
+                StepRow(number: 2, text: "All stored var properties become columns automatically. No manual schema definition.", color: .appPeriwinkle)
+                StepRow(number: 3, text: "@Attribute(.unique) - enforce uniqueness. @Attribute(.externalStorage) for large blobs.", color: .appPeriwinkle)
+                StepRow(number: 4, text: ".modelContainer(for: MyModel.self) on WindowGroup - creates DB and injects context.", color: .appPeriwinkle)
+                StepRow(number: 5, text: "@Environment(\\.modelContext) var context - access the context in any child view.", color: .appPeriwinkle)
             }
 
             CalloutBox(style: .warning, title: "@Model must be a class", contentBody: "@Model only works on classes, not structs. This is because SwiftData needs reference semantics to track identity and changes. The macro adds Observation support so views re-render automatically when model properties change.")

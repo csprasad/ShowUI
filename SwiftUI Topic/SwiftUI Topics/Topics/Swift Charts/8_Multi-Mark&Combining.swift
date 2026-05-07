@@ -39,7 +39,7 @@ struct SCMultiMarkVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Multi-mark & combining", systemImage: "chart.bar.doc.horizontal.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteBlue)
+                    .foregroundStyle(Color.appBlue)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -48,9 +48,9 @@ struct SCMultiMarkVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteBlue : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appBlue : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteBlueLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appBlueLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -71,7 +71,7 @@ struct SCMultiMarkVisual: View {
                     Chart {
                         ForEach(data) { d in
                             BarMark(x: .value("Month", d.month), y: .value("Actual", d.revenue))
-                                .foregroundStyle(Color.paletteBlue.opacity(0.7))
+                                .foregroundStyle(Color.appBlue.opacity(0.7))
                                 .cornerRadius(3)
                         }
                         ForEach(targets) { d in
@@ -125,7 +125,7 @@ struct SCMultiMarkVisual: View {
                             .cornerRadius(4)
                     }
                     .chartForegroundStyleScale(range: Gradient(colors: [
-                        Color.paletteBlue.opacity(0.15), Color.paletteBlue
+                        Color.appBlue.opacity(0.15), Color.appBlue
                     ]))
                     .frame(height: 130)
                     .chartXAxis {
@@ -145,11 +145,11 @@ struct SCMultiMarkExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Nest multiple ForEach or mark calls in Chart { } - they stack visually.", color: .paletteBlue)
-                StepRow(number: 2, text: "series: .value(\"S\", \"name\") on LineMark - prevents lines from joining across unrelated series.", color: .paletteBlue)
-                StepRow(number: 3, text: "RectangleMark(x:yStart:yEnd:) - vertical range rectangles. Use for candlestick wicks and bodies.", color: .paletteBlue)
-                StepRow(number: 4, text: "RectangleMark for heatmaps - fill x/y cells with colour encoding the value.", color: .paletteBlue)
-                StepRow(number: 5, text: ".chartForegroundStyleScale(range: Gradient(colors:)) - map quantitative value to a colour gradient.", color: .paletteBlue)
+                StepRow(number: 1, text: "Nest multiple ForEach or mark calls in Chart { } - they stack visually.", color: .appBlue)
+                StepRow(number: 2, text: "series: .value(\"S\", \"name\") on LineMark - prevents lines from joining across unrelated series.", color: .appBlue)
+                StepRow(number: 3, text: "RectangleMark(x:yStart:yEnd:) - vertical range rectangles. Use for candlestick wicks and bodies.", color: .appBlue)
+                StepRow(number: 4, text: "RectangleMark for heatmaps - fill x/y cells with colour encoding the value.", color: .appBlue)
+                StepRow(number: 5, text: ".chartForegroundStyleScale(range: Gradient(colors:)) - map quantitative value to a colour gradient.", color: .appBlue)
             }
 
             CodeBlock(code: """

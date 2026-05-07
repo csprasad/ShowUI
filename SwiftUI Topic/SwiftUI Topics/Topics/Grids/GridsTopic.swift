@@ -60,7 +60,7 @@ extension GridItem_Data {
     }
 }
 
-// Cell palette
+// Cell app
 let gridCellColors: [Color] = [
     Color(hex: "#7E22CE"), Color(hex: "#1D4ED8"), Color(hex: "#0F766E"),
     Color(hex: "#B45309"), Color(hex: "#BE123C"), Color(hex: "#0369A1"),

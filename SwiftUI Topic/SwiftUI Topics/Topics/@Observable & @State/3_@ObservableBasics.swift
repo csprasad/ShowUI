@@ -60,7 +60,7 @@ struct ObservableBasicsVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("@Observable basics", systemImage: "eye.circle.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteForestGreen)
+                    .foregroundStyle(Color.appForestGreen)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -69,9 +69,9 @@ struct ObservableBasicsVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteForestGreen : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appForestGreen : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteGreenLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appForestGreenLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -84,7 +84,7 @@ struct ObservableBasicsVisual: View {
                     VStack(spacing: 10) {
                         ForEach(cart.items.indices, id: \.self) { i in
                             HStack(spacing: 8) {
-                                Image(systemName: "cart.fill").font(.system(size: 12)).foregroundStyle(Color.paletteForestGreen)
+                                Image(systemName: "cart.fill").font(.system(size: 12)).foregroundStyle(Color.appForestGreen)
                                 Text(cart.items[i]).font(.system(size: 13))
                                 Spacer()
                                 Text("$4.99").font(.system(size: 12, design: .monospaced)).foregroundStyle(.secondary)
@@ -108,7 +108,7 @@ struct ObservableBasicsVisual: View {
                                     withAnimation(.spring(bounce: 0.3)) { cart.addItem(newItem); newItem = "" }
                                 }
                             } label: {
-                                Image(systemName: "plus.circle.fill").font(.system(size: 22)).foregroundStyle(Color.paletteForestGreen)
+                                Image(systemName: "plus.circle.fill").font(.system(size: 22)).foregroundStyle(Color.appForestGreen)
                             }
                             .buttonStyle(PressableButtonStyle())
                         }
@@ -117,7 +117,7 @@ struct ObservableBasicsVisual: View {
                             TextField("Promo code", text: $promo)
                                 .textFieldStyle(.roundedBorder).font(.system(size: 12))
                             Button("Apply") { cart.applyPromo(promo) }
-                                .font(.system(size: 12, weight: .semibold)).foregroundStyle(Color.paletteForestGreen)
+                                .font(.system(size: 12, weight: .semibold)).foregroundStyle(Color.appForestGreen)
                                 .buttonStyle(PressableButtonStyle())
                         }
 
@@ -127,7 +127,7 @@ struct ObservableBasicsVisual: View {
                                 .font(.system(size: 12)).foregroundStyle(.secondary)
                             Spacer()
                             Text(cart.total, format: .currency(code: "USD"))
-                                .font(.system(size: 16, weight: .bold)).foregroundStyle(Color.paletteForestGreen)
+                                .font(.system(size: 16, weight: .bold)).foregroundStyle(Color.appForestGreen)
                                 .contentTransition(.numericText())
                                 .animation(.spring(duration: 0.3), value: cart.total)
                         }
@@ -142,11 +142,11 @@ struct ObservableBasicsVisual: View {
                         propRow(icon: "xmark.square.fill", label: "_$observationRegistrar", code: "// auto-injected by macro", desc: "The observation plumbing - transparent to you", ok: true)
 
                         HStack(spacing: 6) {
-                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.paletteForestGreen)
+                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.appForestGreen)
                             Text("@Observable uses Swift macros to synthesize the registration and access tracking code automatically.")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
-                        .padding(8).background(Color.paletteGreenLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appForestGreenLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     }
 
                 default:
@@ -184,14 +184,14 @@ struct ObservableBasicsVisual: View {
 
     func propRow(icon: String, label: String, code: String, desc: String, ok: Bool) -> some View {
         HStack(alignment: .top, spacing: 8) {
-            Image(systemName: icon).font(.system(size: 12)).foregroundStyle(ok ? Color.paletteForestGreen : Color.animCoral).padding(.top, 1)
+            Image(systemName: icon).font(.system(size: 12)).foregroundStyle(ok ? Color.appForestGreen : Color.animCoral).padding(.top, 1)
             VStack(alignment: .leading, spacing: 2) {
                 Text(label).font(.system(size: 11, weight: .semibold))
-                Text(code).font(.system(size: 9, design: .monospaced)).foregroundStyle(ok ? Color.paletteForestGreen : Color.animCoral)
+                Text(code).font(.system(size: 9, design: .monospaced)).foregroundStyle(ok ? Color.appForestGreen : Color.animCoral)
                 Text(desc).font(.system(size: 10)).foregroundStyle(.secondary)
             }
         }.frame(maxWidth: .infinity, alignment: .leading)
-        .padding(8).background(ok ? Color.paletteGreenLight.opacity(0.5) : Color(hex: "#FCEBEB")).clipShape(RoundedRectangle(cornerRadius: 8))
+        .padding(8).background(ok ? Color.appForestGreenLight.opacity(0.5) : Color(hex: "#FCEBEB")).clipShape(RoundedRectangle(cornerRadius: 8))
     }
     
 
@@ -206,10 +206,10 @@ struct ObservableBasicsVisual: View {
             Image(systemName: "arrow.right").font(.system(size: 11)).foregroundStyle(.secondary)
 
             VStack(alignment: .leading, spacing: 3) {
-                Text(newTitle).font(.system(size: 9, weight: .semibold)).foregroundStyle(Color.paletteForestGreen)
-                Text(newCode).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.paletteForestGreen)
+                Text(newTitle).font(.system(size: 9, weight: .semibold)).foregroundStyle(Color.appForestGreen)
+                Text(newCode).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.appForestGreen)
             }.frame(maxWidth: .infinity, alignment: .leading)
-            .padding(7).background(Color.paletteGreenLight).clipShape(RoundedRectangle(cornerRadius: 6))
+            .padding(7).background(Color.appForestGreenLight).clipShape(RoundedRectangle(cornerRadius: 6))
         }
     }
 }
@@ -223,11 +223,11 @@ struct ObservableBasicsExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "@Observable class MyModel - add the macro. All stored vars are tracked automatically.", color: .paletteForestGreen)
-                StepRow(number: 2, text: "No @Published - every stored property is observable by default. Opt out with @ObservationIgnored.", color: .paletteForestGreen)
-                StepRow(number: 3, text: "In views: just use the model's properties - SwiftUI automatically subscribes to what you read.", color: .paletteForestGreen)
-                StepRow(number: 4, text: "Computed properties track their own dependencies - if they read tracked properties, they invalidate correctly.", color: .paletteForestGreen)
-                StepRow(number: 5, text: "Works on iOS 17+ - use ObservableObject for iOS 16 and earlier.", color: .paletteForestGreen)
+                StepRow(number: 1, text: "@Observable class MyModel - add the macro. All stored vars are tracked automatically.", color: .appForestGreen)
+                StepRow(number: 2, text: "No @Published - every stored property is observable by default. Opt out with @ObservationIgnored.", color: .appForestGreen)
+                StepRow(number: 3, text: "In views: just use the model's properties - SwiftUI automatically subscribes to what you read.", color: .appForestGreen)
+                StepRow(number: 4, text: "Computed properties track their own dependencies - if they read tracked properties, they invalidate correctly.", color: .appForestGreen)
+                StepRow(number: 5, text: "Works on iOS 17+ - use ObservableObject for iOS 16 and earlier.", color: .appForestGreen)
             }
 
             CalloutBox(style: .success, title: "No @Published, no ObjectWillChange", contentBody: "@Observable removes all the boilerplate. No protocol conformance, no @Published on every property, no AnyCancellable, no objectWillChange. Just add @Observable and use the class.")

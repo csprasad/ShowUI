@@ -29,7 +29,7 @@ struct CBTransformVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Transforming operators", systemImage: "arrow.triangle.2.circlepath")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 tabSelector(demos: demos, selected: $selectedDemo)
 
@@ -53,13 +53,13 @@ struct CBTransformVisual: View {
                 Button("Run map") { runMap() }
                     .font(.system(size: 12, weight: .semibold)).foregroundStyle(.white)
                     .padding(.horizontal, 12).padding(.vertical, 7)
-                    .background(Color.paletteOrange).clipShape(RoundedRectangle(cornerRadius: 8))
+                    .background(Color.appOrange).clipShape(RoundedRectangle(cornerRadius: 8))
                     .buttonStyle(PressableButtonStyle())
             }
 
             // Pipeline diagram
             VStack(spacing: 4) {
-                operatorStepRow(op: "Source: [\(inputValue)]", color: .paletteOrange)
+                operatorStepRow(op: "Source: [\(inputValue)]", color: .appOrange)
                 operatorStepRow(op: ".map { $0 * 2 }  → [\(Int(inputValue) ?? 0) × 2 = \((Int(inputValue) ?? 0) * 2)]", color: Color(hex: "#0F766E"))
                 operatorStepRow(op: ".map { String($0) } → \"\((Int(inputValue) ?? 0) * 2)\"", color: Color(hex: "#1D4ED8"))
             }
@@ -70,8 +70,8 @@ struct CBTransformVisual: View {
 
             // flatMap explanation
             VStack(alignment: .leading, spacing: 5) {
-                Text("flatMap - transform then flatten").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.paletteOrange)
-                PlainCodeBlock(fgColor: Color.paletteOrange, bgColor: Color.paletteOrangeLight, code: "// map wraps in a publisher - you get Publisher<Publisher<T>>\n// flatMap unwraps - you get Publisher<T>\n[\"hello\", \"world\"].publisher\n    .flatMap { word in word.publisher }  // Publisher<Character>\n    .collect()                           // [\"h\",\"e\",\"l\",\"l\",\"o\",\"w\",\"o\",\"r\",\"l\",\"d\"]\n\n// Network use: chaining requests\nuserPublisher\n    .flatMap { user in fetchProfile(user.id) }  // returns Publisher")
+                Text("flatMap - transform then flatten").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.appOrange)
+                PlainCodeBlock(fgColor: Color.appOrange, bgColor: Color.appOrangeLight, code: "// map wraps in a publisher - you get Publisher<Publisher<T>>\n// flatMap unwraps - you get Publisher<T>\n[\"hello\", \"world\"].publisher\n    .flatMap { word in word.publisher }  // Publisher<Character>\n    .collect()                           // [\"h\",\"e\",\"l\",\"l\",\"o\",\"w\",\"o\",\"r\",\"l\",\"d\"]\n\n// Network use: chaining requests\nuserPublisher\n    .flatMap { user in fetchProfile(user.id) }  // returns Publisher")
             }
         }
     }
@@ -82,9 +82,9 @@ struct CBTransformVisual: View {
             // scan - running total
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 6) {
-                    Text("scan - running accumulation").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.paletteOrange)
+                    Text("scan - running accumulation").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.appOrange)
                     Spacer()
-                    Text("Total: \(scanAccum)").font(.system(size: 12, weight: .bold, design: .monospaced)).foregroundStyle(Color.paletteOrange)
+                    Text("Total: \(scanAccum)").font(.system(size: 12, weight: .bold, design: .monospaced)).foregroundStyle(Color.appOrange)
                         .contentTransition(.numericText()).animation(.spring(duration: 0.2), value: scanAccum)
                 }
 
@@ -98,16 +98,16 @@ struct CBTransformVisual: View {
                         }
                         .font(.system(size: 12, weight: .semibold)).foregroundStyle(.white)
                         .padding(.horizontal, 10).padding(.vertical, 6)
-                        .background(val > 0 ? Color.paletteOrange : Color.animCoral)
+                        .background(val > 0 ? Color.appOrange : Color.animCoral)
                         .clipShape(Capsule())
                         .buttonStyle(PressableButtonStyle())
                     }
                     Button("Reset") {
                         withAnimation { scanAccum = 0; scanHistory = [] }
                     }
-                    .font(.system(size: 11)).foregroundStyle(Color.paletteOrange)
+                    .font(.system(size: 11)).foregroundStyle(Color.appOrange)
                     .padding(.horizontal, 8).padding(.vertical, 6)
-                    .background(Color.paletteOrangeLight).clipShape(Capsule())
+                    .background(Color.appOrangeLight).clipShape(Capsule())
                     .buttonStyle(PressableButtonStyle())
                 }
 
@@ -117,16 +117,16 @@ struct CBTransformVisual: View {
                             Text("\(scanHistory.suffix(12)[i])")
                                 .font(.system(size: 10, design: .monospaced)).foregroundStyle(.white)
                                 .padding(.horizontal, 7).padding(.vertical, 3)
-                                .background(Color.paletteOrange)
+                                .background(Color.appOrange)
                                 .clipShape(Capsule())
                         }
                     }
                 }
                 .frame(height: 24)
 
-                PlainCodeBlock(fgColor: Color.paletteOrange, bgColor: Color.paletteOrangeLight, code: ".scan(0) { accumulated, next in\n    accumulated + next\n}  // emits running total after each value")
+                PlainCodeBlock(fgColor: Color.appOrange, bgColor: Color.appOrangeLight, code: ".scan(0) { accumulated, next in\n    accumulated + next\n}  // emits running total after each value")
             }
-            .padding(8).background(Color.paletteOrangeLight.opacity(0.5)).clipShape(RoundedRectangle(cornerRadius: 8))
+            .padding(8).background(Color.appOrangeLight.opacity(0.5)).clipShape(RoundedRectangle(cornerRadius: 8))
 
             // collect
             VStack(alignment: .leading, spacing: 6) {
@@ -137,7 +137,7 @@ struct CBTransformVisual: View {
                         Text("N=\(collectCount)").font(.system(size: 11, design: .monospaced)).foregroundStyle(Color(hex: "#1D4ED8"))
                     }
                 }
-                PlainCodeBlock(fgColor: Color.paletteOrange, bgColor: Color.paletteOrangeLight, code: "(1...10).publisher\n    .collect(\(collectCount))  // groups into arrays of \(collectCount)\n    .sink { print($0) }\n// → [1,2,3] → [4,5,6] → [7,8,9] → [10]")
+                PlainCodeBlock(fgColor: Color.appOrange, bgColor: Color.appOrangeLight, code: "(1...10).publisher\n    .collect(\(collectCount))  // groups into arrays of \(collectCount)\n    .sink { print($0) }\n// → [1,2,3] → [4,5,6] → [7,8,9] → [10]")
             }
             .padding(8).background(Color(hex: "#EFF6FF").opacity(0.7)).clipShape(RoundedRectangle(cornerRadius: 8))
         }
@@ -146,7 +146,7 @@ struct CBTransformVisual: View {
     // MARK: compactMap & others
     var compactMapView: some View {
         VStack(spacing: 8) {
-            operatorCard("compactMap", color: .paletteOrange,
+            operatorCard("compactMap", color: .appOrange,
                 desc: "Like map but discards nil results - analogous to Swift's compactMap on sequences",
                 code: "[\"1\",\"two\",\"3\",\"four\"].publisher\n    .compactMap { Int($0) }  // filters out nils\n    .sink { print($0) }     // → 1, 3")
 
@@ -190,7 +190,7 @@ struct CBTransformVisual: View {
             Text(code).font(.system(size: 8, design: .monospaced)).foregroundStyle(color)
                 .padding(6).background(color.opacity(0.08)).clipShape(RoundedRectangle(cornerRadius: 5))
         }.frame(maxWidth: .infinity, alignment: .leading)
-            .padding(8).background(Color.paletteOrangeLight).clipShape(RoundedRectangle(cornerRadius: 8))
+            .padding(8).background(Color.appOrangeLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 
     func logBox(entries: [String]) -> some View {
@@ -212,9 +212,9 @@ struct CBTransformVisual: View {
                 } label: {
                     Text(demos[i])
                         .font(.system(size: 11, weight: selected.wrappedValue == i ? .semibold : .regular))
-                        .foregroundStyle(selected.wrappedValue == i ? Color.paletteOrange : .secondary)
+                        .foregroundStyle(selected.wrappedValue == i ? Color.appOrange : .secondary)
                         .frame(maxWidth: .infinity).padding(.vertical, 7)
-                        .background(selected.wrappedValue == i ? Color.paletteOrangeLight : Color(.systemFill))
+                        .background(selected.wrappedValue == i ? Color.appOrangeLight : Color(.systemFill))
                         .clipShape(RoundedRectangle(cornerRadius: 8))
                 }
                 .buttonStyle(PressableButtonStyle())
@@ -231,12 +231,12 @@ struct CBTransformExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "map { transform } - synchronously transform each value. Can change Output type.", color: .paletteOrange)
-                StepRow(number: 2, text: "flatMap { value in anotherPublisher } - transform and flatten inner publishers. Use for async chaining.", color: .paletteOrange)
-                StepRow(number: 3, text: "compactMap { optionalTransform } - like map but drops nil results. Useful for parsing.", color: .paletteOrange)
-                StepRow(number: 4, text: "scan(initial) { acc, next in } - running accumulation. Emits after each input.", color: .paletteOrange)
-                StepRow(number: 5, text: "collect(n) - buffers n values then emits as [Output]. collect() (no arg) collects ALL then emits on completion.", color: .paletteOrange)
-                StepRow(number: 6, text: "switchToLatest - for Publisher<Publisher<T>>: cancels previous inner publisher when new one arrives.", color: .paletteOrange)
+                StepRow(number: 1, text: "map { transform } - synchronously transform each value. Can change Output type.", color: .appOrange)
+                StepRow(number: 2, text: "flatMap { value in anotherPublisher } - transform and flatten inner publishers. Use for async chaining.", color: .appOrange)
+                StepRow(number: 3, text: "compactMap { optionalTransform } - like map but drops nil results. Useful for parsing.", color: .appOrange)
+                StepRow(number: 4, text: "scan(initial) { acc, next in } - running accumulation. Emits after each input.", color: .appOrange)
+                StepRow(number: 5, text: "collect(n) - buffers n values then emits as [Output]. collect() (no arg) collects ALL then emits on completion.", color: .appOrange)
+                StepRow(number: 6, text: "switchToLatest - for Publisher<Publisher<T>>: cancels previous inner publisher when new one arrives.", color: .appOrange)
             }
 
             CalloutBox(style: .info, title: "flatMap vs switchToLatest", contentBody: "flatMap merges ALL inner publishers concurrently - results from all are interleaved. switchToLatest subscribes to the latest inner publisher only and cancels the previous one. Use switchToLatest for search-as-you-type (cancel inflight request on new keystroke).")

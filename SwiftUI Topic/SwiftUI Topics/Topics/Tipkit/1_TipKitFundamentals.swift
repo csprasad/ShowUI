@@ -30,7 +30,7 @@ struct TKFundamentalsVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("TipKit fundamentals", systemImage: "lightbulb.circle.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteAmber)
+                    .foregroundStyle(Color.appWarning)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -39,9 +39,9 @@ struct TKFundamentalsVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteAmber : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appWarning : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteAmberLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appWarningLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -52,7 +52,7 @@ struct TKFundamentalsVisual: View {
                 case 0:
                     // Annotated anatomy
                     VStack(spacing: 8) {
-                        anatomyBlock(icon: "lightbulb.circle.fill", color: .paletteAmber,
+                        anatomyBlock(icon: "lightbulb.circle.fill", color: .appWarning,
                                      label: "struct MyTip: Tip",
                                      desc: "Conform any struct to the Tip protocol. Each tip is a unique type.")
                         anatomyBlock(icon: "textformat", color: Color(hex: "#0F766E"),
@@ -77,7 +77,7 @@ struct TKFundamentalsVisual: View {
                     VStack(spacing: 8) {
                         Text("Required: configure once at app startup").font(.system(size: 11, weight: .semibold)).foregroundStyle(.secondary)
 
-                        configStep(step: "1", title: "@main App entry", color: .paletteAmber,
+                        configStep(step: "1", title: "@main App entry", color: .appWarning,
                                    code: "import TipKit\n\n@main struct MyApp: App {\n    init() {\n        try? Tips.configure([\n            .datastoreLocation(.applicationDefault)\n        ])\n    }\n}",
                                    desc: "Call Tips.configure() in init() - before the first body render")
 
@@ -93,7 +93,7 @@ struct TKFundamentalsVisual: View {
                 default:
                     // Tip lifecycle diagram
                     VStack(spacing: 6) {
-                        lifecycleStep(icon: "plus.circle.fill",        color: .paletteAmber,   title: "Created",       desc: "Tip struct instantiated. Not yet visible.")
+                        lifecycleStep(icon: "plus.circle.fill",        color: .appWarning,   title: "Created",       desc: "Tip struct instantiated. Not yet visible.")
                         lifArrow
                         lifecycleStep(icon: "checkmark.circle.fill",   color: .formGreen, title: "Eligible",      desc: "All #Rule conditions pass. TipKit may show it.")
                         lifArrow
@@ -107,11 +107,11 @@ struct TKFundamentalsVisual: View {
                         lifecycleStep(icon: "archivebox.fill",         color: .secondary, title: "Finished",      desc: "Tip won't show again. State persisted in datastore.")
 
                         HStack(spacing: 6) {
-                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.paletteAmber)
+                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.appWarning)
                             Text("TipKit persists tip state to disk - dismissals and action events survive app restarts.")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
-                        .padding(8).background(Color.paletteAmberLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appWarningLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     }
                 }
             }
@@ -169,11 +169,11 @@ struct TKFundamentalsExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "import TipKit - add the framework. No SPM package needed, it's built in.", color: .paletteAmber)
-                StepRow(number: 2, text: "try? Tips.configure() in App.init() - must run before any view renders.", color: .paletteAmber)
-                StepRow(number: 3, text: "struct MyTip: Tip - define title, message, image, rules, actions.", color: .paletteAmber)
-                StepRow(number: 4, text: "TipView(tip) or .popoverTip(tip) - present the tip inline or as a popover.", color: .paletteAmber)
-                StepRow(number: 5, text: "TipKit persists all state - dismissed tips stay dismissed across app restarts.", color: .paletteAmber)
+                StepRow(number: 1, text: "import TipKit - add the framework. No SPM package needed, it's built in.", color: .appWarning)
+                StepRow(number: 2, text: "try? Tips.configure() in App.init() - must run before any view renders.", color: .appWarning)
+                StepRow(number: 3, text: "struct MyTip: Tip - define title, message, image, rules, actions.", color: .appWarning)
+                StepRow(number: 4, text: "TipView(tip) or .popoverTip(tip) - present the tip inline or as a popover.", color: .appWarning)
+                StepRow(number: 5, text: "TipKit persists all state - dismissed tips stay dismissed across app restarts.", color: .appWarning)
             }
 
             CalloutBox(style: .warning, title: "Configure before first render", contentBody: "Tips.configure() must be called before SwiftUI renders any view that contains tips. The best place is App.init(). Calling it later can cause tips to not appear correctly or state to be inconsistent.")

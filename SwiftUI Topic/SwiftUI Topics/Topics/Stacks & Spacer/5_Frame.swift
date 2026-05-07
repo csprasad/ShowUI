@@ -24,7 +24,7 @@ struct FrameVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Frame", systemImage: "rectangle.dashed")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.ssPurple)
+                    .foregroundStyle(Color.appPurple)
 
                 let cols = Array(repeating: GridItem(.flexible(), spacing: 8), count: 2)
                 LazyVGrid(columns: cols, spacing: 8) {
@@ -34,9 +34,9 @@ struct FrameVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.ssPurple : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appPurple : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.ssPurpleLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appPurpleLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -57,12 +57,12 @@ struct FrameVisual: View {
                 if selectedDemo == 0 {
                     HStack(spacing: 10) {
                         Text("W").font(.system(size: 12)).foregroundStyle(.secondary).frame(width: 12)
-                        Slider(value: $fixedWidth, in: 40...200, step: 4).tint(.ssPurple)
+                        Slider(value: $fixedWidth, in: 40...200, step: 4).tint(.appPurple)
                         Text("\(Int(fixedWidth))pt").font(.system(size: 12, design: .monospaced)).foregroundStyle(.secondary).frame(width: 40)
                     }
                     HStack(spacing: 10) {
                         Text("H").font(.system(size: 12)).foregroundStyle(.secondary).frame(width: 12)
-                        Slider(value: $fixedHeight, in: 30...120, step: 4).tint(.ssPurple)
+                        Slider(value: $fixedHeight, in: 30...120, step: 4).tint(.appPurple)
                         Text("\(Int(fixedHeight))pt").font(.system(size: 12, design: .monospaced)).foregroundStyle(.secondary).frame(width: 40)
                     }
                 }
@@ -77,11 +77,11 @@ struct FrameVisual: View {
             // Fixed size
             VStack(spacing: 6) {
                 Text(".frame(width: \(Int(fixedWidth)), height: \(Int(fixedHeight)))")
-                    .font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.ssPurple)
+                    .font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.appPurple)
                 ZStack {
-                    RoundedRectangle(cornerRadius: 6).stroke(Color.ssPurple.opacity(0.4), style: StrokeStyle(lineWidth: 1, dash: [4]))
+                    RoundedRectangle(cornerRadius: 6).stroke(Color.appPurple.opacity(0.4), style: StrokeStyle(lineWidth: 1, dash: [4]))
                         .frame(width: fixedWidth, height: fixedHeight)
-                    Text("Fixed frame").font(.system(size: 10)).foregroundStyle(Color.ssPurple)
+                    Text("Fixed frame").font(.system(size: 10)).foregroundStyle(Color.appPurple)
                 }
             }
 
@@ -89,13 +89,13 @@ struct FrameVisual: View {
             // maxWidth: .infinity
             VStack(spacing: 8) {
                 Text(".frame(maxWidth: .infinity)")
-                    .font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.ssPurple)
+                    .font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.appPurple)
                 HStack(spacing: 0) {
-                    Image(systemName: "arrow.left").font(.system(size: 10)).foregroundStyle(Color.ssPurple)
-                    RoundedRectangle(cornerRadius: 6).fill(Color.ssPurple.opacity(0.2))
+                    Image(systemName: "arrow.left").font(.system(size: 10)).foregroundStyle(Color.appPurple)
+                    RoundedRectangle(cornerRadius: 6).fill(Color.appPurple.opacity(0.2))
                         .frame(height: 36)
-                        .overlay(Text("Fills available width").font(.system(size: 10)).foregroundStyle(Color.ssPurple))
-                    Image(systemName: "arrow.right").font(.system(size: 10)).foregroundStyle(Color.ssPurple)
+                        .overlay(Text("Fills available width").font(.system(size: 10)).foregroundStyle(Color.appPurple))
+                    Image(systemName: "arrow.right").font(.system(size: 10)).foregroundStyle(Color.appPurple)
                 }
                 Text(".frame(maxHeight: .infinity) fills height the same way")
                     .font(.system(size: 9)).foregroundStyle(.secondary)
@@ -106,7 +106,7 @@ struct FrameVisual: View {
             HStack(spacing: 12) {
                 VStack(spacing: 4) {
                     Text("Compressed").font(.system(size: 8, weight: .semibold)).foregroundStyle(.secondary)
-                    RoundedRectangle(cornerRadius: 4).fill(Color.ssPurple)
+                    RoundedRectangle(cornerRadius: 4).fill(Color.appPurple)
                         .frame(width: 50, height: 30)
                         .overlay(Text("min").font(.system(size: 8)).foregroundStyle(.white))
                 }
@@ -129,7 +129,7 @@ struct FrameVisual: View {
             HStack(spacing: 16) {
                 VStack(spacing: 4) {
                     Text("1:1").font(.system(size: 9)).foregroundStyle(.secondary)
-                    RoundedRectangle(cornerRadius: 6).fill(Color.ssPurple.opacity(0.7))
+                    RoundedRectangle(cornerRadius: 6).fill(Color.appPurple.opacity(0.7))
                         .aspectRatio(1, contentMode: .fit)
                         .frame(width: 60)
                 }
@@ -158,11 +158,11 @@ struct FrameExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: ".frame(width: 100, height: 50) - fixed size. The view is always exactly this size.", color: .ssPurple)
-                StepRow(number: 2, text: ".frame(maxWidth: .infinity) - expand to fill all available width. The most common pattern for full-width buttons and cards.", color: .ssPurple)
-                StepRow(number: 3, text: ".frame(minWidth: 44, minHeight: 44) - enforce a minimum tap target without fixing the size.", color: .ssPurple)
-                StepRow(number: 4, text: ".frame(width: n, alignment: .leading) - size to n, then position content at .leading inside that frame.", color: .ssPurple)
-                StepRow(number: 5, text: ".aspectRatio(16/9, contentMode: .fit) - maintain proportions. .fit stays within bounds, .fill covers bounds.", color: .ssPurple)
+                StepRow(number: 1, text: ".frame(width: 100, height: 50) - fixed size. The view is always exactly this size.", color: .appPurple)
+                StepRow(number: 2, text: ".frame(maxWidth: .infinity) - expand to fill all available width. The most common pattern for full-width buttons and cards.", color: .appPurple)
+                StepRow(number: 3, text: ".frame(minWidth: 44, minHeight: 44) - enforce a minimum tap target without fixing the size.", color: .appPurple)
+                StepRow(number: 4, text: ".frame(width: n, alignment: .leading) - size to n, then position content at .leading inside that frame.", color: .appPurple)
+                StepRow(number: 5, text: ".aspectRatio(16/9, contentMode: .fit) - maintain proportions. .fit stays within bounds, .fill covers bounds.", color: .appPurple)
             }
 
             CalloutBox(style: .info, title: "Frame is a wrapper, not a constraint", contentBody: ".frame() creates an invisible wrapper around the view. The content inside can still be smaller or larger - it's positioned within the frame according to the alignment. Use .clipped() if you want to prevent overflow.")

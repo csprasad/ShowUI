@@ -85,7 +85,7 @@ struct ImageBasicsVisual: View {
                 ForEach([
                     ("monochrome", "Monochrome\nforeground color", Color.imgIndigo),
                     ("hierarchical", "Hierarchical\ndepth layers", Color.imgIndigo),
-                    ("palette", "Palette\ncustom colors", Color.animCoral),
+                    ("app", "Palette\ncustom colors", Color.animCoral),
                     ("multicolor", "Multicolor\nsystem colors", Color.clear),
                 ], id: \.0) { name, desc, color in
                     VStack(spacing: 6) {
@@ -95,7 +95,7 @@ struct ImageBasicsVisual: View {
                                     .symbolRenderingMode(.hierarchical)
                                     .foregroundStyle(color)
                                     .font(.system(size: 26))
-                            } else if name == "palette" {
+                            } else if name == "app" {
                                 Image(systemName: "person.crop.circle.badge.checkmark")
                                     .symbolRenderingMode(.palette)
                                     .foregroundStyle(color, Color.animTeal)
@@ -131,7 +131,7 @@ struct ImageBasicsVisual: View {
                     ("heart.fill", Color.animCoral),
                     ("leaf.fill", Color.formGreen),
                     ("bolt.fill", Color.animAmber),
-                    ("moon.stars.fill", Color.ssPurple),
+                    ("moon.stars.fill", Color.appPurple),
                 ], id: \.0) { sym, color in
                     VStack(spacing: 6) {
                         Image(systemName: sym)
@@ -161,13 +161,13 @@ struct ImageBasicsExplanation: View {
                 StepRow(number: 1, text: "Image(systemName: \"star.fill\") - SF Symbol. Scales with Dynamic Type automatically. No assets needed.", color: .imgIndigo)
                 StepRow(number: 2, text: "Image(\"photo-name\") - asset catalog image. Fixed size by default - needs .resizable() to scale.", color: .imgIndigo)
                 StepRow(number: 3, text: ".foregroundStyle(color) - tints SF Symbols. For images, use .colorMultiply or .tint.", color: .imgIndigo)
-                StepRow(number: 4, text: ".symbolRenderingMode(.hierarchical / .palette / .multicolor) - controls SF Symbol color rendering.", color: .imgIndigo)
+                StepRow(number: 4, text: ".symbolRenderingMode(.hierarchical / .app / .multicolor) - controls SF Symbol color rendering.", color: .imgIndigo)
                 StepRow(number: 5, text: ".font(.system(size: n)) - controls SF Symbol size. Or .imageScale(.small / .medium / .large).", color: .imgIndigo)
             }
 
             CalloutBox(style: .info, title: "SF Symbols scale with text", contentBody: "When placed alongside Text with the same font, SF Symbols automatically match the text size and weight. Use .imageScale() for finer control or an explicit .font() size.")
 
-            CalloutBox(style: .success, title: "symbolRenderingMode rendering", contentBody: ".monochrome - single foreground color. .hierarchical - depth via opacity layers. .palette - specify colors for each layer explicitly. .multicolor - uses the symbol's designed system colors.")
+            CalloutBox(style: .success, title: "symbolRenderingMode rendering", contentBody: ".monochrome - single foreground color. .hierarchical - depth via opacity layers. .app - specify colors for each layer explicitly. .multicolor - uses the symbol's designed system colors.")
 
             CodeBlock(code: """
 // SF Symbol - scales with font
@@ -177,7 +177,7 @@ Image(systemName: "star.fill")
 
 // Symbol with rendering mode
 Image(systemName: "person.crop.circle.badge.checkmark")
-    .symbolRenderingMode(.palette)
+    .symbolRenderingMode(.app)
     .foregroundStyle(.blue, .green)
 
 // Hierarchical depth

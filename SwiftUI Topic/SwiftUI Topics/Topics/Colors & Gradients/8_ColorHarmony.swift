@@ -51,7 +51,7 @@ struct ColorHarmonyVisual: View {
     var body: some View {
         VisualCard {
             VStack(alignment: .leading, spacing: 16) {
-                Label("Color harmony", systemImage: "swatchpalette.fill")
+                Label("Color harmony", systemImage: "swatchapp.fill")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(Color.cgAmber)
 
@@ -222,8 +222,8 @@ struct ColorHarmonyVisual: View {
 struct ColorHarmonyExplanation: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
-            SectionHeader(text: "Color harmony & palettes")
-            Text("Good color palettes follow harmonic relationships on the color wheel. Complementary colors create contrast, analogous colors create cohesion, triadic creates vibrancy. Tints and shades of a single hue create a cohesive system.")
+            SectionHeader(text: "Color harmony & apps")
+            Text("Good color apps follow harmonic relationships on the color wheel. Complementary colors create contrast, analogous colors create cohesion, triadic creates vibrancy. Tints and shades of a single hue create a cohesive system.")
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
@@ -234,9 +234,9 @@ struct ColorHarmonyExplanation: View {
                 StepRow(number: 5, text: "WCAG AA requires 4.5:1 contrast ratio for normal text, 3:1 for large text.", color: .cgAmber)
             }
 
-            CalloutBox(style: .info, title: "Color in HSB is more intuitive", contentBody: "When building palettes programmatically, use HSB (hue, saturation, brightness) rather than RGB. It's easy to create tints (lower saturation), shades (lower brightness), or harmony colors (shift hue) by adjusting individual components.")
+            CalloutBox(style: .info, title: "Color in HSB is more intuitive", contentBody: "When building apps programmatically, use HSB (hue, saturation, brightness) rather than RGB. It's easy to create tints (lower saturation), shades (lower brightness), or harmony colors (shift hue) by adjusting individual components.")
 
-            CalloutBox(style: .success, title: "Build semantic color tokens", contentBody: "Define your palette as named tokens - brand.primary, brand.secondary, surface.background, text.primary. This makes dark mode, rebranding, and accessibility easy. Store them in the asset catalog with light/dark variants.")
+            CalloutBox(style: .success, title: "Build semantic color tokens", contentBody: "Define your app as named tokens - brand.primary, brand.secondary, surface.background, text.primary. This makes dark mode, rebranding, and accessibility easy. Store them in the asset catalog with light/dark variants.")
 
             CodeBlock(code: """
 // Generate tints and shades

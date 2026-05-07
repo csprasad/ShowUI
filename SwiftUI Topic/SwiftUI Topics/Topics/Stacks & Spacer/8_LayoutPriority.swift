@@ -23,7 +23,7 @@ struct LayoutPriorityVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Layout priority", systemImage: "scale.3d")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.ssPurple)
+                    .foregroundStyle(Color.appPurple)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -32,9 +32,9 @@ struct LayoutPriorityVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.ssPurple : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appPurple : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.ssPurpleLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appPurpleLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -44,7 +44,7 @@ struct LayoutPriorityVisual: View {
                 // Width control
                 HStack(spacing: 10) {
                     Image(systemName: "arrow.left.and.right").font(.system(size: 11)).foregroundStyle(.secondary)
-                    Slider(value: $containerWidth, in: 100...280, step: 4).tint(.ssPurple)
+                    Slider(value: $containerWidth, in: 100...280, step: 4).tint(.appPurple)
                     Text("\(Int(containerWidth))pt").font(.system(size: 12, design: .monospaced)).foregroundStyle(.secondary).frame(width: 40)
                 }
 
@@ -80,10 +80,10 @@ struct LayoutPriorityVisual: View {
             HStack(spacing: 8) {
                 Text("A long title needs space")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.ssPurple)
+                    .foregroundStyle(Color.appPurple)
                     .lineLimit(1)
                     .padding(.horizontal, 8).padding(.vertical, 5)
-                    .background(Color.ssPurpleLight).clipShape(RoundedRectangle(cornerRadius: 6))
+                    .background(Color.appPurpleLight).clipShape(RoundedRectangle(cornerRadius: 6))
 
                 Text("Badge label")
                     .font(.system(size: 12))
@@ -98,10 +98,10 @@ struct LayoutPriorityVisual: View {
             HStack(spacing: 8) {
                 Text("A long title needs space")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.ssPurple)
+                    .foregroundStyle(Color.appPurple)
                     .lineLimit(1)
                     .padding(.horizontal, 8).padding(.vertical, 5)
-                    .background(Color.ssPurpleLight).clipShape(RoundedRectangle(cornerRadius: 6))
+                    .background(Color.appPurpleLight).clipShape(RoundedRectangle(cornerRadius: 6))
                     .layoutPriority(1)    // ← gets space first
 
                 Text("Badge label")
@@ -119,11 +119,11 @@ struct LayoutPriorityVisual: View {
                     .font(.system(size: 16))
                     .foregroundStyle(.white)
                     .frame(width: 32, height: 32)
-                    .background(Color.ssPurple).clipShape(RoundedRectangle(cornerRadius: 8))
+                    .background(Color.appPurple).clipShape(RoundedRectangle(cornerRadius: 8))
 
                 Text("Title gets remaining space")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.ssPurple)
+                    .foregroundStyle(Color.appPurple)
                     .lineLimit(1)
                     .layoutPriority(1)
 
@@ -145,11 +145,11 @@ struct LayoutPriorityExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Default priority is 0 for all views. Equal priority means equal shrinking.", color: .ssPurple)
-                StepRow(number: 2, text: ".layoutPriority(1) on a view means: satisfy this view's space needs before views with lower priority.", color: .ssPurple)
-                StepRow(number: 3, text: "Priority doesn't set a fixed size - it sets relative importance when space is scarce.", color: .ssPurple)
-                StepRow(number: 4, text: "Fixed-size views (.frame(width:)) never shrink regardless of priority.", color: .ssPurple)
-                StepRow(number: 5, text: "Common pattern: give .layoutPriority(1) to the most important Text in a row so it's the last to truncate.", color: .ssPurple)
+                StepRow(number: 1, text: "Default priority is 0 for all views. Equal priority means equal shrinking.", color: .appPurple)
+                StepRow(number: 2, text: ".layoutPriority(1) on a view means: satisfy this view's space needs before views with lower priority.", color: .appPurple)
+                StepRow(number: 3, text: "Priority doesn't set a fixed size - it sets relative importance when space is scarce.", color: .appPurple)
+                StepRow(number: 4, text: "Fixed-size views (.frame(width:)) never shrink regardless of priority.", color: .appPurple)
+                StepRow(number: 5, text: "Common pattern: give .layoutPriority(1) to the most important Text in a row so it's the last to truncate.", color: .appPurple)
             }
 
             CalloutBox(style: .success, title: "The most common use case", contentBody: "A row with an icon, a title, and a badge. Give the title .layoutPriority(1) so when space is tight the badge truncates or disappears before the important title text gets cut off.")

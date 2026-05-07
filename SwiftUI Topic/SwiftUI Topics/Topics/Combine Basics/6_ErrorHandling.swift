@@ -33,7 +33,7 @@ struct CBErrorHandlingVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Error handling", systemImage: "exclamationmark.triangle.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 tabSelector(demos: demos, selected: $selectedDemo)
 
@@ -51,8 +51,8 @@ struct CBErrorHandlingVisual: View {
             // retry simulator
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 6) {
-                    Image(systemName: "arrow.clockwise").foregroundStyle(Color.paletteOrange)
-                    Text("retry(n) - resubscribe on failure, up to n times").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.paletteOrange)
+                    Image(systemName: "arrow.clockwise").foregroundStyle(Color.appOrange)
+                    Text("retry(n) - resubscribe on failure, up to n times").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.appOrange)
                 }
 
                 HStack(spacing: 10) {
@@ -86,7 +86,7 @@ struct CBErrorHandlingVisual: View {
                     .buttonStyle(PressableButtonStyle())
                 }
             }
-            .padding(8).background(Color.paletteOrangeLight.opacity(0.4)).clipShape(RoundedRectangle(cornerRadius: 8))
+            .padding(8).background(Color.appOrangeLight.opacity(0.4)).clipShape(RoundedRectangle(cornerRadius: 8))
 
             // catch
             VStack(alignment: .leading, spacing: 6) {
@@ -107,7 +107,7 @@ struct CBErrorHandlingVisual: View {
                     Text(catchResult).font(.system(size: 10)).foregroundStyle(Color.formGreen)
                         .padding(6).background(Color(hex: "#E1F5EE")).clipShape(RoundedRectangle(cornerRadius: 6))
                 }
-                PlainCodeBlock(fgColor: Color.paletteOrange, bgColor: Color.paletteOrangeLight, code: "publisher\n    .catch { error in\n        Just(\"fallback value\")  // swap for recovery publisher\n    }\n    .sink { value in ... }  // Failure type is now Never")
+                PlainCodeBlock(fgColor: Color.appOrange, bgColor: Color.appOrangeLight, code: "publisher\n    .catch { error in\n        Just(\"fallback value\")  // swap for recovery publisher\n    }\n    .sink { value in ... }  // Failure type is now Never")
             }
             .padding(8).background(Color(hex: "#EFF6FF").opacity(0.6)).clipShape(RoundedRectangle(cornerRadius: 8))
         }
@@ -124,7 +124,7 @@ struct CBErrorHandlingVisual: View {
                     .padding(5).background(Color(hex: "#0F766E").opacity(0.08)).clipShape(RoundedRectangle(cornerRadius: 5))
                 errorFlowRow("AppError.network(\"The Internet connection…\")", color: Color(hex: "#C2410C"), arrow: false)
             }.frame(maxWidth: .infinity, alignment: .leading)
-                .padding(8).background(Color.paletteOrangeLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                .padding(8).background(Color.appOrangeLight).clipShape(RoundedRectangle(cornerRadius: 8))
 
             VStack(spacing: 6) {
                 ForEach([
@@ -133,10 +133,10 @@ struct CBErrorHandlingVisual: View {
                     ("setFailureType(to:)", "Change Failure from Never to a typed error"),
                 ], id: \.0) { code, desc in
                     HStack(alignment: .top, spacing: 6) {
-                        Text(code).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.paletteOrange).frame(width: 140, alignment: .leading)
+                        Text(code).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.appOrange).frame(width: 140, alignment: .leading)
                         Text(desc).font(.system(size: 9)).foregroundStyle(.secondary)
                     }.frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(6).background(Color.paletteOrangeLight).clipShape(RoundedRectangle(cornerRadius: 6))
+                    .padding(6).background(Color.appOrangeLight).clipShape(RoundedRectangle(cornerRadius: 6))
                 }
             }
         }
@@ -144,7 +144,7 @@ struct CBErrorHandlingVisual: View {
 
     var replaceAssertView: some View {
         VStack(spacing: 8) {
-            operatorCard2("replaceError(with:)", color: .paletteOrange,
+            operatorCard2("replaceError(with:)", color: .appOrange,
                 desc: "Absorbs any error and substitutes a default value. Stream completes normally with the default.",
                 code: "apiPublisher\n    .replaceError(with: [])  // empty array on error\n    .assign(to: &$items)    // Failure is now Never")
 
@@ -167,7 +167,7 @@ struct CBErrorHandlingVisual: View {
             Text(code).font(.system(size: 8, design: .monospaced)).foregroundStyle(color)
                 .padding(6).background(color.opacity(0.08)).clipShape(RoundedRectangle(cornerRadius: 5))
         }.frame(maxWidth: .infinity, alignment: .leading)
-            .padding(8).background(Color.paletteOrangeLight).clipShape(RoundedRectangle(cornerRadius: 8))
+            .padding(8).background(Color.appOrangeLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 
     func errorFlowRow(_ text: String, color: Color, arrow: Bool) -> some View {
@@ -186,9 +186,9 @@ struct CBErrorHandlingVisual: View {
                 } label: {
                     Text(demos[i])
                         .font(.system(size: 11, weight: selected.wrappedValue == i ? .semibold : .regular))
-                        .foregroundStyle(selected.wrappedValue == i ? Color.paletteOrange : .secondary)
+                        .foregroundStyle(selected.wrappedValue == i ? Color.appOrange : .secondary)
                         .frame(maxWidth: .infinity).padding(.vertical, 7)
-                        .background(selected.wrappedValue == i ? Color.paletteOrangeLight : Color(.systemFill))
+                        .background(selected.wrappedValue == i ? Color.appOrangeLight : Color(.systemFill))
                         .clipShape(RoundedRectangle(cornerRadius: 8))
                 }
                 .buttonStyle(PressableButtonStyle())
@@ -207,12 +207,12 @@ struct CBErrorHandlingExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "catch { error in recoveryPublisher } - swap error stream for a fallback. Output type preserved, Failure becomes Never.", color: .paletteOrange)
-                StepRow(number: 2, text: "retry(3) - on failure, resubscribe up to 3 times. Useful for flaky network calls.", color: .paletteOrange)
-                StepRow(number: 3, text: "replaceError(with: defaultValue) - absorb error, emit default, complete. Failure type becomes Never.", color: .paletteOrange)
-                StepRow(number: 4, text: "mapError { AppError($0) } - convert error type. Required when chaining publishers with different Failure types.", color: .paletteOrange)
-                StepRow(number: 5, text: "assertNoFailure() - fatalError in DEBUG if an error occurs. Use to enforce invariants.", color: .paletteOrange)
-                StepRow(number: 6, text: "tryCatch - like catch but can itself throw, enabling conditional recovery logic.", color: .paletteOrange)
+                StepRow(number: 1, text: "catch { error in recoveryPublisher } - swap error stream for a fallback. Output type preserved, Failure becomes Never.", color: .appOrange)
+                StepRow(number: 2, text: "retry(3) - on failure, resubscribe up to 3 times. Useful for flaky network calls.", color: .appOrange)
+                StepRow(number: 3, text: "replaceError(with: defaultValue) - absorb error, emit default, complete. Failure type becomes Never.", color: .appOrange)
+                StepRow(number: 4, text: "mapError { AppError($0) } - convert error type. Required when chaining publishers with different Failure types.", color: .appOrange)
+                StepRow(number: 5, text: "assertNoFailure() - fatalError in DEBUG if an error occurs. Use to enforce invariants.", color: .appOrange)
+                StepRow(number: 6, text: "tryCatch - like catch but can itself throw, enabling conditional recovery logic.", color: .appOrange)
             }
 
             CalloutBox(style: .warning, title: "retry can cause duplicate side effects", contentBody: "retry(n) resubscribes to the entire upstream pipeline - including any side effects (network calls, UI updates). For network requests this means re-firing the request n times. Combine with a delay or exponential backoff: retry(3).delay(for: .seconds(2), scheduler: RunLoop.main).")

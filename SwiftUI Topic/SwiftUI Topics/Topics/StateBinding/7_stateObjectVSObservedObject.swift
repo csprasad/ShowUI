@@ -28,7 +28,7 @@ struct StateObjectVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Ownership vs reference", systemImage: "person.2.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.sbOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 // Visual showing ownership
                 VStack(spacing: 10) {
@@ -36,8 +36,8 @@ struct StateObjectVisual: View {
                     ownershipDemo(
                         label: "@State var model = MyModel()",
                         description: "Created once. Survives re-renders. This view is the source of truth.",
-                        color: Color.sbOrange,
-                        bgColor: Color.sbOrangeLight,
+                        color: Color.appOrange,
+                        bgColor: Color.appOrangeLight,
                         isOwner: true
                     )
                 }
@@ -102,7 +102,7 @@ struct OwnershipChildA: View {
         VStack(spacing: 6) {
             Text("\(counter.value)")
                 .font(.system(size: 28, weight: .bold, design: .rounded))
-                .foregroundStyle(Color.sbOrange)
+                .foregroundStyle(Color.appOrange)
                 .contentTransition(.numericText())
                 .animation(.spring(duration: 0.3), value: counter.value)
             Button {
@@ -111,7 +111,7 @@ struct OwnershipChildA: View {
                 Text("View A +1")
                     .font(.system(size: 12, weight: .semibold)).foregroundStyle(.white)
                     .frame(maxWidth: .infinity).padding(.vertical, 8)
-                    .background(Color.sbOrange).clipShape(RoundedRectangle(cornerRadius: 8))
+                    .background(Color.appOrange).clipShape(RoundedRectangle(cornerRadius: 8))
             }
             .buttonStyle(PressableButtonStyle())
         }
@@ -157,10 +157,10 @@ struct StateObjectExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Owner view: @State private var model = MyModel() - creates once, survives re-renders, is the source of truth.", color: .sbOrange)
-                StepRow(number: 2, text: "Reference view: var model: MyModel - passed in from outside, no @State needed.", color: .sbOrange)
-                StepRow(number: 3, text: "For the old ObservableObject pattern: @StateObject owns, @ObservedObject references.", color: .sbOrange)
-                StepRow(number: 4, text: "If you use @ObservedObject where you should use @StateObject, the model gets recreated every time the parent re-renders - a common and subtle bug.", color: .sbOrange)
+                StepRow(number: 1, text: "Owner view: @State private var model = MyModel() - creates once, survives re-renders, is the source of truth.", color: .appOrange)
+                StepRow(number: 2, text: "Reference view: var model: MyModel - passed in from outside, no @State needed.", color: .appOrange)
+                StepRow(number: 3, text: "For the old ObservableObject pattern: @StateObject owns, @ObservedObject references.", color: .appOrange)
+                StepRow(number: 4, text: "If you use @ObservedObject where you should use @StateObject, the model gets recreated every time the parent re-renders - a common and subtle bug.", color: .appOrange)
             }
 
             CalloutBox(style: .danger, title: "The @StateObject vs @ObservedObject bug", contentBody: "Using @ObservedObject var model = MyModel() means a new model is created every time the parent view renders. All state inside it resets. Always use @StateObject to own, @ObservedObject to reference (old API) - or @State to own with the new @Observable.")

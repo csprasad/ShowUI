@@ -20,14 +20,14 @@ struct EnvironmentVisual: View {
     @Environment(\.horizontalSizeClass) var sizeClass
 
     @State private var showChild = true
-    @State private var customTheme = AppTheme(accentColor: .sbOrange, isDense: false)
+    @State private var customTheme = AppTheme(accentColor: .appOrange, isDense: false)
 
     var body: some View {
         VisualCard {
             VStack(alignment: .leading, spacing: 16) {
                 Label("@Environment", systemImage: "leaf.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.sbOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 // System environment values
                 VStack(alignment: .leading, spacing: 8) {
@@ -48,7 +48,7 @@ struct EnvironmentVisual: View {
 
                     HStack(spacing: 10) {
                         Toggle("Dense layout", isOn: $customTheme.isDense)
-                            .font(.system(size: 13)).tint(.sbOrange)
+                            .font(.system(size: 13)).tint(.appOrange)
                     }
 
                     // Child reads from environment
@@ -68,7 +68,7 @@ struct EnvironmentVisual: View {
 
     func envRow(_ key: String, value: String, icon: String) -> some View {
         HStack(spacing: 8) {
-            Image(systemName: icon).font(.system(size: 13)).foregroundStyle(Color.sbOrange).frame(width: 20)
+            Image(systemName: icon).font(.system(size: 13)).foregroundStyle(Color.appOrange).frame(width: 20)
             Text(key).font(.system(size: 12, design: .monospaced)).foregroundStyle(.secondary)
             Spacer()
             Text(value).font(.system(size: 12, weight: .semibold, design: .monospaced)).foregroundStyle(.primary)
@@ -115,10 +115,10 @@ struct EnvironmentExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "@Environment(\\.colorScheme) reads the current appearance. Many system values are available this way.", color: .sbOrange)
-                StepRow(number: 2, text: "@Environment(MyType.self) reads a custom @Observable object injected by an ancestor.", color: .sbOrange)
-                StepRow(number: 3, text: ".environment(myObject) on a parent injects it into the entire subtree - all descendants can read it.", color: .sbOrange)
-                StepRow(number: 4, text: "@Environment(\\.dismiss) and @Environment(\\.openURL) are SwiftUI actions passed the same way.", color: .sbOrange)
+                StepRow(number: 1, text: "@Environment(\\.colorScheme) reads the current appearance. Many system values are available this way.", color: .appOrange)
+                StepRow(number: 2, text: "@Environment(MyType.self) reads a custom @Observable object injected by an ancestor.", color: .appOrange)
+                StepRow(number: 3, text: ".environment(myObject) on a parent injects it into the entire subtree - all descendants can read it.", color: .appOrange)
+                StepRow(number: 4, text: "@Environment(\\.dismiss) and @Environment(\\.openURL) are SwiftUI actions passed the same way.", color: .appOrange)
             }
 
             CalloutBox(style: .success, title: "Great for app-wide values", contentBody: "Theme, user session, feature flags, localization - things many views need but that don't belong in every view's init parameters. Inject once at the root, read anywhere.")

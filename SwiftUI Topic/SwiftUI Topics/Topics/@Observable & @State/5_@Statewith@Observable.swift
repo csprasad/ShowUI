@@ -40,10 +40,10 @@ class AppSettings {
 
     var color: Color {
         switch accentColor {
-        case "green":  return .paletteForestGreen
+        case "green":  return .appForestGreen
         case "blue":   return .navBlue
         case "orange": return .scrollOrange
-        default:       return .paletteForestGreen
+        default:       return .appForestGreen
         }
     }
 }
@@ -69,7 +69,7 @@ struct StateWithObservableVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("@State with @Observable", systemImage: "square.and.pencil.circle.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteForestGreen)
+                    .foregroundStyle(Color.appForestGreen)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -78,9 +78,9 @@ struct StateWithObservableVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteForestGreen : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appForestGreen : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteGreenLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appForestGreenLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -93,17 +93,17 @@ struct StateWithObservableVisual: View {
                     VStack(spacing: 12) {
                         ZStack {
                             Circle()
-                                .stroke(Color.paletteForestGreen.opacity(0.15), lineWidth: 10)
+                                .stroke(Color.appForestGreen.opacity(0.15), lineWidth: 10)
                                 .frame(width: 100, height: 100)
                             Circle()
                                 .trim(from: 0, to: min(CGFloat(timer.count) / 60.0, 1))
-                                .stroke(Color.paletteForestGreen, style: StrokeStyle(lineWidth: 10, lineCap: .round))
+                                .stroke(Color.appForestGreen, style: StrokeStyle(lineWidth: 10, lineCap: .round))
                                 .rotationEffect(.degrees(-90))
                                 .frame(width: 100, height: 100)
                                 .animation(.spring(duration: 0.3), value: timer.count)
                             Text("\(timer.count)")
                                 .font(.system(size: 28, weight: .bold, design: .monospaced))
-                                .foregroundStyle(Color.paletteForestGreen)
+                                .foregroundStyle(Color.appForestGreen)
                                 .contentTransition(.numericText())
                                 .animation(.spring(duration: 0.2), value: timer.count)
                         }
@@ -113,7 +113,7 @@ struct StateWithObservableVisual: View {
                             Button(timer.isRunning ? "Stop" : "Start") {
                                 timer.isRunning ? timer.stop() : timer.start()
                             }
-                            .smallObsButton(color: timer.isRunning ? Color.animCoral : Color.paletteForestGreen)
+                            .smallObsButton(color: timer.isRunning ? Color.animCoral : Color.appForestGreen)
                             Button("Reset") { timer.reset() }
                                 .smallObsButton(color: .secondary)
                         }
@@ -124,17 +124,17 @@ struct StateWithObservableVisual: View {
                 case 1:
                     // Lifetime diagram
                     VStack(spacing: 8) {
-                        lifetimeRow("View appears", desc: "@State creates TimerModel()", icon: "play.circle.fill", color: .paletteForestGreen)
-                        lifetimeRow("View re-renders", desc: "@State kept alive - model unchanged", icon: "arrow.clockwise.circle.fill", color: .paletteGreen)
+                        lifetimeRow("View appears", desc: "@State creates TimerModel()", icon: "play.circle.fill", color: .appForestGreen)
+                        lifetimeRow("View re-renders", desc: "@State kept alive - model unchanged", icon: "arrow.clockwise.circle.fill", color: .appForestGreen)
                         lifetimeRow("View disappears", desc: "@State deallocated - TimerModel deinit called", icon: "stop.circle.fill", color: .animCoral)
                         lifetimeRow("View reappears", desc: "NEW TimerModel() created from scratch", icon: "arrow.counterclockwise.circle.fill", color: .animAmber)
 
                         HStack(alignment: .top, spacing: 6) {
-                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.paletteForestGreen)
+                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.appForestGreen)
                             Text("@State keeps the model alive across re-renders. When the view leaves the hierarchy, @State is deallocated and the model's deinit runs.")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
-                        .padding(8).background(Color.paletteGreenLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appForestGreenLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     }
 
                 default:
@@ -167,13 +167,13 @@ struct StateWithObservableVisual: View {
 
     func compCell(title: String, code: String, pros: [String], cons: [String]) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.paletteForestGreen)
-            Text(code).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.paletteForestGreen)
-                .padding(5).background(Color.paletteGreenLight).clipShape(RoundedRectangle(cornerRadius: 5))
+            Text(title).font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.appForestGreen)
+            Text(code).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.appForestGreen)
+                .padding(5).background(Color.appForestGreenLight).clipShape(RoundedRectangle(cornerRadius: 5))
             HStack(alignment: .top, spacing: 12) {
                 VStack(alignment: .leading, spacing: 2) {
                     ForEach(pros, id: \.self) { p in
-                        HStack(spacing: 3) { Text("✓").foregroundStyle(Color.paletteForestGreen); Text(p).font(.system(size: 9)).foregroundStyle(.secondary) }
+                        HStack(spacing: 3) { Text("✓").foregroundStyle(Color.appForestGreen); Text(p).font(.system(size: 9)).foregroundStyle(.secondary) }
                     }
                 }
                 VStack(alignment: .leading, spacing: 2) {
@@ -183,12 +183,12 @@ struct StateWithObservableVisual: View {
                 }
             }
         }.frame(maxWidth: .infinity, alignment: .leading)
-            .padding(8).background(Color.paletteGreenLight).clipShape(RoundedRectangle(cornerRadius: 8))
+            .padding(8).background(Color.appForestGreenLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 
     func codeChip(_ code: String) -> some View {
-        Text(code).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.paletteForestGreen)
-            .padding(8).background(Color.paletteGreenLight).clipShape(RoundedRectangle(cornerRadius: 8))
+        Text(code).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.appForestGreen)
+            .padding(8).background(Color.appForestGreenLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }
 
@@ -209,11 +209,11 @@ struct StateWithObservableExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "@State private var model = MyModel() - creates the model once when the view appears.", color: .paletteForestGreen)
-                StepRow(number: 2, text: "The model persists across re-renders - @State storage survives body re-evaluation.", color: .paletteForestGreen)
-                StepRow(number: 3, text: "When the view leaves the hierarchy, @State is deallocated and the model's deinit runs.", color: .paletteForestGreen)
-                StepRow(number: 4, text: "To share the model: pass it as a parameter (let model: MyModel) or via environment.", color: .paletteForestGreen)
-                StepRow(number: 5, text: "To access elsewhere: .environment(model) injects it into the view hierarchy.", color: .paletteForestGreen)
+                StepRow(number: 1, text: "@State private var model = MyModel() - creates the model once when the view appears.", color: .appForestGreen)
+                StepRow(number: 2, text: "The model persists across re-renders - @State storage survives body re-evaluation.", color: .appForestGreen)
+                StepRow(number: 3, text: "When the view leaves the hierarchy, @State is deallocated and the model's deinit runs.", color: .appForestGreen)
+                StepRow(number: 4, text: "To share the model: pass it as a parameter (let model: MyModel) or via environment.", color: .appForestGreen)
+                StepRow(number: 5, text: "To access elsewhere: .environment(model) injects it into the view hierarchy.", color: .appForestGreen)
             }
 
             CalloutBox(style: .warning, title: "Don't use @State in the wrong place", contentBody: "@State inside a ForEach row is recreated when the row's identity changes. For models that should outlive a specific row, keep them in the parent view or a higher-level store.")

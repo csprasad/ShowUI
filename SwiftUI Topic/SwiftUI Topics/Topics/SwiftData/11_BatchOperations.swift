@@ -24,7 +24,7 @@ struct BatchOpsVisual: View {
     struct LogEntry: Identifiable {
         let id = UUID(); let text: String; let kind: Kind
         enum Kind { case info, success, warning, timing }
-        var color: Color { switch kind { case .info: .secondary; case .success: .formGreen; case .warning: .animAmber; case .timing: .sdPurple } }
+        var color: Color { switch kind { case .info: .secondary; case .success: .formGreen; case .warning: .animAmber; case .timing: .appPurple } }
         var icon: String { switch kind { case .info: "info.circle"; case .success: "checkmark.circle.fill"; case .warning: "exclamationmark.triangle.fill"; case .timing: "clock.fill" } }
     }
 
@@ -35,7 +35,7 @@ struct BatchOpsVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Batch operations", systemImage: "tray.full.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.sdPurple)
+                    .foregroundStyle(Color.appPurple)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -44,9 +44,9 @@ struct BatchOpsVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.sdPurple : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appPurple : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.sdPurpleLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appPurpleLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -80,7 +80,7 @@ struct BatchOpsVisual: View {
                         HStack(spacing: 8) {
                             Text("Batch size:").font(.system(size: 12)).foregroundStyle(.secondary).frame(width: 72)
                             Stepper(value: $batchSize, in: 50...1000, step: 50) {
-                                Text("\(batchSize)").font(.system(size: 14, weight: .bold, design: .monospaced)).foregroundStyle(Color.sdPurple)
+                                Text("\(batchSize)").font(.system(size: 14, weight: .bold, design: .monospaced)).foregroundStyle(Color.appPurple)
                                     .contentTransition(.numericText()).animation(.spring(duration: 0.2), value: batchSize)
                             }
                         }
@@ -92,12 +92,12 @@ struct BatchOpsVisual: View {
                         }
                         .font(.system(size: 12, weight: .semibold)).foregroundStyle(.white)
                         .frame(maxWidth: .infinity).padding(.vertical, 10)
-                        .background(isRunning ? Color(.systemGray4) : Color.sdPurple)
+                        .background(isRunning ? Color(.systemGray4) : Color.appPurple)
                         .clipShape(RoundedRectangle(cornerRadius: 10))
                         .buttonStyle(PressableButtonStyle()).disabled(isRunning)
 
                         if isRunning {
-                            ProgressView(value: progress).tint(.sdPurple)
+                            ProgressView(value: progress).tint(.appPurple)
                                 .animation(.easeInOut(duration: 0.15), value: progress)
                         }
                     }
@@ -133,11 +133,11 @@ try container.viewContext.execute(batchDelete)
 """)
 
                         HStack(spacing: 6) {
-                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.sdPurple)
+                            Image(systemName: "info.circle.fill").font(.system(size: 12)).foregroundStyle(Color.appPurple)
                             Text("context.delete(model:where:) is SwiftData's efficient bulk delete - compiles to a single SQL DELETE WHERE statement.")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
-                        .padding(8).background(Color.sdPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     }
                 }
             }
@@ -163,7 +163,7 @@ try container.viewContext.execute(batchDelete)
     func batchCompare(title: String, code: String, timeLabel: String, timeColor: Color, barFill: Double) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             Text(title).font(.system(size: 10, weight: .semibold))
-            Text(code).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.sdPurple)
+            Text(code).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.appPurple)
                 .padding(5).clipShape(RoundedRectangle(cornerRadius: 5))
             HStack(spacing: 8) {
                 GeometryReader { g in
@@ -175,7 +175,7 @@ try container.viewContext.execute(batchDelete)
                 Text(timeLabel).font(.system(size: 10, weight: .semibold, design: .monospaced)).foregroundStyle(timeColor).frame(width: 40)
             }
         }
-        .padding(8).background(Color.sdPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
+        .padding(8).background(Color.appPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 
     func runChunkSimulation() {
@@ -205,8 +205,8 @@ try container.viewContext.execute(batchDelete)
     }
 
     func codeBlock(_ text: String) -> some View {
-        Text(text).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.sdPurple).frame(maxWidth: .infinity, alignment: .leading)
-            .padding(16).background(Color.sdPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
+        Text(text).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.appPurple).frame(maxWidth: .infinity, alignment: .leading)
+            .padding(16).background(Color.appPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }
 
@@ -218,11 +218,11 @@ struct BatchOpsExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Chunk inserts: save every 500–1000 items - keeps memory pressure low and context responsive.", color: .sdPurple)
-                StepRow(number: 2, text: "context.delete(model: T.self, where: predicate) - bulk delete in one SQL statement.", color: .sdPurple)
-                StepRow(number: 3, text: "NSBatchInsertRequest - bypasses the object graph entirely. Fastest for read-only imports.", color: .sdPurple)
-                StepRow(number: 4, text: "Always process bulk operations on a background @ModelActor - never block the main thread.", color: .sdPurple)
-                StepRow(number: 5, text: "After NSBatch operations, call context.refreshAllObjects() on the main context to sync.", color: .sdPurple)
+                StepRow(number: 1, text: "Chunk inserts: save every 500–1000 items - keeps memory pressure low and context responsive.", color: .appPurple)
+                StepRow(number: 2, text: "context.delete(model: T.self, where: predicate) - bulk delete in one SQL statement.", color: .appPurple)
+                StepRow(number: 3, text: "NSBatchInsertRequest - bypasses the object graph entirely. Fastest for read-only imports.", color: .appPurple)
+                StepRow(number: 4, text: "Always process bulk operations on a background @ModelActor - never block the main thread.", color: .appPurple)
+                StepRow(number: 5, text: "After NSBatch operations, call context.refreshAllObjects() on the main context to sync.", color: .appPurple)
             }
 
             CalloutBox(style: .warning, title: "NSBatch operations bypass observers", contentBody: "NSBatchInsertRequest and NSBatchDeleteRequest skip the in-memory object graph entirely. @Query and other observers are NOT notified automatically. After a batch operation, call context.refreshAllObjects() on the main context, or merge changes manually.")

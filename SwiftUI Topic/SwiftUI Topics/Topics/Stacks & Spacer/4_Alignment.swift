@@ -21,7 +21,7 @@ struct AlignmentGuideVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Alignment", systemImage: "align.horizontal.center.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.ssPurple)
+                    .foregroundStyle(Color.appPurple)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -30,9 +30,9 @@ struct AlignmentGuideVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.ssPurple : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appPurple : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.ssPurpleLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appPurpleLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -69,17 +69,17 @@ struct AlignmentGuideVisual: View {
                          ("center", HorizontalAlignment.center),
                          ("trailing", HorizontalAlignment.trailing)], id: \.0) { name, align in
                     VStack(spacing: 4) {
-                        Text(".\(name)").font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.ssPurple)
+                        Text(".\(name)").font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.appPurple)
                         VStack(alignment: align, spacing: 4) {
                             ForEach([60, 100, 80], id: \.self) { w in
                                 RoundedRectangle(cornerRadius: 4)
-                                    .fill(Color.ssPurple.opacity(0.6))
+                                    .fill(Color.appPurple.opacity(0.6))
                                     .frame(width: CGFloat(w) * 0.8, height: 14)
                             }
                         }
                         .frame(width: 85)
                         .padding(6)
-                        .background(Color.ssPurpleLight)
+                        .background(Color.appPurpleLight)
                         .clipShape(RoundedRectangle(cornerRadius: 6))
                     }
                 }
@@ -92,10 +92,10 @@ struct AlignmentGuideVisual: View {
                     .font(.system(size: 10)).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 HStack(alignment: .customMidpoint, spacing: 20) {
                     VStack(spacing: 4) {
-                        RoundedRectangle(cornerRadius: 4).fill(Color.ssPurple.opacity(0.3)).frame(width: 60, height: 20)
-                        RoundedRectangle(cornerRadius: 4).fill(Color.ssPurple).frame(width: 60, height: 20)
+                        RoundedRectangle(cornerRadius: 4).fill(Color.appPurple.opacity(0.3)).frame(width: 60, height: 20)
+                        RoundedRectangle(cornerRadius: 4).fill(Color.appPurple).frame(width: 60, height: 20)
                             .alignmentGuide(.customMidpoint) { d in d[VerticalAlignment.center] }
-                        RoundedRectangle(cornerRadius: 4).fill(Color.ssPurple.opacity(0.3)).frame(width: 60, height: 20)
+                        RoundedRectangle(cornerRadius: 4).fill(Color.appPurple.opacity(0.3)).frame(width: 60, height: 20)
                     }
                     VStack(spacing: 4) {
                         RoundedRectangle(cornerRadius: 4).fill(Color(hex: "#9B67F5").opacity(0.3)).frame(width: 80, height: 30)
@@ -109,8 +109,8 @@ struct AlignmentGuideVisual: View {
         default:
             // ZStack alignment grid
             ZStack(alignment: .topTrailing) {
-                RoundedRectangle(cornerRadius: 10).fill(Color.ssPurpleLight).frame(width: 160, height: 100)
-                Text("ZStack\ncontent").font(.system(size: 11)).foregroundStyle(Color.ssPurple).multilineTextAlignment(.center)
+                RoundedRectangle(cornerRadius: 10).fill(Color.appPurpleLight).frame(width: 160, height: 100)
+                Text("ZStack\ncontent").font(.system(size: 11)).foregroundStyle(Color.appPurple).multilineTextAlignment(.center)
                 // Badge using alignment
                 Circle().fill(Color.animCoral).frame(width: 24, height: 24)
                     .overlay(Text("3").font(.system(size: 10, weight: .bold)).foregroundStyle(.white))
@@ -135,10 +135,10 @@ struct AlignmentGuideExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "VStack(alignment: .leading) aligns all children to the left edge of the widest child.", color: .ssPurple)
-                StepRow(number: 2, text: "HStack(alignment: .top) aligns all children to the tallest child's top edge.", color: .ssPurple)
-                StepRow(number: 3, text: ".alignmentGuide(.leading) { d in d[.trailing] } - makes this view's leading edge align where its trailing edge would normally be.", color: .ssPurple)
-                StepRow(number: 4, text: "Custom alignment guides: define a new AlignmentID and use it to align across nested stacks.", color: .ssPurple)
+                StepRow(number: 1, text: "VStack(alignment: .leading) aligns all children to the left edge of the widest child.", color: .appPurple)
+                StepRow(number: 2, text: "HStack(alignment: .top) aligns all children to the tallest child's top edge.", color: .appPurple)
+                StepRow(number: 3, text: ".alignmentGuide(.leading) { d in d[.trailing] } - makes this view's leading edge align where its trailing edge would normally be.", color: .appPurple)
+                StepRow(number: 4, text: "Custom alignment guides: define a new AlignmentID and use it to align across nested stacks.", color: .appPurple)
             }
 
             CalloutBox(style: .info, title: "alignmentGuide for creative layouts", contentBody: ".alignmentGuide lets you shift where a view 'thinks' its alignment edge is, without changing its visual position in isolation. This is how you create overlapping or offset layouts.")

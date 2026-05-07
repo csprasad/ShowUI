@@ -27,7 +27,7 @@ struct CBTimerNotifVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Timer & notifications", systemImage: "timer")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 tabSelector(demos: demos, selected: $selectedDemo)
 
@@ -44,17 +44,17 @@ struct CBTimerNotifVisual: View {
         VStack(spacing: 8) {
             HStack(spacing: 8) {
                 Text("Interval:").font(.system(size: 12)).foregroundStyle(.secondary)
-                Slider(value: $interval, in: 0.25...3, step: 0.25).tint(.paletteOrange)
+                Slider(value: $interval, in: 0.25...3, step: 0.25).tint(.appOrange)
                     .onChange(of: interval) { _, _ in
                         if timerRunning { stopTimer(); startTimer() }
                     }
-                Text("\(interval, specifier: "%.2f")s").font(.system(size: 11, design: .monospaced)).foregroundStyle(Color.paletteOrange).frame(width: 44)
+                Text("\(interval, specifier: "%.2f")s").font(.system(size: 11, design: .monospaced)).foregroundStyle(Color.appOrange).frame(width: 44)
             }
 
             HStack(spacing: 16) {
                 Text("\(timerCount)")
                     .font(.system(size: 40, weight: .bold, design: .monospaced))
-                    .foregroundStyle(timerRunning ? .paletteOrange : Color(.systemGray3))
+                    .foregroundStyle(timerRunning ? .appOrange : Color(.systemGray3))
                     .frame(width: 72)
                     .contentTransition(.numericText()).animation(.spring(duration: 0.2), value: timerCount)
 
@@ -64,28 +64,28 @@ struct CBTimerNotifVisual: View {
                     }
                     .font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
                     .frame(maxWidth: .infinity).padding(.vertical, 10)
-                    .background(timerRunning ? Color.animCoral : Color.paletteOrange)
+                    .background(timerRunning ? Color.animCoral : Color.appOrange)
                     .clipShape(RoundedRectangle(cornerRadius: 10))
                     .buttonStyle(PressableButtonStyle())
 
                     Button("Reset") {
                         stopTimer(); withAnimation { timerCount = 0 }
                     }
-                    .font(.system(size: 11)).foregroundStyle(Color.paletteOrange)
+                    .font(.system(size: 11)).foregroundStyle(Color.appOrange)
                     .frame(maxWidth: .infinity).padding(.vertical, 7)
-                    .background(Color.paletteOrangeLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                    .background(Color.appOrangeLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     .buttonStyle(PressableButtonStyle())
                 }
             }
             .padding(10).background(Color(.systemFill)).clipShape(RoundedRectangle(cornerRadius: 10))
 
-            PlainCodeBlock(fgColor: Color.paletteOrange, bgColor: Color.paletteOrangeLight, code: "// Timer.publish - fires on interval\nlet timer = Timer.publish(\n    every: 1.0, on: .main, in: .common\n).autoconnect()\n\n// In view:\nText(\"\\(count)\")\n    .onReceive(timer) { _ in count += 1 }\n\n// Store and cancel later:\ntimer.sink { _ in count += 1 }\n    .store(in: &cancellables)")
+            PlainCodeBlock(fgColor: Color.appOrange, bgColor: Color.appOrangeLight, code: "// Timer.publish - fires on interval\nlet timer = Timer.publish(\n    every: 1.0, on: .main, in: .common\n).autoconnect()\n\n// In view:\nText(\"\\(count)\")\n    .onReceive(timer) { _ in count += 1 }\n\n// Store and cancel later:\ntimer.sink { _ in count += 1 }\n    .store(in: &cancellables)")
         }
     }
 
     var notificationView: some View {
         VStack(spacing: 8) {
-            PlainCodeBlock(fgColor: Color.paletteOrange, bgColor: Color.paletteOrangeLight, code: """
+            PlainCodeBlock(fgColor: Color.appOrange, bgColor: Color.appOrangeLight, code: """
 // NotificationCenter publisher
 NotificationCenter.default
     .publisher(for: UIApplication.didBecomeActiveNotification)
@@ -121,7 +121,7 @@ NotificationCenter.default.post(name: .userDidLogout, object: nil)
 
     var keyboardLifecycleView: some View {
         VStack(spacing: 8) {
-            PlainCodeBlock(fgColor: Color.paletteOrange, bgColor: Color.paletteOrangeLight, code: """
+            PlainCodeBlock(fgColor: Color.appOrange, bgColor: Color.appOrangeLight, code: """
 // Keyboard height publisher
 let keyboardPublisher = NotificationCenter.default
     .publisher(for: UIResponder.keyboardWillShowNotification)
@@ -165,7 +165,7 @@ NotificationCenter.default
 
     func notifRow(_ name: String, _ desc: String) -> some View {
         HStack(spacing: 8) {
-            Text(name).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.paletteOrange).frame(width: 160, alignment: .leading)
+            Text(name).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.appOrange).frame(width: 160, alignment: .leading)
             Text(desc).font(.system(size: 10)).foregroundStyle(.secondary)
         }.frame(maxWidth: .infinity, alignment: .leading)
         .padding(6).background(Color(.systemFill)).clipShape(RoundedRectangle(cornerRadius: 6))
@@ -179,9 +179,9 @@ NotificationCenter.default
                 } label: {
                     Text(demos[i])
                         .font(.system(size: 11, weight: selected.wrappedValue == i ? .semibold : .regular))
-                        .foregroundStyle(selected.wrappedValue == i ? Color.paletteOrange : .secondary)
+                        .foregroundStyle(selected.wrappedValue == i ? Color.appOrange : .secondary)
                         .frame(maxWidth: .infinity).padding(.vertical, 7)
-                        .background(selected.wrappedValue == i ? Color.paletteOrangeLight : Color(.systemFill))
+                        .background(selected.wrappedValue == i ? Color.appOrangeLight : Color(.systemFill))
                         .clipShape(RoundedRectangle(cornerRadius: 8))
                 }
                 .buttonStyle(PressableButtonStyle())
@@ -198,11 +198,11 @@ struct CBTimerNotifExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Timer.publish(every:on:in:).autoconnect() - fires on every interval. autoconnect() skips manual .connect().", color: .paletteOrange)
-                StepRow(number: 2, text: "NotificationCenter.default.publisher(for: notifName) - publisher for any Foundation notification.", color: .paletteOrange)
-                StepRow(number: 3, text: ".compactMap - extract typed values from notification.userInfo dictionaries.", color: .paletteOrange)
-                StepRow(number: 4, text: ".onReceive(timer) { _ in } - view modifier version. Auto-cancels when view disappears.", color: .paletteOrange)
-                StepRow(number: 5, text: "Keyboard height: observe keyboardWillShow + keyboardWillHide, merge, compactMap height.", color: .paletteOrange)
+                StepRow(number: 1, text: "Timer.publish(every:on:in:).autoconnect() - fires on every interval. autoconnect() skips manual .connect().", color: .appOrange)
+                StepRow(number: 2, text: "NotificationCenter.default.publisher(for: notifName) - publisher for any Foundation notification.", color: .appOrange)
+                StepRow(number: 3, text: ".compactMap - extract typed values from notification.userInfo dictionaries.", color: .appOrange)
+                StepRow(number: 4, text: ".onReceive(timer) { _ in } - view modifier version. Auto-cancels when view disappears.", color: .appOrange)
+                StepRow(number: 5, text: "Keyboard height: observe keyboardWillShow + keyboardWillHide, merge, compactMap height.", color: .appOrange)
             }
 
             CodeBlock(code: """

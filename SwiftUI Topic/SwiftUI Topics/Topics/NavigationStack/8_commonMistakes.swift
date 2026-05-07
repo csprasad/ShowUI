@@ -57,7 +57,7 @@ struct NavMistakesVisual: View {
             VStack(alignment: .leading, spacing: 14) {
                 Label("Common mistakes", systemImage: "exclamationmark.triangle.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.sbOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 VStack(spacing: 6) {
                     ForEach(mistakes.indices, id: \.self) { i in
@@ -118,11 +118,11 @@ struct NavMistakesExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
  
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "NavigationView is deprecated - replace with NavigationStack immediately. It fixes many latent bugs.", color: .sbOrange)
-                StepRow(number: 2, text: "Eager destination creation - always use value-based NavigationLink + navigationDestination for any list with more than a few items.", color: .sbOrange)
-                StepRow(number: 3, text: "Modifiers on wrong view - navigationTitle, toolbar, sheet, alert all go INSIDE NavigationStack on the content, never on NavigationStack itself.", color: .sbOrange)
-                StepRow(number: 4, text: "Nested NavigationStacks - only one NavigationStack per navigation hierarchy. Sheets can have their own, but don't put a stack inside a stack.", color: .sbOrange)
-                StepRow(number: 5, text: "Path in wrong scope - NavigationPath for deep linking must live high enough in the tree that notification and URL handlers can reach it.", color: .sbOrange)
+                StepRow(number: 1, text: "NavigationView is deprecated - replace with NavigationStack immediately. It fixes many latent bugs.", color: .appOrange)
+                StepRow(number: 2, text: "Eager destination creation - always use value-based NavigationLink + navigationDestination for any list with more than a few items.", color: .appOrange)
+                StepRow(number: 3, text: "Modifiers on wrong view - navigationTitle, toolbar, sheet, alert all go INSIDE NavigationStack on the content, never on NavigationStack itself.", color: .appOrange)
+                StepRow(number: 4, text: "Nested NavigationStacks - only one NavigationStack per navigation hierarchy. Sheets can have their own, but don't put a stack inside a stack.", color: .appOrange)
+                StepRow(number: 5, text: "Path in wrong scope - NavigationPath for deep linking must live high enough in the tree that notification and URL handlers can reach it.", color: .appOrange)
             }
  
             CalloutBox(style: .danger, title: "The deprecated NavigationLink(destination:) in a List", contentBody: "In a List of 1,000 items, NavigationLink(destination: DetailView(item: item)) constructs 1,000 DetailView instances before any navigation happens. This is a major performance issue. Always use value-based links in lists.")

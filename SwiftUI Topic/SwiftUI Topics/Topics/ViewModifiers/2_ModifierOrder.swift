@@ -21,7 +21,7 @@ struct ModifierOrderVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Modifier order", systemImage: "list.number")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.vmGreen)
+                    .foregroundStyle(Color.appDeepGreen)
 
                 // Comparison selector
                 VStack(spacing: 6) {
@@ -33,9 +33,9 @@ struct ModifierOrderVisual: View {
                             } label: {
                                 Text(comparisons[i])
                                     .font(.system(size: 10, weight: selectedComparison == i ? .semibold : .regular, design: .monospaced))
-                                    .foregroundStyle(selectedComparison == i ? Color.vmGreen : .secondary)
+                                    .foregroundStyle(selectedComparison == i ? Color.appDeepGreen : .secondary)
                                     .frame(maxWidth: .infinity).padding(.vertical, 8)
-                                    .background(selectedComparison == i ? Color.vmGreenLight : Color(.systemFill))
+                                    .background(selectedComparison == i ? Color.appForestGreenLight : Color(.systemFill))
                                     .clipShape(RoundedRectangle(cornerRadius: 8))
                                     .multilineTextAlignment(.center)
                             }
@@ -76,35 +76,35 @@ struct ModifierOrderVisual: View {
                     Text("Label")
                         .font(.system(size: 13, weight: .semibold))
                         .padding(14)
-                        .background(Color.vmGreenLight)
+                        .background(Color.appForestGreenLight)
                 case (0, false): // background → padding
                     Text("Label")
                         .font(.system(size: 13, weight: .semibold))
-                        .background(Color.vmGreenLight)
+                        .background(Color.appForestGreenLight)
                         .padding(14)
                 case (1, true):  // clip → shadow
                     RoundedRectangle(cornerRadius: 16)
-                        .fill(Color.vmGreenLight)
+                        .fill(Color.appForestGreenLight)
                         .frame(width: 80, height: 50)
                         .clipShape(RoundedRectangle(cornerRadius: 16))
-                        .shadow(color: Color.vmGreen.opacity(0.3), radius: 8, y: 4)
+                        .shadow(color: Color.appDeepGreen.opacity(0.3), radius: 8, y: 4)
                 case (1, false): // shadow → clip
                     RoundedRectangle(cornerRadius: 16)
-                        .fill(Color.vmGreenLight)
+                        .fill(Color.appForestGreenLight)
                         .frame(width: 80, height: 50)
-                        .shadow(color: Color.vmGreen.opacity(0.3), radius: 8, y: 4)
+                        .shadow(color: Color.appDeepGreen.opacity(0.3), radius: 8, y: 4)
                         .clipShape(RoundedRectangle(cornerRadius: 16))
                 case (2, true):  // clip → shadow (circle)
                     Circle()
-                        .fill(LinearGradient(colors: [Color.vmGreen, Color(hex: "#4ADE80")], startPoint: .topLeading, endPoint: .bottomTrailing))
+                        .fill(LinearGradient(colors: [Color.appDeepGreen, Color(hex: "#4ADE80")], startPoint: .topLeading, endPoint: .bottomTrailing))
                         .frame(width: 60, height: 60)
                         .clipShape(Circle())
-                        .shadow(color: Color.vmGreen.opacity(0.4), radius: 8, y: 4)
+                        .shadow(color: Color.appDeepGreen.opacity(0.4), radius: 8, y: 4)
                 case (2, false): // shadow → clip (circle)
                     Circle()
-                        .fill(LinearGradient(colors: [Color.vmGreen, Color(hex: "#4ADE80")], startPoint: .topLeading, endPoint: .bottomTrailing))
+                        .fill(LinearGradient(colors: [Color.appDeepGreen, Color(hex: "#4ADE80")], startPoint: .topLeading, endPoint: .bottomTrailing))
                         .frame(width: 60, height: 60)
-                        .shadow(color: Color.vmGreen.opacity(0.4), radius: 8, y: 4)
+                        .shadow(color: Color.appDeepGreen.opacity(0.4), radius: 8, y: 4)
                         .clipShape(Circle())
                 default:         // border cases
                     Text("Same").font(.system(size: 12)).foregroundStyle(.secondary)
@@ -146,9 +146,9 @@ struct ModifierOrderVisual: View {
     func codeLine(_ text: String) -> some View {
         Text(text)
             .font(.system(size: 8, design: .monospaced))
-            .foregroundStyle(Color.vmGreen)
+            .foregroundStyle(Color.appDeepGreen)
             .padding(.horizontal, 6).padding(.vertical, 2)
-            .background(Color.vmGreenLight)
+            .background(Color.appForestGreenLight)
             .clipShape(RoundedRectangle(cornerRadius: 4))
     }
 }
@@ -161,11 +161,11 @@ struct ModifierOrderExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: ".padding().background() - padding is inside the background. The colored area includes the padding space.", color: .vmGreen)
-                StepRow(number: 2, text: ".background().padding() - background only covers the text. The padding is outside the colored area.", color: .vmGreen)
-                StepRow(number: 3, text: ".clipShape().shadow() - shadow is applied to the clipped result. Shadow is visible.", color: .vmGreen)
-                StepRow(number: 4, text: ".shadow().clipShape() - shadow is drawn first, then clipped off. Shadow disappears.", color: .vmGreen)
-                StepRow(number: 5, text: ".overlay() after .clipShape() - overlay respects the clip boundary. Before - overlay gets clipped too.", color: .vmGreen)
+                StepRow(number: 1, text: ".padding().background() - padding is inside the background. The colored area includes the padding space.", color: .appDeepGreen)
+                StepRow(number: 2, text: ".background().padding() - background only covers the text. The padding is outside the colored area.", color: .appDeepGreen)
+                StepRow(number: 3, text: ".clipShape().shadow() - shadow is applied to the clipped result. Shadow is visible.", color: .appDeepGreen)
+                StepRow(number: 4, text: ".shadow().clipShape() - shadow is drawn first, then clipped off. Shadow disappears.", color: .appDeepGreen)
+                StepRow(number: 5, text: ".overlay() after .clipShape() - overlay respects the clip boundary. Before - overlay gets clipped too.", color: .appDeepGreen)
             }
 
             CalloutBox(style: .danger, title: "The shadow + clipShape trap", contentBody: "The most common order mistake: applying .shadow() before .clipShape() makes the shadow invisible - it gets clipped. Always: .clipShape() first, then .shadow(). The shadow goes on the outside of the clipped shape.")

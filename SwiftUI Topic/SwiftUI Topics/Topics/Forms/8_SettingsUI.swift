@@ -24,7 +24,7 @@ struct SettingsScreenVisual: View {
 
     let fontLabels = ["Small", "Medium", "Large"]
     let accentColors: [(name: String, color: Color)] = [
-        ("Blue", .blue), ("Green", .formGreen), ("Orange", .gestureOrange), ("Purple", .ssPurple)
+        ("Blue", .blue), ("Green", .formGreen), ("Orange", .gestureOrange), ("Purple", .appPurple)
     ]
 
     var body: some View {

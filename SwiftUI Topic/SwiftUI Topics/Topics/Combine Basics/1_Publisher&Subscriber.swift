@@ -27,7 +27,7 @@ struct CBPubSubVisual: View {
         enum Kind { case publisher, operator_, subscriber, lifecycle, error }
         var color: Color {
             switch kind {
-            case .publisher:  return .paletteOrange
+            case .publisher:  return .appOrange
             case .operator_:  return Color(hex: "#0F766E")
             case .subscriber: return Color(hex: "#1D4ED8")
             case .lifecycle:  return Color(hex: "#7C3AED")
@@ -52,7 +52,7 @@ struct CBPubSubVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Publisher & Subscriber", systemImage: "antenna.radiowaves.left.and.right")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -61,9 +61,9 @@ struct CBPubSubVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteOrange : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appOrange : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteOrangeLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appOrangeLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -87,7 +87,7 @@ struct CBPubSubVisual: View {
         VStack(spacing: 8) {
             // Pipeline visual
             HStack(spacing: 0) {
-                pipeNode("Publisher", icon: "antenna.radiowaves.left.and.right", color: .paletteOrange,
+                pipeNode("Publisher", icon: "antenna.radiowaves.left.and.right", color: .appOrange,
                          note: "Produces values\nover time")
                 pipeArrow
                 pipeNode("Operator", icon: "arrow.triangle.2.circlepath", color: Color(hex: "#0F766E"),
@@ -99,12 +99,12 @@ struct CBPubSubVisual: View {
 
             // Three signals
             VStack(spacing: 6) {
-                signalRow("Output<T>", color: .paletteOrange,   desc: "Normal value emitted down the pipeline")
+                signalRow("Output<T>", color: .appOrange,   desc: "Normal value emitted down the pipeline")
                 signalRow("failure(E)", color: Color(hex: "#E11D48"), desc: "Error terminates the stream permanently")
                 signalRow("finished",   color: Color(hex: "#7C3AED"), desc: "Completion - stream ends normally")
             }
 
-            PlainCodeBlock(fgColor: Color.paletteOrange, bgColor: Color.paletteOrangeLight, code: "// The Publisher protocol\npublisher                         // emits: Output, Failure\n    .map { transform($0) }          // operator\n    .sink(                          // subscriber\n        receiveCompletion: { ... },\n        receiveValue: { value in ... }\n    )\n    .store(in: &cancellables)       // retain the subscription")
+            PlainCodeBlock(fgColor: Color.appOrange, bgColor: Color.appOrangeLight, code: "// The Publisher protocol\npublisher                         // emits: Output, Failure\n    .map { transform($0) }          // operator\n    .sink(                          // subscriber\n        receiveCompletion: { ... },\n        receiveValue: { value in ... }\n    )\n    .store(in: &cancellables)       // retain the subscription")
         }
     }
 
@@ -151,15 +151,15 @@ struct CBPubSubVisual: View {
                 }
                 .font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
                 .frame(maxWidth: .infinity).padding(.vertical, 10)
-                .background(Color.paletteOrange).clipShape(RoundedRectangle(cornerRadius: 10))
+                .background(Color.appOrange).clipShape(RoundedRectangle(cornerRadius: 10))
                 .buttonStyle(PressableButtonStyle())
             } else {
                 Button("↩ Reset") {
                     withAnimation { log = []; stepIndex = 0 }
                 }
-                .font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.paletteOrange)
+                .font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.appOrange)
                 .frame(maxWidth: .infinity).padding(.vertical, 10)
-                .background(Color.paletteOrangeLight).clipShape(RoundedRectangle(cornerRadius: 10))
+                .background(Color.appOrangeLight).clipShape(RoundedRectangle(cornerRadius: 10))
                 .buttonStyle(PressableButtonStyle())
             }
         }
@@ -171,7 +171,7 @@ struct CBPubSubVisual: View {
             Text("Marble diagram - time flows left → right").font(.system(size: 11, weight: .semibold)).foregroundStyle(.secondary)
 
             VStack(spacing: 12) {
-                marbleRow(label: "Publisher", marbles: [(20,"1",.paletteOrange),(40,"2",.paletteOrange),(60,"3",.paletteOrange),(80,"4",.paletteOrange)], hasEnd: true, endColor: .paletteOrange)
+                marbleRow(label: "Publisher", marbles: [(20,"1",.appOrange),(40,"2",.appOrange),(60,"3",.appOrange),(80,"4",.appOrange)], hasEnd: true, endColor: .appOrange)
                 Image(systemName: "arrow.down").font(.system(size: 11)).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading).padding(.leading, 60)
                 marbleRow(label: ".filter{$0>1}", marbles: [(40,"2",Color(hex: "#0F766E")),(60,"3",Color(hex: "#0F766E")),(80,"4",Color(hex: "#0F766E"))], hasEnd: true, endColor: Color(hex: "#0F766E"))
                 Image(systemName: "arrow.down").font(.system(size: 11)).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading).padding(.leading, 60)
@@ -179,7 +179,7 @@ struct CBPubSubVisual: View {
             }
 
             HStack(spacing: 8) {
-                legendDot(.paletteOrange, "Emitted value")
+                legendDot(.appOrange, "Emitted value")
                 legendDot(Color(hex: "#7C3AED"), "Completion |")
                 legendDot(Color(hex: "#E11D48"), "Error ×")
             }
@@ -256,12 +256,12 @@ struct CBPubSubExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Publisher<Output, Failure> - declares what it emits and what errors it can throw.", color: .paletteOrange)
-                StepRow(number: 2, text: "Subscriber attaches via .sink() or .assign(). Until then, nothing happens.", color: .paletteOrange)
-                StepRow(number: 3, text: "Three events flow downstream: value (Output), completion (.finished), failure (.failure(E)).", color: .paletteOrange)
-                StepRow(number: 4, text: "AnyCancellable - the token returned by .sink(). Store it or the subscription cancels immediately.", color: .paletteOrange)
-                StepRow(number: 5, text: ".store(in: &cancellables) - retains subscriptions for the lifetime of the Set<AnyCancellable>.", color: .paletteOrange)
-                StepRow(number: 6, text: "Backpressure - subscribers can request demand; publishers respect it. Most built-in publishers use .unlimited.", color: .paletteOrange)
+                StepRow(number: 1, text: "Publisher<Output, Failure> - declares what it emits and what errors it can throw.", color: .appOrange)
+                StepRow(number: 2, text: "Subscriber attaches via .sink() or .assign(). Until then, nothing happens.", color: .appOrange)
+                StepRow(number: 3, text: "Three events flow downstream: value (Output), completion (.finished), failure (.failure(E)).", color: .appOrange)
+                StepRow(number: 4, text: "AnyCancellable - the token returned by .sink(). Store it or the subscription cancels immediately.", color: .appOrange)
+                StepRow(number: 5, text: ".store(in: &cancellables) - retains subscriptions for the lifetime of the Set<AnyCancellable>.", color: .appOrange)
+                StepRow(number: 6, text: "Backpressure - subscribers can request demand; publishers respect it. Most built-in publishers use .unlimited.", color: .appOrange)
             }
 
             CalloutBox(style: .danger, title: "Store the AnyCancellable", contentBody: "If you discard the AnyCancellable returned by .sink(), the subscription immediately cancels and you'll receive no values. Always store it: assign to a property, or call .store(in: &cancellables) on a Set<AnyCancellable>.")

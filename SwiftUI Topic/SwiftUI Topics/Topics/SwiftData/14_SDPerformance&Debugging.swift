@@ -21,7 +21,7 @@ struct PerformanceDebugVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Performance & debugging", systemImage: "chart.xyaxis.line")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.sdPurple)
+                    .foregroundStyle(Color.appPurple)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -30,9 +30,9 @@ struct PerformanceDebugVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.sdPurple : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appPurple : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.sdPurpleLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appPurpleLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -70,11 +70,11 @@ CK_LOGGING_LEVEL=5
 """)
 
                         HStack(spacing: 6) {
-                            Image(systemName: "terminal.fill").font(.system(size: 12)).foregroundStyle(Color.sdPurple)
+                            Image(systemName: "terminal.fill").font(.system(size: 12)).foregroundStyle(Color.appPurple)
                             Text("SQL Debug flag in scheme arguments is the quickest way to verify your queries are efficient.")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
-                        .padding(8).background(Color.sdPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     }
 
                 case 1:
@@ -130,23 +130,23 @@ CK_LOGGING_LEVEL=5
                 .padding(6).background(color.opacity(0.08)).clipShape(RoundedRectangle(cornerRadius: 5))
             Text(note).font(.system(size: 10)).foregroundStyle(.secondary)
         }.frame(maxWidth: .infinity, alignment: .leading)
-        .padding(8).background(Color.sdPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
+        .padding(8).background(Color.appPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 
     func instrumentTip(icon: String, title: String, desc: String) -> some View {
         HStack(alignment: .top, spacing: 10) {
-            Image(systemName: icon).font(.system(size: 14)).foregroundStyle(Color.sdPurple).frame(width: 20)
+            Image(systemName: icon).font(.system(size: 14)).foregroundStyle(Color.appPurple).frame(width: 20)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.system(size: 11, weight: .semibold))
                 Text(desc).font(.system(size: 10)).foregroundStyle(.secondary)
             }
         }.frame(maxWidth: .infinity, alignment: .leading)
-        .padding(8).background(Color.sdPurpleLight.opacity(0.5)).clipShape(RoundedRectangle(cornerRadius: 8))
+        .padding(8).background(Color.appPurpleLight.opacity(0.5)).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 
     func codeBlock(_ text: String) -> some View {
-        Text(text).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.sdPurple).frame(maxWidth: .infinity, alignment: .leading)
-            .padding(8).background(Color.sdPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
+        Text(text).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.appPurple).frame(maxWidth: .infinity, alignment: .leading)
+            .padding(8).background(Color.appPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }
 
@@ -158,11 +158,11 @@ struct PerformanceDebugExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "-com.apple.CoreData.SQLDebug 1 in launch arguments - prints every SQL statement to the console.", color: .sdPurple)
-                StepRow(number: 2, text: "N+1 problem: accessing relationship in a ForEach fires 1 SQL per row - use prefetching.", color: .sdPurple)
-                StepRow(number: 3, text: "descriptor.relationshipKeyPathsForPrefetching = [\\.tasks] - join relationship in one query.", color: .sdPurple)
-                StepRow(number: 4, text: "context.fetchCount() - generates SELECT COUNT(*) without materialising objects.", color: .sdPurple)
-                StepRow(number: 5, text: "Instruments → Core Data instrument - shows every fetch, save, fault and their duration.", color: .sdPurple)
+                StepRow(number: 1, text: "-com.apple.CoreData.SQLDebug 1 in launch arguments - prints every SQL statement to the console.", color: .appPurple)
+                StepRow(number: 2, text: "N+1 problem: accessing relationship in a ForEach fires 1 SQL per row - use prefetching.", color: .appPurple)
+                StepRow(number: 3, text: "descriptor.relationshipKeyPathsForPrefetching = [\\.tasks] - join relationship in one query.", color: .appPurple)
+                StepRow(number: 4, text: "context.fetchCount() - generates SELECT COUNT(*) without materialising objects.", color: .appPurple)
+                StepRow(number: 5, text: "Instruments → Core Data instrument - shows every fetch, save, fault and their duration.", color: .appPurple)
             }
 
             CalloutBox(style: .warning, title: "Watch for faulting in lists", contentBody: "When SwiftData fetches objects, relationships start as 'faults' - placeholders. Accessing them triggers a SQL SELECT per object. In a list of 100 items, accessing item.category fires 100 extra queries. Enable SQL logging to spot this pattern immediately.")

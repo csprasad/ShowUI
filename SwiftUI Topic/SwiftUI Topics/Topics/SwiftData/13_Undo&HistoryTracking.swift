@@ -42,7 +42,7 @@ struct UndoHistoryVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Undo & history tracking", systemImage: "arrow.uturn.backward.circle.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.sdPurple)
+                    .foregroundStyle(Color.appPurple)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -51,9 +51,9 @@ struct UndoHistoryVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.sdPurple : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appPurple : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.sdPurpleLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appPurpleLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -77,7 +77,7 @@ struct UndoHistoryVisual: View {
                                     newTitle = ""
                                 }
                             } label: {
-                                Image(systemName: "plus.circle.fill").font(.system(size: 20)).foregroundStyle(Color.sdPurple)
+                                Image(systemName: "plus.circle.fill").font(.system(size: 20)).foregroundStyle(Color.appPurple)
                             }.buttonStyle(PressableButtonStyle())
                         }
 
@@ -104,9 +104,9 @@ struct UndoHistoryVisual: View {
                                     withAnimation { items = prev; addHistory("Undo", kind: "undo") }
                                 }
                             }
-                            .font(.system(size: 12, weight: .semibold)).foregroundStyle(canUndo ? Color.sdPurple : .secondary)
+                            .font(.system(size: 12, weight: .semibold)).foregroundStyle(canUndo ? Color.appPurple : .secondary)
                             .padding(.horizontal, 16).padding(.vertical, 8)
-                            .background(Color.sdPurpleLight.opacity(canUndo ? 1 : 0.3))
+                            .background(Color.appPurpleLight.opacity(canUndo ? 1 : 0.3))
                             .clipShape(RoundedRectangle(cornerRadius: 8))
                             .buttonStyle(PressableButtonStyle()).disabled(!canUndo)
 
@@ -116,9 +116,9 @@ struct UndoHistoryVisual: View {
                                     withAnimation { items = next; addHistory("Redo", kind: "redo") }
                                 }
                             }
-                            .font(.system(size: 12, weight: .semibold)).foregroundStyle(canRedo ? Color.sdPurple : .secondary)
+                            .font(.system(size: 12, weight: .semibold)).foregroundStyle(canRedo ? Color.appPurple : .secondary)
                             .padding(.horizontal, 16).padding(.vertical, 8)
-                            .background(Color.sdPurpleLight.opacity(canRedo ? 1 : 0.3))
+                            .background(Color.appPurpleLight.opacity(canRedo ? 1 : 0.3))
                             .clipShape(RoundedRectangle(cornerRadius: 8))
                             .buttonStyle(PressableButtonStyle()).disabled(!canRedo)
 
@@ -197,11 +197,11 @@ context.addObserver(
 """)
 
                         HStack(spacing: 6) {
-                            Image(systemName: "icloud.fill").font(.system(size: 12)).foregroundStyle(Color.sdPurple)
+                            Image(systemName: "icloud.fill").font(.system(size: 12)).foregroundStyle(Color.appPurple)
                             Text("Persistent history is essential for CloudKit apps, App Extensions, and Widgets that share a store.")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
-                        .padding(8).background(Color.sdPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
+                        .padding(8).background(Color.appPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
                     }
                 }
             }
@@ -215,11 +215,11 @@ context.addObserver(
     }
     func colorFor(_ name: String) -> Color { ["blue": Color.navBlue, "green": Color.formGreen, "orange": Color.animAmber][name] ?? .secondary }
     func kindColor(_ kind: String) -> Color {
-        switch kind { case "insert": .formGreen; case "delete": .animCoral; case "undo": .sdPurple; case "redo": .sdViolet; default: .secondary }
+        switch kind { case "insert": .formGreen; case "delete": .animCoral; case "undo": .appPurple; case "redo": .appViolet; default: .secondary }
     }
     func codeBlock(_ text: String) -> some View {
-        Text(text).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.sdPurple)
-            .padding(8).background(Color.sdPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
+        Text(text).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.appPurple)
+            .padding(8).background(Color.appPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }
 
@@ -231,11 +231,11 @@ struct UndoHistoryExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "context.undoManager - access the built-in UndoManager. context.undoManager?.undo() rolls back.", color: .sdPurple)
-                StepRow(number: 2, text: "context.processPendingChanges() - flush pending mutations before registering an undo group.", color: .sdPurple)
-                StepRow(number: 3, text: "NSPersistentHistoryTracking - enable to record every transaction with timestamps and author info.", color: .sdPurple)
-                StepRow(number: 4, text: "NSPersistentHistoryChangeRequest.fetchHistory(after: token) - read new transactions since last check.", color: .sdPurple)
-                StepRow(number: 5, text: "context.mergeChanges(fromContextDidSave:) - merge remote changes into the main context.", color: .sdPurple)
+                StepRow(number: 1, text: "context.undoManager - access the built-in UndoManager. context.undoManager?.undo() rolls back.", color: .appPurple)
+                StepRow(number: 2, text: "context.processPendingChanges() - flush pending mutations before registering an undo group.", color: .appPurple)
+                StepRow(number: 3, text: "NSPersistentHistoryTracking - enable to record every transaction with timestamps and author info.", color: .appPurple)
+                StepRow(number: 4, text: "NSPersistentHistoryChangeRequest.fetchHistory(after: token) - read new transactions since last check.", color: .appPurple)
+                StepRow(number: 5, text: "context.mergeChanges(fromContextDidSave:) - merge remote changes into the main context.", color: .appPurple)
             }
 
             CalloutBox(style: .info, title: "Persistent history for shared stores", contentBody: "When your app and a Widget or App Extension share the same SwiftData store, changes made by the extension won't automatically refresh @Query. Enable NSPersistentHistoryTracking and merge changes when the app becomes active.")

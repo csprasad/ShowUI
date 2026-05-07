@@ -40,8 +40,3 @@ enum TextFieldDeepDiveLessons {
         Lesson(number: 8, title: "TextField in lists",       subtitle: "Inline editing in List rows, tap-to-edit, commit on dismiss",             icon: "list.bullet.rectangle.fill",          visual: AnyView(TFInListVisual()),        explanation: AnyView(TFInListExplanation())),
     ]
 }
-
-extension Color {
-    static let tfOrange      = Color(hex: "#C2410C")
-    static let tfOrangeLight = Color(hex: "#FFF7ED")
-}

@@ -26,7 +26,7 @@ struct MultipleSourcesVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Multiple state sources", systemImage: "square.3.layers.3d.top.filled")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.sbOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 // Show all three sources in one view
                 VStack(spacing: 10) {
@@ -35,7 +35,7 @@ struct MultipleSourcesVisual: View {
                         icon: "1.circle.fill",
                         label: "@State (local)",
                         value: "tapped \(localCount)×",
-                        color: .sbOrange
+                        color: .appOrange
                     ) {
                         withAnimation { localCount += 1 }
                     }
@@ -76,7 +76,7 @@ struct MultipleSourcesVisual: View {
                 sectionLabel("Composed result using all three")
                 HStack(spacing: 8) {
                     Circle()
-                        .fill(colorScheme == .dark ? Color.animPurple : Color.sbOrange)
+                        .fill(colorScheme == .dark ? Color.animPurple : Color.appOrange)
                         .frame(width: 12, height: 12)
                     Text("\(sharedModel.displayName) · \(localCount) tap\(localCount == 1 ? "" : "s") · \(colorScheme == .dark ? "dark" : "light")")
                         .font(.system(size: 13))
@@ -139,10 +139,10 @@ struct MultipleSourcesExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "@State for local UI state that belongs only to this view - selection, expand/collapse, animation triggers.", color: .sbOrange)
-                StepRow(number: 2, text: "@Observable for shared business logic - cart, user session, settings - that multiple views need.", color: .sbOrange)
-                StepRow(number: 3, text: "@Binding for values owned by a parent that this view needs to read and write.", color: .sbOrange)
-                StepRow(number: 4, text: "@Environment for cross-cutting concerns - theme, locale, system appearance - injected at the root.", color: .sbOrange)
+                StepRow(number: 1, text: "@State for local UI state that belongs only to this view - selection, expand/collapse, animation triggers.", color: .appOrange)
+                StepRow(number: 2, text: "@Observable for shared business logic - cart, user session, settings - that multiple views need.", color: .appOrange)
+                StepRow(number: 3, text: "@Binding for values owned by a parent that this view needs to read and write.", color: .appOrange)
+                StepRow(number: 4, text: "@Environment for cross-cutting concerns - theme, locale, system appearance - injected at the root.", color: .appOrange)
             }
 
             CalloutBox(style: .success, title: "Decision guide", contentBody: "Ask: who owns this value? If only this view - @State. If a parent - @Binding. If a business logic class - @Observable. If the system or app root - @Environment.")

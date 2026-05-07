@@ -26,7 +26,7 @@ struct ConditionalModifierVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Conditional modifiers", systemImage: "arrow.triangle.branch")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.vmGreen)
+                    .foregroundStyle(Color.appDeepGreen)
 
                 HStack(spacing: 8) {
                     ForEach(patterns.indices, id: \.self) { i in
@@ -35,9 +35,9 @@ struct ConditionalModifierVisual: View {
                         } label: {
                             Text(patterns[i])
                                 .font(.system(size: 11, weight: selectedPattern == i ? .semibold : .regular))
-                                .foregroundStyle(selectedPattern == i ? Color.vmGreen : .secondary)
+                                .foregroundStyle(selectedPattern == i ? Color.appDeepGreen : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedPattern == i ? Color.vmGreenLight : Color(.systemFill))
+                                .background(selectedPattern == i ? Color.appForestGreenLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -52,7 +52,7 @@ struct ConditionalModifierVisual: View {
                         sectionHeader()
                         
                         HStack(spacing: 10) {
-                            toggleChip("Selected", isOn: $isSelected, color: .vmGreen)
+                            toggleChip("Selected", isOn: $isSelected, color: .appDeepGreen)
                             toggleChip("Error", isOn: $isError, color: .animCoral)
                             toggleChip("Disabled", isOn: $isDisabled, color: .secondary)
                         }
@@ -70,11 +70,11 @@ struct ConditionalModifierVisual: View {
                                 .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.animCoral.opacity(0.4), lineWidth: 1.5))
                             } else if isSelected {
                                 HStack(spacing: 8) {
-                                    Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.vmGreen)
+                                    Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.appDeepGreen)
                                     Text("Selected item").font(.system(size: 14))
                                 }
-                                .padding(12).background(Color.vmGreenLight).clipShape(RoundedRectangle(cornerRadius: 10))
-                                .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.vmGreen.opacity(0.4), lineWidth: 1.5))
+                                .padding(12).background(Color.appForestGreenLight).clipShape(RoundedRectangle(cornerRadius: 10))
+                                .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.appDeepGreen.opacity(0.4), lineWidth: 1.5))
                             } else {
                                 HStack(spacing: 8) {
                                     Image(systemName: "circle").foregroundStyle(.secondary)
@@ -97,7 +97,7 @@ struct ConditionalModifierVisual: View {
                         sectionHeader()
                         
                         HStack(spacing: 10) {
-                            toggleChip("Highlighted", isOn: $isSelected, color: .vmGreen)
+                            toggleChip("Highlighted", isOn: $isSelected, color: .appDeepGreen)
                             toggleChip("Error", isOn: $isError, color: .animCoral)
                         }
                         
@@ -106,13 +106,13 @@ struct ConditionalModifierVisual: View {
                         // Ternary for same-type modifiers
                         Text("Email address")
                             .font(.system(size: 14))
-                            .foregroundStyle(isError ? Color.animCoral : isSelected ? Color.vmGreen : .primary)
+                            .foregroundStyle(isError ? Color.animCoral : isSelected ? Color.appDeepGreen : .primary)
                             .padding(12)
-                            .background(isError ? Color(hex: "#FCEBEB") : isSelected ? Color.vmGreenLight : Color(.systemFill))
+                            .background(isError ? Color(hex: "#FCEBEB") : isSelected ? Color.appForestGreenLight : Color(.systemFill))
                             .clipShape(RoundedRectangle(cornerRadius: 10))
                             .overlay(
                                 RoundedRectangle(cornerRadius: 10)
-                                    .stroke(isError ? Color.animCoral : isSelected ? Color.vmGreen : Color.clear, lineWidth: 1.5)
+                                    .stroke(isError ? Color.animCoral : isSelected ? Color.appDeepGreen : Color.clear, lineWidth: 1.5)
                             )
                             .animation(.spring(response: 0.25), value: isSelected)
                             .animation(.spring(response: 0.25), value: isError)
@@ -126,9 +126,9 @@ struct ConditionalModifierVisual: View {
                         sectionHeader()
                         
                         HStack(spacing: 10) {
-                            toggleChip("Rounded", isOn: $isSelected, color: .vmGreen)
+                            toggleChip("Rounded", isOn: $isSelected, color: .appDeepGreen)
                             toggleChip("Shadow", isOn: $isError, color: .navBlue)
-                            toggleChip("Scale 1.1", isOn: $isDisabled, color: .ssPurple)
+                            toggleChip("Scale 1.1", isOn: $isDisabled, color: .appPurple)
                         }
                         
                         flowArrow
@@ -137,7 +137,7 @@ struct ConditionalModifierVisual: View {
                             .font(.system(size: 16, weight: .semibold))
                             .foregroundStyle(.white)
                             .padding(.horizontal, 20).padding(.vertical, 12)
-                            .background(Color.vmGreen)
+                            .background(Color.appDeepGreen)
                             .if(isSelected) { $0.clipShape(Capsule()) }
                             .if(!isSelected) { $0.clipShape(RoundedRectangle(cornerRadius: 8)) }
                             .if(isError) { $0.shadow(color: Color.navBlue.opacity(0.4), radius: 10, y: 4) }
@@ -198,10 +198,10 @@ struct ConditionalModifierExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "if/else blocks - best when the modifier changes view type (e.g. background view vs no background).", color: .vmGreen)
-                StepRow(number: 2, text: "Ternary - best when only a value changes (.foregroundStyle(isError ? .red : .primary)).", color: .vmGreen)
-                StepRow(number: 3, text: ".if(condition) { $0.modifier() } - concise when you want to add a modifier only when a flag is true.", color: .vmGreen)
-                StepRow(number: 4, text: "Avoid @ViewBuilder with if - it can create identity instability that breaks animations.", color: .vmGreen)
+                StepRow(number: 1, text: "if/else blocks - best when the modifier changes view type (e.g. background view vs no background).", color: .appDeepGreen)
+                StepRow(number: 2, text: "Ternary - best when only a value changes (.foregroundStyle(isError ? .red : .primary)).", color: .appDeepGreen)
+                StepRow(number: 3, text: ".if(condition) { $0.modifier() } - concise when you want to add a modifier only when a flag is true.", color: .appDeepGreen)
+                StepRow(number: 4, text: "Avoid @ViewBuilder with if - it can create identity instability that breaks animations.", color: .appDeepGreen)
             }
 
             CalloutBox(style: .warning, title: "if/else can break animations", contentBody: "When using if/else to toggle modifiers, SwiftUI may see it as two different views - destroying one and creating another. This kills animations. Prefer ternary for animated state changes so SwiftUI knows it's the same view.")

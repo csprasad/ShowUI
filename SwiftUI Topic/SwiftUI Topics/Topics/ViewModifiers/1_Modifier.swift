@@ -23,7 +23,7 @@ struct WhatIsModifierVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("What is a modifier", systemImage: "arrow.forward.circle.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.vmGreen)
+                    .foregroundStyle(Color.appDeepGreen)
 
                 // Step selector
                 VStack(spacing: 5) {
@@ -34,7 +34,7 @@ struct WhatIsModifierVisual: View {
                             HStack(spacing: 8) {
                                 ZStack {
                                     Circle()
-                                        .fill(i <= step ? Color.vmGreen : Color(.systemFill))
+                                        .fill(i <= step ? Color.appDeepGreen : Color(.systemFill))
                                         .frame(width: 22, height: 22)
                                     Text("\(i)")
                                         .font(.system(size: 10, weight: .bold))
@@ -42,14 +42,14 @@ struct WhatIsModifierVisual: View {
                                 }
                                 Text(steps[i])
                                     .font(.system(size: 12, weight: i == step ? .semibold : .regular))
-                                    .foregroundStyle(i == step ? Color.vmGreen : i < step ? .primary : .secondary)
+                                    .foregroundStyle(i == step ? Color.appDeepGreen : i < step ? .primary : .secondary)
                                 Spacer()
                                 if i < step {
-                                    Image(systemName: "checkmark").font(.system(size: 10, weight: .bold)).foregroundStyle(Color.vmGreen)
+                                    Image(systemName: "checkmark").font(.system(size: 10, weight: .bold)).foregroundStyle(Color.appDeepGreen)
                                 }
                             }
                             .padding(.horizontal, 10).padding(.vertical, 6)
-                            .background(i == step ? Color.vmGreenLight : Color(.systemFill))
+                            .background(i == step ? Color.appForestGreenLight : Color(.systemFill))
                             .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -92,17 +92,17 @@ struct WhatIsModifierVisual: View {
         case 0: Text("Hello").font(.system(size: 14))
         case 1: Text("Hello").font(.system(size: 14)).padding(12)
         case 2: Text("Hello").font(.system(size: 14)).padding(12)
-                    .background(Color.vmGreenLight)
-                    .foregroundStyle(Color.vmGreen)
+                    .background(Color.appForestGreenLight)
+                    .foregroundStyle(Color.appDeepGreen)
         case 3: Text("Hello").font(.system(size: 14)).padding(12)
-                    .background(Color.vmGreenLight)
+                    .background(Color.appForestGreenLight)
                     .clipShape(RoundedRectangle(cornerRadius: 10))
-                    .foregroundStyle(Color.vmGreen)
+                    .foregroundStyle(Color.appDeepGreen)
         default: Text("Hello").font(.system(size: 14)).padding(12)
-                    .background(Color.vmGreenLight)
+                    .background(Color.appForestGreenLight)
                     .clipShape(RoundedRectangle(cornerRadius: 10))
-                    .shadow(color: Color.vmGreen.opacity(0.25), radius: 6, y: 3)
-                    .foregroundStyle(Color.vmGreen)
+                    .shadow(color: Color.appDeepGreen.opacity(0.25), radius: 6, y: 3)
+                    .foregroundStyle(Color.appDeepGreen)
         }
     }
 
@@ -111,7 +111,7 @@ struct WhatIsModifierVisual: View {
         VStack(alignment: .leading, spacing: 2) {
             codeToken("Text(\"Hello\")", color: .animCoral)
             if s >= 1 { codeToken("  .padding(12)", color: .secondary, indent: false) }
-            if s >= 2 { codeToken("  .background(.vmGreenLight)", color: .secondary, indent: false) }
+            if s >= 2 { codeToken("  .background(.appForestGreenLight)", color: .secondary, indent: false) }
             if s >= 3 { codeToken("  .clipShape(RoundedRectangle(", color: .secondary, indent: false) }
             if s >= 3 { codeToken("      cornerRadius: 10))", color: .secondary, indent: false) }
             if s >= 4 { codeToken("  .shadow(radius: 6, y: 3)", color: .secondary, indent: false) }
@@ -133,10 +133,10 @@ struct WhatIsModifierExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "Each modifier is a method returning a new View. The original view is wrapped inside.", color: .vmGreen)
-                StepRow(number: 2, text: "Modifiers chain from top to bottom - the result of each becomes the input to the next.", color: .vmGreen)
-                StepRow(number: 3, text: "ViewModifier protocol - any struct with body(content:) can become a modifier.", color: .vmGreen)
-                StepRow(number: 4, text: ".modifier(MyModifier()) applies a custom ViewModifier to any view.", color: .vmGreen)
+                StepRow(number: 1, text: "Each modifier is a method returning a new View. The original view is wrapped inside.", color: .appDeepGreen)
+                StepRow(number: 2, text: "Modifiers chain from top to bottom - the result of each becomes the input to the next.", color: .appDeepGreen)
+                StepRow(number: 3, text: "ViewModifier protocol - any struct with body(content:) can become a modifier.", color: .appDeepGreen)
+                StepRow(number: 4, text: ".modifier(MyModifier()) applies a custom ViewModifier to any view.", color: .appDeepGreen)
             }
 
             CalloutBox(style: .info, title: "Modifiers create a view tree", contentBody: "Text(\"Hi\").padding().background(.blue) creates: BackgroundView(PaddingView(Text(\"Hi\"))). SwiftUI renders this nested structure. Understanding this helps explain why modifier order matters so much.")

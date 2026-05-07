@@ -40,7 +40,7 @@ struct SCScatterVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Point & scatter charts", systemImage: "point.3.connected.trianglepath.dotted")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteBlue)
+                    .foregroundStyle(Color.appBlue)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -49,9 +49,9 @@ struct SCScatterVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteBlue : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appBlue : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteBlueLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appBlueLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -67,7 +67,7 @@ struct SCScatterVisual: View {
                             .symbolSize(300)
                     }
                     .chartForegroundStyleScale([
-                        "A": Color.paletteBlue,
+                        "A": Color.appBlue,
                         "B": Color(hex: "#0F766E"),
                         "C": Color(hex: "#7C3AED"),
                     ])
@@ -77,7 +77,7 @@ struct SCScatterVisual: View {
                 case 1:
                     // Bubble chart - size encodes 3rd dimension
                     VStack(spacing: 8) {
-                        Toggle("Encode sizes", isOn: $encodeSizes.animation()).tint(.paletteBlue).font(.system(size: 13))
+                        Toggle("Encode sizes", isOn: $encodeSizes.animation()).tint(.appBlue).font(.system(size: 13))
 
                         Chart(bubbles) { p in
                             PointMark(x: .value("X", p.x), y: .value("Y", p.y))
@@ -86,7 +86,7 @@ struct SCScatterVisual: View {
                                 .opacity(0.8)
                         }
                         .chartForegroundStyleScale([
-                            "A": Color.paletteBlue,
+                            "A": Color.appBlue,
                             "B": Color(hex: "#0F766E"),
                             "C": Color(hex: "#7C3AED"),
                         ])
@@ -97,7 +97,7 @@ struct SCScatterVisual: View {
                 default:
                     // Symbol shapes
                     let symbolData: [(String, BasicChartSymbolShape, Color)] = [
-                        ("Circle",   .circle,   Color.paletteBlue),
+                        ("Circle",   .circle,   Color.appBlue),
                         ("Square",   .square,   Color(hex: "#0F766E")),
                         ("Triangle", .triangle, Color(hex: "#C2410C")),
                         ("Diamond",  .diamond,  Color(hex: "#7C3AED")),
@@ -133,11 +133,11 @@ struct SCScatterExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "PointMark(x:y:) - scatter plot. Each data point becomes a symbol.", color: .paletteBlue)
-                StepRow(number: 2, text: ".symbolSize(value * value * k) - area-encode a third variable. Square the value for perceptually linear size.", color: .paletteBlue)
-                StepRow(number: 3, text: ".symbol(.circle / .square / .triangle / .diamond) - categorical shape encoding.", color: .paletteBlue)
-                StepRow(number: 4, text: ".foregroundStyle(by: .value(\"Cat\", cat)) - colour per category.", color: .paletteBlue)
-                StepRow(number: 5, text: ".chartSymbolScale([\"A\": .circle, \"B\": .square]) - explicit symbol per category.", color: .paletteBlue)
+                StepRow(number: 1, text: "PointMark(x:y:) - scatter plot. Each data point becomes a symbol.", color: .appBlue)
+                StepRow(number: 2, text: ".symbolSize(value * value * k) - area-encode a third variable. Square the value for perceptually linear size.", color: .appBlue)
+                StepRow(number: 3, text: ".symbol(.circle / .square / .triangle / .diamond) - categorical shape encoding.", color: .appBlue)
+                StepRow(number: 4, text: ".foregroundStyle(by: .value(\"Cat\", cat)) - colour per category.", color: .appBlue)
+                StepRow(number: 5, text: ".chartSymbolScale([\"A\": .circle, \"B\": .square]) - explicit symbol per category.", color: .appBlue)
             }
 
             CodeBlock(code: """

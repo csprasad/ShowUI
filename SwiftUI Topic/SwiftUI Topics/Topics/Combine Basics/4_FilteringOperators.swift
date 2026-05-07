@@ -31,7 +31,7 @@ struct CBFilterVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Filtering operators", systemImage: "line.3.horizontal.decrease.circle.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 tabSelector(demos: demos, selected: $selectedDemo)
 
@@ -50,21 +50,21 @@ struct CBFilterVisual: View {
         VStack(spacing: 8) {
             // filter live
             VStack(alignment: .leading, spacing: 6) {
-                Text("filter { condition }").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.paletteOrange)
+                Text("filter { condition }").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.appOrange)
                 let numbers = [1,2,3,4,5,6,7,8,9,10]
                 HStack(spacing: 4) {
                     ForEach(numbers, id: \.self) { n in
                         Text("\(n)").font(.system(size: 12, weight: .semibold))
                             .foregroundStyle(n % 2 == 0 ? Color.white : Color(.systemGray3))
                             .frame(width: 24, height: 24)
-                            .background(n % 2 == 0 ? Color.paletteOrange : Color(.systemFill))
+                            .background(n % 2 == 0 ? Color.appOrange : Color(.systemFill))
                             .clipShape(Circle())
                     }
                 }
                 Text("Only even numbers pass through (n % 2 == 0)").font(.system(size: 10)).foregroundStyle(.secondary)
                 codeSnip("(1...10).publisher\n    .filter { $0 % 2 == 0 }\n    .sink { print($0) }  // 2, 4, 6, 8, 10")
             }.frame(maxWidth: .infinity)
-            .padding(8).background(Color.paletteOrangeLight.opacity(0.5)).clipShape(RoundedRectangle(cornerRadius: 8))
+            .padding(8).background(Color.appOrangeLight.opacity(0.5)).clipShape(RoundedRectangle(cornerRadius: 8))
 
             // removeDuplicates
             VStack(alignment: .leading, spacing: 6) {
@@ -102,8 +102,8 @@ struct CBFilterVisual: View {
             // Debounce demo
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 6) {
-                    Image(systemName: "clock.badge.checkmark").foregroundStyle(Color.paletteOrange)
-                    Text("debounce - wait for pause before emitting").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.paletteOrange)
+                    Image(systemName: "clock.badge.checkmark").foregroundStyle(Color.appOrange)
+                    Text("debounce - wait for pause before emitting").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.appOrange)
                 }
                 Text("Type quickly - only the final value (after 0.5s silence) passes through. Used for search bars.").font(.system(size: 10)).foregroundStyle(.secondary)
 
@@ -117,7 +117,7 @@ struct CBFilterVisual: View {
                 HStack(spacing: 8) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Raw input:").font(.system(size: 9)).foregroundStyle(.secondary)
-                        Text("\"\(debounceText)\"").font(.system(size: 10, design: .monospaced)).foregroundStyle(Color.paletteOrange)
+                        Text("\"\(debounceText)\"").font(.system(size: 10, design: .monospaced)).foregroundStyle(Color.appOrange)
                     }
                     Spacer()
                     VStack(alignment: .trailing, spacing: 2) {
@@ -127,7 +127,7 @@ struct CBFilterVisual: View {
                 }
                 .padding(8).background(Color(.systemFill)).clipShape(RoundedRectangle(cornerRadius: 8))
             }
-            .padding(8).background(Color.paletteOrangeLight.opacity(0.5)).clipShape(RoundedRectangle(cornerRadius: 8))
+            .padding(8).background(Color.appOrangeLight.opacity(0.5)).clipShape(RoundedRectangle(cornerRadius: 8))
 
             // throttle explanation
             VStack(alignment: .leading, spacing: 6) {
@@ -136,7 +136,7 @@ struct CBFilterVisual: View {
                     Text("throttle - max one value per time window").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color(hex: "#7C3AED"))
                 }
                 HStack(spacing: 16) {
-                    compareCard("debounce(0.5s)", color: .paletteOrange,
+                    compareCard("debounce(0.5s)", color: .appOrange,
                                 when: "After N seconds of silence",
                                 use: "Search bars, autocomplete")
                     compareCard("throttle(0.5s)", color: Color(hex: "#7C3AED"),
@@ -154,7 +154,7 @@ struct CBFilterVisual: View {
             let dropped = Array(items.dropFirst(2))
             let prefixed = Array(items.prefix(3))
 
-            opDemoRow("dropFirst(2)", color: .paletteOrange, input: items, output: dropped,
+            opDemoRow("dropFirst(2)", color: .appOrange, input: items, output: dropped,
                       desc: "Ignore first N values then pass everything through")
             opDemoRow("prefix(3)", color: Color(hex: "#1D4ED8"), input: items, output: prefixed,
                       desc: "Only pass first N values, then complete")
@@ -205,15 +205,15 @@ struct CBFilterVisual: View {
 
     func filterCodeRow(_ name: String, code: String) -> some View {
         HStack(alignment: .top, spacing: 6) {
-            Text(name).font(.system(size: 9, weight: .semibold, design: .monospaced)).foregroundStyle(Color.paletteOrange).frame(width: 80, alignment: .leading)
+            Text(name).font(.system(size: 9, weight: .semibold, design: .monospaced)).foregroundStyle(Color.appOrange).frame(width: 80, alignment: .leading)
             Text(code).font(.system(size: 8, design: .monospaced)).foregroundStyle(.secondary)
         }.frame(maxWidth: .infinity, alignment: .leading)
         .padding(6).background(Color(.systemFill)).clipShape(RoundedRectangle(cornerRadius: 6))
     }
 
     func codeSnip(_ t: String) -> some View {
-        Text(t).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.paletteOrange)
-            .padding(6).background(Color.paletteOrangeLight).clipShape(RoundedRectangle(cornerRadius: 6))
+        Text(t).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.appOrange)
+            .padding(6).background(Color.appOrangeLight).clipShape(RoundedRectangle(cornerRadius: 6))
     }
 
     func tabSelector(demos: [String], selected: Binding<Int>) -> some View {
@@ -224,9 +224,9 @@ struct CBFilterVisual: View {
                 } label: {
                     Text(demos[i])
                         .font(.system(size: 11, weight: selected.wrappedValue == i ? .semibold : .regular))
-                        .foregroundStyle(selected.wrappedValue == i ? Color.paletteOrange : .secondary)
+                        .foregroundStyle(selected.wrappedValue == i ? Color.appOrange : .secondary)
                         .frame(maxWidth: .infinity).padding(.vertical, 7)
-                        .background(selected.wrappedValue == i ? Color.paletteOrangeLight : Color(.systemFill))
+                        .background(selected.wrappedValue == i ? Color.appOrangeLight : Color(.systemFill))
                         .clipShape(RoundedRectangle(cornerRadius: 8))
                 }
                 .buttonStyle(PressableButtonStyle())
@@ -243,12 +243,12 @@ struct CBFilterExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "filter { bool } - pass values where the condition is true, discard the rest.", color: .paletteOrange)
-                StepRow(number: 2, text: "removeDuplicates() - only emit when value changes from the previous emission.", color: .paletteOrange)
-                StepRow(number: 3, text: "debounce(for: .seconds(0.5), scheduler: RunLoop.main) - wait for silence before emitting.", color: .paletteOrange)
-                StepRow(number: 4, text: "throttle(for: .seconds(1), scheduler: RunLoop.main, latest: true) - max one per interval.", color: .paletteOrange)
-                StepRow(number: 5, text: "dropFirst(n) - skip first n values. drop(while:) - skip while condition true.", color: .paletteOrange)
-                StepRow(number: 6, text: "prefix(n) - emit n values then complete. first() / last() - single value variants.", color: .paletteOrange)
+                StepRow(number: 1, text: "filter { bool } - pass values where the condition is true, discard the rest.", color: .appOrange)
+                StepRow(number: 2, text: "removeDuplicates() - only emit when value changes from the previous emission.", color: .appOrange)
+                StepRow(number: 3, text: "debounce(for: .seconds(0.5), scheduler: RunLoop.main) - wait for silence before emitting.", color: .appOrange)
+                StepRow(number: 4, text: "throttle(for: .seconds(1), scheduler: RunLoop.main, latest: true) - max one per interval.", color: .appOrange)
+                StepRow(number: 5, text: "dropFirst(n) - skip first n values. drop(while:) - skip while condition true.", color: .appOrange)
+                StepRow(number: 6, text: "prefix(n) - emit n values then complete. first() / last() - single value variants.", color: .appOrange)
             }
 
             CalloutBox(style: .success, title: "debounce for search bars", contentBody: "Pair debounce(for: .milliseconds(300), scheduler: RunLoop.main) with a text field publisher to avoid firing a network request on every keystroke. The pipeline only fires 300ms after the user stops typing.")

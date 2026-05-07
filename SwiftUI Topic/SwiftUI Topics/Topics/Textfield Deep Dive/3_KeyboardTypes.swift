@@ -41,7 +41,7 @@ struct TxtKeyboardTypesVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Keyboard types", systemImage: "keyboard.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.tfOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -50,9 +50,9 @@ struct TxtKeyboardTypesVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.tfOrange : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appOrange : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.tfOrangeLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appOrangeLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -67,7 +67,7 @@ struct TxtKeyboardTypesVisual: View {
                             HStack(spacing: 10) {
                                 Image(systemName: config.icon)
                                     .font(.system(size: 14))
-                                    .foregroundStyle(Color.tfOrange)
+                                    .foregroundStyle(Color.appOrange)
                                     .frame(width: 20)
                                 TextField(config.placeholder, text: Binding(
                                     get: { values[config.label] ?? "" },
@@ -101,7 +101,7 @@ struct TxtKeyboardTypesVisual: View {
                         ]
                         ForEach(configs, id: \.label) { c in
                             HStack(spacing: 10) {
-                                Image(systemName: c.icon).font(.system(size: 13)).foregroundStyle(Color.tfOrange).frame(width: 18)
+                                Image(systemName: c.icon).font(.system(size: 13)).foregroundStyle(Color.appOrange).frame(width: 18)
                                 TextField(c.label, text: Binding(get: { values[c.label] ?? "" }, set: { values[c.label] = $0 }))
                                     .textFieldStyle(.plain).font(.system(size: 13))
                                     .textContentType(c.ct)
@@ -152,13 +152,13 @@ struct TxtKeyboardTypesExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: ".keyboardType(.emailAddress) - @ and . keys prominent. Use for email fields.", color: .tfOrange)
-                StepRow(number: 2, text: ".keyboardType(.numberPad) - digits only, no decimal. Use for PINs, OTPs.", color: .tfOrange)
-                StepRow(number: 3, text: ".keyboardType(.decimalPad) - digits + decimal point. Use for currency, measurements.", color: .tfOrange)
-                StepRow(number: 4, text: ".textContentType(.emailAddress) - signals iOS to offer autofill from Contacts and Keychain.", color: .tfOrange)
-                StepRow(number: 5, text: ".textContentType(.newPassword) - triggers strong password suggestion in iOS 12+.", color: .tfOrange)
-                StepRow(number: 6, text: ".autocorrectionDisabled() - turn off autocorrect for usernames, codes, technical terms.", color: .tfOrange)
-                StepRow(number: 7, text: ".textInputAutocapitalization(.never / .words / .sentences / .characters)", color: .tfOrange)
+                StepRow(number: 1, text: ".keyboardType(.emailAddress) - @ and . keys prominent. Use for email fields.", color: .appOrange)
+                StepRow(number: 2, text: ".keyboardType(.numberPad) - digits only, no decimal. Use for PINs, OTPs.", color: .appOrange)
+                StepRow(number: 3, text: ".keyboardType(.decimalPad) - digits + decimal point. Use for currency, measurements.", color: .appOrange)
+                StepRow(number: 4, text: ".textContentType(.emailAddress) - signals iOS to offer autofill from Contacts and Keychain.", color: .appOrange)
+                StepRow(number: 5, text: ".textContentType(.newPassword) - triggers strong password suggestion in iOS 12+.", color: .appOrange)
+                StepRow(number: 6, text: ".autocorrectionDisabled() - turn off autocorrect for usernames, codes, technical terms.", color: .appOrange)
+                StepRow(number: 7, text: ".textInputAutocapitalization(.never / .words / .sentences / .characters)", color: .appOrange)
             }
 
             CalloutBox(style: .success, title: "textContentType unlocks autofill", contentBody: "Setting both .keyboardType and .textContentType correctly enables powerful iOS autofill - passwords from iCloud Keychain, email from Contacts, phone numbers, addresses and more. Always set both for user-facing form fields.")

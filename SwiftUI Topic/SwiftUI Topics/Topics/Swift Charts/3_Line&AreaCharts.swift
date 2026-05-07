@@ -41,7 +41,7 @@ struct SCLineAreaVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Line & area charts", systemImage: "chart.line.uptrend.xyaxis")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteBlue)
+                    .foregroundStyle(Color.appBlue)
 
                 // Navigation Header
                 HStack(spacing: 8) {
@@ -51,9 +51,9 @@ struct SCLineAreaVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteBlue : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appBlue : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteBlueLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appBlueLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -74,9 +74,9 @@ struct SCLineAreaVisual: View {
                                     }
                                 }
                                 .font(.system(size: 11, weight: curveType == idx ? .semibold : .regular))
-                                .foregroundStyle(curveType == idx ? .white : .paletteBlue)
+                                .foregroundStyle(curveType == idx ? .white : .appBlue)
                                 .padding(.horizontal, 10).padding(.vertical, 5)
-                                .background(curveType == idx ? Color.paletteBlue : Color.paletteBlueLight)
+                                .background(curveType == idx ? Color.appBlue : Color.appBlueLight)
                                 .clipShape(Capsule())
                             }
                         }
@@ -87,14 +87,14 @@ struct SCLineAreaVisual: View {
                                 y: .value("Revenue", d.revenue)
                             )
                             .interpolationMethod(interpolation)
-                            .foregroundStyle(Color.paletteBlue)
+                            .foregroundStyle(Color.appBlue)
                             .lineStyle(StrokeStyle(lineWidth: 2.5))
                             
                             PointMark(
                                 x: .value("Month", d.month),
                                 y: .value("Revenue", d.revenue)
                             )
-                            .foregroundStyle(Color.paletteBlue)
+                            .foregroundStyle(Color.appBlue)
                         }
                         .frame(height: 150)
                         .id("chart-curve-\(curveType)")
@@ -105,11 +105,11 @@ struct SCLineAreaVisual: View {
                     Chart {
                         ForEach(series1, id: \.0) { (m, v) in
                             LineMark(x: .value("Month", m), y: .value("Value", v), series: .value("Series", "iOS"))
-                                .foregroundStyle(Color.paletteBlue)
+                                .foregroundStyle(Color.appBlue)
                                 .interpolationMethod(.catmullRom)
                                 .lineStyle(StrokeStyle(lineWidth: 2.5))
                             AreaMark(x: .value("Month", m), y: .value("Value", v), series: .value("Series", "iOS"))
-                                .foregroundStyle(Color.paletteBlue.opacity(0.12))
+                                .foregroundStyle(Color.appBlue.opacity(0.12))
                                 .interpolationMethod(.catmullRom)
                         }
                         ForEach(series2, id: \.0) { (m, v) in
@@ -128,19 +128,19 @@ struct SCLineAreaVisual: View {
                 default:
                     // Area fills
                     VStack(spacing: 8) {
-                        Toggle("Show area", isOn: $showArea.animation(.spring())).tint(.paletteBlue).font(.system(size: 13))
+                        Toggle("Show area", isOn: $showArea.animation(.spring())).tint(.appBlue).font(.system(size: 13))
 
                         Chart(data) { d in
                             if showArea {
                                 AreaMark(x: .value("Month", d.month), y: .value("Revenue", d.revenue))
                                     .interpolationMethod(.catmullRom)
                                     .foregroundStyle(LinearGradient(
-                                        colors: [Color.paletteBlue.opacity(0.4), Color.paletteBlue.opacity(0.02)],
+                                        colors: [Color.appBlue.opacity(0.4), Color.appBlue.opacity(0.02)],
                                         startPoint: .top, endPoint: .bottom))
                             }
                             LineMark(x: .value("Month", d.month), y: .value("Revenue", d.revenue))
                                 .interpolationMethod(.catmullRom)
-                                .foregroundStyle(Color.paletteBlue)
+                                .foregroundStyle(Color.appBlue)
                                 .lineStyle(StrokeStyle(lineWidth: 2.5))
                         }
                         .frame(height: 140)
@@ -159,11 +159,11 @@ struct SCLineAreaExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "LineMark(x:y:) - line chart. .lineStyle(StrokeStyle(lineWidth: 2)) to control thickness.", color: .paletteBlue)
-                StepRow(number: 2, text: ".interpolationMethod(.catmullRom) - smooth curves. .linear - straight segments (default).", color: .paletteBlue)
-                StepRow(number: 3, text: "AreaMark - fills below the line. Use gradient foregroundStyle for depth effect.", color: .paletteBlue)
-                StepRow(number: 4, text: "series: .value(\"S\", \"name\") - tell Charts which points belong to the same series line.", color: .paletteBlue)
-                StepRow(number: 5, text: ".lineStyle(StrokeStyle(lineWidth:dash:)) - dashed or solid line per series.", color: .paletteBlue)
+                StepRow(number: 1, text: "LineMark(x:y:) - line chart. .lineStyle(StrokeStyle(lineWidth: 2)) to control thickness.", color: .appBlue)
+                StepRow(number: 2, text: ".interpolationMethod(.catmullRom) - smooth curves. .linear - straight segments (default).", color: .appBlue)
+                StepRow(number: 3, text: "AreaMark - fills below the line. Use gradient foregroundStyle for depth effect.", color: .appBlue)
+                StepRow(number: 4, text: "series: .value(\"S\", \"name\") - tell Charts which points belong to the same series line.", color: .appBlue)
+                StepRow(number: 5, text: ".lineStyle(StrokeStyle(lineWidth:dash:)) - dashed or solid line per series.", color: .appBlue)
             }
 
             CodeBlock(code: """
@@ -174,7 +174,7 @@ Chart(data) { point in
         y: .value("Value", point.value)
     )
     .foregroundStyle(
-        LinearGradient(
+        MaskBaseGradient(
             colors: [.blue.opacity(0.4), .blue.opacity(0.02)],
             startPoint: .top, endPoint: .bottom
         )

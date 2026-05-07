@@ -38,7 +38,7 @@ struct SCScrollingVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Scrolling charts", systemImage: "scroll.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteBlue)
+                    .foregroundStyle(Color.appBlue)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -47,9 +47,9 @@ struct SCScrollingVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteBlue : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appBlue : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteBlueLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appBlueLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -62,7 +62,7 @@ struct SCScrollingVisual: View {
                     VStack(spacing: 8) {
                         Chart(longData) { d in
                             BarMark(x: .value("Month", d.month), y: .value("Revenue", d.revenue))
-                                .foregroundStyle(Color.paletteBlue.gradient)
+                                .foregroundStyle(Color.appBlue.gradient)
                                 .cornerRadius(3)
                         }
                         .chartScrollableAxes(.horizontal)
@@ -70,11 +70,11 @@ struct SCScrollingVisual: View {
                         .frame(height: 160)
 
                         HStack(spacing: 6) {
-                            Image(systemName: "arrow.left.and.right").foregroundStyle(Color.paletteBlue).font(.system(size: 11))
+                            Image(systemName: "arrow.left.and.right").foregroundStyle(Color.appBlue).font(.system(size: 11))
                             Text("Swipe horizontally - shows 6 months at a time. 18 months total.")
                                 .font(.system(size: 11)).foregroundStyle(.secondary)
                         }
-                        .padding(7).background(Color.paletteBlueLight).clipShape(RoundedRectangle(cornerRadius: 7))
+                        .padding(7).background(Color.appBlueLight).clipShape(RoundedRectangle(cornerRadius: 7))
                     }
 
                 case 1:
@@ -82,11 +82,11 @@ struct SCScrollingVisual: View {
                     VStack(spacing: 8) {
                         Chart(longData) { d in
                             LineMark(x: .value("Month", d.month), y: .value("Revenue", d.revenue))
-                                .foregroundStyle(Color.paletteBlue)
+                                .foregroundStyle(Color.appBlue)
                                 .interpolationMethod(.catmullRom)
                                 .lineStyle(StrokeStyle(lineWidth: 2.5))
                             AreaMark(x: .value("Month", d.month), y: .value("Revenue", d.revenue))
-                                .foregroundStyle(Color.paletteBlue.opacity(0.12))
+                                .foregroundStyle(Color.appBlue.opacity(0.12))
                                 .interpolationMethod(.catmullRom)
                         }
                         .chartScrollableAxes(.horizontal)
@@ -103,10 +103,10 @@ struct SCScrollingVisual: View {
                     VStack(spacing: 8) {
                         Chart(streamData, id: \.0) { point in
                             LineMark(x: .value("T", point.0), y: .value("V", point.1))
-                                .foregroundStyle(Color.paletteBlue)
+                                .foregroundStyle(Color.appBlue)
                                 .lineStyle(StrokeStyle(lineWidth: 2))
                             AreaMark(x: .value("T", point.0), y: .value("V", point.1))
-                                .foregroundStyle(Color.paletteBlue.opacity(0.15))
+                                .foregroundStyle(Color.appBlue.opacity(0.15))
                         }
                         .chartYScale(domain: 0...100)
                         .chartXAxis {
@@ -120,7 +120,7 @@ struct SCScrollingVisual: View {
                         }
                         .font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
                         .frame(maxWidth: .infinity).padding(.vertical, 10)
-                        .background(isStreaming ? Color.animCoral : Color.paletteBlue)
+                        .background(isStreaming ? Color.animCoral : Color.appBlue)
                         .clipShape(RoundedRectangle(cornerRadius: 10))
                         .buttonStyle(PressableButtonStyle())
                     }
@@ -151,8 +151,8 @@ struct SCScrollingVisual: View {
     }
 
     func codeSnip(_ t: String) -> some View {
-        Text(t).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.paletteBlue)
-            .padding(7).background(Color.paletteBlueLight).clipShape(RoundedRectangle(cornerRadius: 7))
+        Text(t).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.appBlue)
+            .padding(7).background(Color.appBlueLight).clipShape(RoundedRectangle(cornerRadius: 7))
     }
 }
 
@@ -164,11 +164,11 @@ struct SCScrollingExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: ".chartScrollableAxes(.horizontal) - enable horizontal swipe scrolling.", color: .paletteBlue)
-                StepRow(number: 2, text: ".chartXVisibleDomain(length: 6) - show exactly 6 items in the viewport at once.", color: .paletteBlue)
-                StepRow(number: 3, text: ".chartScrollPosition(x: .value(\"M\", month)) - bind scroll position to control programmatically.", color: .paletteBlue)
-                StepRow(number: 4, text: "Live data: append to @State array, Charts re-renders with animation.", color: .paletteBlue)
-                StepRow(number: 5, text: "Slide window: array.append(new); if array.count > max { array.removeFirst() }", color: .paletteBlue)
+                StepRow(number: 1, text: ".chartScrollableAxes(.horizontal) - enable horizontal swipe scrolling.", color: .appBlue)
+                StepRow(number: 2, text: ".chartXVisibleDomain(length: 6) - show exactly 6 items in the viewport at once.", color: .appBlue)
+                StepRow(number: 3, text: ".chartScrollPosition(x: .value(\"M\", month)) - bind scroll position to control programmatically.", color: .appBlue)
+                StepRow(number: 4, text: "Live data: append to @State array, Charts re-renders with animation.", color: .appBlue)
+                StepRow(number: 5, text: "Slide window: array.append(new); if array.count > max { array.removeFirst() }", color: .appBlue)
             }
 
             CodeBlock(code: """

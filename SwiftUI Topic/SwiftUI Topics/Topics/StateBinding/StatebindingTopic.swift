@@ -40,8 +40,3 @@ enum StateBindingLessons {
         Lesson(number: 8, title: "Multiple state sources",   subtitle: "Combining @State, @Binding and @Observable cleanly",            icon: "square.3.layers.3d.top.filled",          visual: AnyView(MultipleSourcesVisual()),    explanation: AnyView(MultipleSourcesExplanation())),
     ]
 }
-
-extension Color {
-    static let sbOrange      = Color(hex: "#C2570A")
-    static let sbOrangeLight = Color(hex: "#FEF3E7")
-}

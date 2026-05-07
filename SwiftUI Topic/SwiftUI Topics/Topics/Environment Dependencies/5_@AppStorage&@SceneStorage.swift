@@ -31,7 +31,7 @@ struct StorageVisual: View {
     var accentColor: Color {
         switch accentName {
         case "blue":   return Color.navBlue
-        case "purple": return Color.ssPurple
+        case "purple": return Color.appPurple
         case "orange": return Color.scrollOrange
         default:        return Color.envGreen
         }
@@ -92,7 +92,7 @@ struct StorageVisual: View {
                                         switch name {
                                         case "green": return Color.envGreen
                                         case "blue": return Color.navBlue
-                                        case "purple": return Color.ssPurple
+                                        case "purple": return Color.appPurple
                                         default: return Color.scrollOrange
                                         }
                                     }()

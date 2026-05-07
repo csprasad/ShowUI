@@ -25,7 +25,7 @@ struct SCAnnotationsVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Chart annotations", systemImage: "text.badge.plus")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.paletteBlue)
+                    .foregroundStyle(Color.appBlue)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -34,9 +34,9 @@ struct SCAnnotationsVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.paletteBlue : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appBlue : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.paletteBlueLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appBlueLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -51,7 +51,7 @@ struct SCAnnotationsVisual: View {
                             // Data bars
                             ForEach(data) { d in
                                 BarMark(x: .value("Month", d.month), y: .value("Revenue", d.revenue))
-                                    .foregroundStyle(Color.paletteBlue.opacity(0.7))
+                                    .foregroundStyle(Color.appBlue.opacity(0.7))
                                     .cornerRadius(3)
                             }
                             // Average RuleMark
@@ -85,7 +85,7 @@ struct SCAnnotationsVisual: View {
                     VStack(spacing: 8) {
                         HStack(spacing: 8) {
                             Text("Target: \(Int(threshold))").font(.system(size: 12)).foregroundStyle(.secondary).frame(width: 72)
-                            Slider(value: $threshold, in: 30...110, step: 5).tint(.paletteBlue)
+                            Slider(value: $threshold, in: 30...110, step: 5).tint(.appBlue)
                         }
 
                         Chart {
@@ -111,12 +111,12 @@ struct SCAnnotationsVisual: View {
                     // Per-bar value labels
                     Chart(data) { d in
                         BarMark(x: .value("Month", d.month), y: .value("Revenue", d.revenue))
-                            .foregroundStyle(Color.paletteBlue.gradient)
+                            .foregroundStyle(Color.appBlue.gradient)
                             .cornerRadius(4)
                             .annotation(position: .top, alignment: .center, spacing: 4) {
                                 Text("\(Int(d.revenue))")
                                     .font(.system(size: 10, weight: .semibold))
-                                    .foregroundStyle(Color.paletteBlue)
+                                    .foregroundStyle(Color.appBlue)
                             }
                         PointMark(x: .value("Month", d.month), y: .value("Revenue", d.revenue))
                             .symbolSize(0) // invisible - used for overlay positioning
@@ -137,11 +137,11 @@ struct SCAnnotationsExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "RuleMark(y: .value(\"Target\", 70)) - horizontal reference line across full chart.", color: .paletteBlue)
-                StepRow(number: 2, text: "RuleMark(x: .value(\"Event\", \"Apr\")) - vertical marker at a categorical value.", color: .paletteBlue)
-                StepRow(number: 3, text: ".annotation(position: .top, alignment: .trailing) { view } - pin a SwiftUI view to the mark.", color: .paletteBlue)
-                StepRow(number: 4, text: ".lineStyle(StrokeStyle(lineWidth:dash:)) - dashed or solid reference line.", color: .paletteBlue)
-                StepRow(number: 5, text: "BarMark .annotation(position: .top) - per-bar value labels.", color: .paletteBlue)
+                StepRow(number: 1, text: "RuleMark(y: .value(\"Target\", 70)) - horizontal reference line across full chart.", color: .appBlue)
+                StepRow(number: 2, text: "RuleMark(x: .value(\"Event\", \"Apr\")) - vertical marker at a categorical value.", color: .appBlue)
+                StepRow(number: 3, text: ".annotation(position: .top, alignment: .trailing) { view } - pin a SwiftUI view to the mark.", color: .appBlue)
+                StepRow(number: 4, text: ".lineStyle(StrokeStyle(lineWidth:dash:)) - dashed or solid reference line.", color: .appBlue)
+                StepRow(number: 5, text: "BarMark .annotation(position: .top) - per-bar value labels.", color: .appBlue)
             }
 
             CodeBlock(code: """

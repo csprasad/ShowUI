@@ -38,7 +38,7 @@ struct TestingStrategiesVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Testing strategies", systemImage: "checkmark.seal.fill")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.sdPurple)
+                    .foregroundStyle(Color.appPurple)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -47,9 +47,9 @@ struct TestingStrategiesVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.sdPurple : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appPurple : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.sdPurpleLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appPurpleLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -108,7 +108,7 @@ class TodoItemTests: XCTestCase {
                         }
                         .font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
                         .frame(maxWidth: .infinity).padding(.vertical, 10)
-                        .background(isRunning ? Color(.systemGray4) : Color.sdPurple)
+                        .background(isRunning ? Color(.systemGray4) : Color.appPurple)
                         .clipShape(RoundedRectangle(cornerRadius: 10))
                         .buttonStyle(PressableButtonStyle()).disabled(isRunning)
 
@@ -204,8 +204,8 @@ extension ModelContainer {
     }
 
     func codeBlock(_ text: String) -> some View {
-        Text(text).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.sdPurple).frame(maxWidth: .infinity, alignment: .leading)
-            .padding().background(Color.sdPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
+        Text(text).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.appPurple).frame(maxWidth: .infinity, alignment: .leading)
+            .padding().background(Color.appPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }
 
@@ -217,11 +217,11 @@ struct TestingStrategiesExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "ModelConfiguration(isStoredInMemoryOnly: true) - fresh, isolated store per test.", color: .sdPurple)
-                StepRow(number: 2, text: "Create container in setUp(), nil it in tearDown() - guarantees no cross-test contamination.", color: .sdPurple)
-                StepRow(number: 3, text: "Test service/repository classes directly - insert, fetch, and assert on the context.", color: .sdPurple)
-                StepRow(number: 4, text: "@Previewable @Query in #Preview blocks - live @Query in preview without a view model.", color: .sdPurple)
-                StepRow(number: 5, text: "ModelContainer.preview static property - seed realistic data, reuse across all previews.", color: .sdPurple)
+                StepRow(number: 1, text: "ModelConfiguration(isStoredInMemoryOnly: true) - fresh, isolated store per test.", color: .appPurple)
+                StepRow(number: 2, text: "Create container in setUp(), nil it in tearDown() - guarantees no cross-test contamination.", color: .appPurple)
+                StepRow(number: 3, text: "Test service/repository classes directly - insert, fetch, and assert on the context.", color: .appPurple)
+                StepRow(number: 4, text: "@Previewable @Query in #Preview blocks - live @Query in preview without a view model.", color: .appPurple)
+                StepRow(number: 5, text: "ModelContainer.preview static property - seed realistic data, reuse across all previews.", color: .appPurple)
             }
 
             CalloutBox(style: .success, title: "Test against real in-memory SwiftData", contentBody: "Don't mock ModelContext with protocols - create a real in-memory store. It's fast (sub-millisecond), isolated, and tests the actual SwiftData behaviour. Mocks hide real bugs like cascade rule mistakes and predicate errors.")

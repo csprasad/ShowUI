@@ -79,7 +79,7 @@ struct ConfirmationDialogVisual: View {
 
                 default:
                     // Photo options
-                    actionTrigger("Photo options", icon: "photo.fill", color: .ssPurple) { showPhotoOptions = true }
+                    actionTrigger("Photo options", icon: "photo.fill", color: .appPurple) { showPhotoOptions = true }
                         .confirmationDialog("Choose Photo Source", isPresented: $showPhotoOptions, titleVisibility: .visible) {
                             Button("Camera")           { lastAction = "Camera" }
                             Button("Photo Library")    { lastAction = "Library" }

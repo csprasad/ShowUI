@@ -36,7 +36,7 @@ struct SDRelationshipsVisual: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Relationships", systemImage: "arrow.triangle.branch")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.sdBlue)
+                    .foregroundStyle(Color.appPeriwinkle)
 
                 HStack(spacing: 8) {
                     ForEach(demos.indices, id: \.self) { i in
@@ -45,9 +45,9 @@ struct SDRelationshipsVisual: View {
                         } label: {
                             Text(demos[i])
                                 .font(.system(size: 11, weight: selectedDemo == i ? .semibold : .regular))
-                                .foregroundStyle(selectedDemo == i ? Color.sdBlue : .secondary)
+                                .foregroundStyle(selectedDemo == i ? Color.appPeriwinkle : .secondary)
                                 .frame(maxWidth: .infinity).padding(.vertical, 7)
-                                .background(selectedDemo == i ? Color.sdBlueLight : Color(.systemFill))
+                                .background(selectedDemo == i ? Color.appPeriwinkleLight : Color(.systemFill))
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(PressableButtonStyle())
@@ -91,7 +91,7 @@ struct SDRelationshipsVisual: View {
                 }
             } label: {
                 HStack(spacing: 8) {
-                    Image(systemName: "folder.fill").foregroundStyle(Color.sdBlue).font(.system(size: 14))
+                    Image(systemName: "folder.fill").foregroundStyle(Color.appPeriwinkle).font(.system(size: 14))
                     Text(project.wrappedValue.name).font(.system(size: 13, weight: .semibold))
                     Spacer()
                     Text("\(project.wrappedValue.tasks.count) tasks")
@@ -100,7 +100,7 @@ struct SDRelationshipsVisual: View {
                         .font(.system(size: 10)).foregroundStyle(.secondary)
                 }
                 .padding(.horizontal, 10).padding(.vertical, 9)
-                .background(Color.sdBlueLight.opacity(0.5))
+                .background(Color.appPeriwinkleLight.opacity(0.5))
             }
             .buttonStyle(PressableButtonStyle())
 
@@ -108,11 +108,11 @@ struct SDRelationshipsVisual: View {
                 taskEntrySection(for: project)
             }
         }
-        .background(Color.sdBlueLight)
+        .background(Color.appPeriwinkleLight)
         .clipShape(RoundedRectangle(cornerRadius: 10))
         .overlay(
             RoundedRectangle(cornerRadius: 10)
-                .stroke(selectedProject?.id == project.id ? Color.sdBlue.opacity(0.3) : Color.clear, lineWidth: 1)
+                .stroke(selectedProject?.id == project.id ? Color.appPeriwinkle.opacity(0.3) : Color.clear, lineWidth: 1)
         )
     }
 
@@ -121,7 +121,7 @@ struct SDRelationshipsVisual: View {
         VStack(spacing: 4) {
             ForEach(project.wrappedValue.tasks, id: \.self) { task in
                 HStack(spacing: 8) {
-                    Circle().fill(Color.sdBlue).frame(width: 5, height: 5).padding(.leading, 20)
+                    Circle().fill(Color.appPeriwinkle).frame(width: 5, height: 5).padding(.leading, 20)
                     Text(task).font(.system(size: 12)).foregroundStyle(.secondary)
                     Spacer()
                 }
@@ -141,12 +141,12 @@ struct SDRelationshipsVisual: View {
                         newTaskTitle = ""
                     }
                 } label: {
-                    Image(systemName: "plus.circle.fill").foregroundStyle(Color.sdBlue)
+                    Image(systemName: "plus.circle.fill").foregroundStyle(Color.appPeriwinkle)
                 }
                 .buttonStyle(PressableButtonStyle())
             }
         }
-        .padding(.bottom, 6).background(Color.sdBlueLight)
+        .padding(.bottom, 6).background(Color.appPeriwinkleLight)
         .transition(.opacity.combined(with: .move(edge: .top)))
     }
     
@@ -199,25 +199,25 @@ struct SDRelationshipsVisual: View {
     func inverseRow(from: String, to: String, fromProp: String, toProp: String, desc: String) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             HStack(spacing: 8) {
-                Text(from).font(.system(size: 10, weight: .semibold)).foregroundStyle(Color.sdBlue)
-                    .padding(.horizontal, 7).padding(.vertical, 3).background(Color.sdBlueLight).clipShape(Capsule())
+                Text(from).font(.system(size: 10, weight: .semibold)).foregroundStyle(Color.appPeriwinkle)
+                    .padding(.horizontal, 7).padding(.vertical, 3).background(Color.appPeriwinkleLight).clipShape(Capsule())
                 Image(systemName: "arrow.left.arrow.right").font(.system(size: 10)).foregroundStyle(.secondary)
                 Text(to).font(.system(size: 10, weight: .semibold)).foregroundStyle(Color(hex: "#7C3AED"))
                     .padding(.horizontal, 7).padding(.vertical, 3).background(Color(hex: "#F5F3FF")).clipShape(Capsule())
             }
             HStack(spacing: 8) {
-                Text(fromProp).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.sdBlue)
+                Text(fromProp).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color.appPeriwinkle)
                 Text("↔").foregroundStyle(.secondary)
                 Text(toProp).font(.system(size: 8, design: .monospaced)).foregroundStyle(Color(hex: "#7C3AED"))
             }
             Text(desc).font(.system(size: 10)).foregroundStyle(.secondary)
         }.frame(maxWidth: .infinity, alignment: .leading)
-            .padding(8).background(Color.sdPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
+            .padding(8).background(Color.appPurpleLight).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 
     func codeNote(_ text: String) -> some View {
-        Text(text).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.sdBlue)
-            .padding(7).background(Color.sdBlueLight).clipShape(RoundedRectangle(cornerRadius: 7))
+        Text(text).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.appPeriwinkle)
+            .padding(7).background(Color.appPeriwinkleLight).clipShape(RoundedRectangle(cornerRadius: 7))
     }
 }
 
@@ -229,11 +229,11 @@ struct SDRelationshipsExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
 
             VStack(spacing: 12) {
-                StepRow(number: 1, text: "var tasks: [Task] = [] - to-many. SwiftData creates a foreign key automatically.", color: .sdBlue)
-                StepRow(number: 2, text: "@Relationship(deleteRule: .cascade) var tasks - delete parent deletes all tasks.", color: .sdBlue)
-                StepRow(number: 3, text: "var project: Project? - to-one (optional). Back-reference maintained by SwiftData.", color: .sdBlue)
-                StepRow(number: 4, text: "Many-to-many: [Tag] on one side, [Article] on the other - SwiftData handles the join table.", color: .sdBlue)
-                StepRow(number: 5, text: "@Relationship(inverse: \\Task.$project) - explicit inverse when SwiftData can't infer it.", color: .sdBlue)
+                StepRow(number: 1, text: "var tasks: [Task] = [] - to-many. SwiftData creates a foreign key automatically.", color: .appPeriwinkle)
+                StepRow(number: 2, text: "@Relationship(deleteRule: .cascade) var tasks - delete parent deletes all tasks.", color: .appPeriwinkle)
+                StepRow(number: 3, text: "var project: Project? - to-one (optional). Back-reference maintained by SwiftData.", color: .appPeriwinkle)
+                StepRow(number: 4, text: "Many-to-many: [Tag] on one side, [Article] on the other - SwiftData handles the join table.", color: .appPeriwinkle)
+                StepRow(number: 5, text: "@Relationship(inverse: \\Task.$project) - explicit inverse when SwiftData can't infer it.", color: .appPeriwinkle)
             }
 
             CalloutBox(style: .success, title: "Inverse relationships are automatic", contentBody: "When you add an item to project.tasks, SwiftData automatically sets item.project = project on the other side. You rarely need to manage both sides manually.")
