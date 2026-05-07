@@ -1396,8 +1396,8 @@
 		C80B1C342C6646FA002ED295 /* SwiftUI Topics */ = {
 			isa = PBXGroup;
 			children = (
-				0533A0632F9B97E3003BCA73 /* DesignSystem */,
 				051695FC2EE0A5A50017DCC8 /* App */,
+				0533A0632F9B97E3003BCA73 /* DesignSystem */,
 				051FDFB82F4732330013F19E /* Extensions */,
 				05685B8D2F6A8F60004643FF /* Models */,
 				C80B1C3B2C6646FE002ED295 /* Preview Content */,
@@ -1429,10 +1429,6 @@
 		C8B046B12DBE39FA0088D969 /* Topics */ = {
 			isa = PBXGroup;
 			children = (
-				05570A392F93EE7400BB327F /* Userdefaults */,
-				054CC5A82F92240100B6B7B0 /* Combine Basics */,
-				05D7DA5C2F8E059C009BF94A /* Tipkit */,
-				0535841A2F8E2E26000BD2C1 /* Swift Charts */,
 				05E507002F8AD04900817190 /* @Observable & @State */,
 				05FBC4A92F87A5FC0033F0C3 /* AlertsSheetsTopic */,
 				0572B0CE2F8ABAA40037331F /* Animation Deep Dive */,
@@ -1441,6 +1437,7 @@
 				055545582F7273FF006086F5 /* BottomSheets */,
 				059799FC2F06585800905892 /* Buttons */,
 				05351D632F85774A00E291E8 /* Colors & Gradients */,
+				054CC5A82F92240100B6B7B0 /* Combine Basics */,
 				05685B9B2F6A8F9D004643FF /* Concurrency Lessons */,
 				05AB11CE2F8A124100C6A5C4 /* Controls Deep Dive */,
 				05A7F9862F8D681000FF7A67 /* Environment Dependencies */,
@@ -1458,10 +1455,13 @@
 				05F97AED2F882D1500205019 /* ShapesPaths */,
 				057063FD2F82291C00B2512D /* Stacks & Spacer */,
 				051C4A712F7D14140003C63A /* StateBinding */,
+				0535841A2F8E2E26000BD2C1 /* Swift Charts */,
 				059D825B2F8B8B250078221B /* SwiftData */,
 				0504643C2F8A69210092A145 /* TabviewBars */,
 				0546F0C42F817A160062C81B /* Text & Typography */,
 				0551B6632F8960E40084A2CB /* Textfield Deep Dive */,
+				05D7DA5C2F8E059C009BF94A /* Tipkit */,
+				05570A392F93EE7400BB327F /* Userdefaults */,
 				05A69F8A2F862301004663AD /* ViewModifiers */,
 			);
 			path = Topics;
