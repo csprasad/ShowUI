@@ -69,6 +69,7 @@ struct TopicRegistry {
         
         // --- N ---
         NavigationStackTopic(),
+        NavigationDeepDiveTopic(),
         
         // --- S ---
         SFSymbolsTopic(),

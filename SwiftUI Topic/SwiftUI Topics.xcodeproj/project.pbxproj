@@ -345,6 +345,15 @@
 		05E5070E2F8AD29700817190 /* 6_@Environmentwith@Observable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E5070D2F8AD28D00817190 /* 6_@Environmentwith@Observable.swift */; };
 		05E507102F8AD2BD00817190 /* 7_OldvsNew.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E5070F2F8AD2B700817190 /* 7_OldvsNew.swift */; };
 		05E507122F8AD30B00817190 /* 8_Patterns&Pitfalls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E507112F8AD30600817190 /* 8_Patterns&Pitfalls.swift */; };
+		05E74F9E2FAEFAEC0084CB7D /* 1_NavBasics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E74F992FAEFAEC0084CB7D /* 1_NavBasics.swift */; };
+		05E74F9F2FAEFAEC0084CB7D /* 7_NavDeepLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E74F9C2FAEFAEC0084CB7D /* 7_NavDeepLinks.swift */; };
+		05E74FA02FAEFAEC0084CB7D /* 3_NavPath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E74F9A2FAEFAEC0084CB7D /* 3_NavPath.swift */; };
+		05E74FA12FAEFAEC0084CB7D /* 5_SplitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E74F9B2FAEFAEC0084CB7D /* 5_SplitView.swift */; };
+		05E74FA22FAEFAEC0084CB7D /* NavigationDeepDiveTopic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E74F9D2FAEFAEC0084CB7D /* NavigationDeepDiveTopic.swift */; };
+		05E74FA42FAF9FCC0084CB7D /* 8_NavPatterns.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E74FA32FAF9FB80084CB7D /* 8_NavPatterns.swift */; };
+		05E74FA62FAFA00A0084CB7D /* 6_NavToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E74FA52FAFA0030084CB7D /* 6_NavToolbar.swift */; };
+		05E74FA82FAFA0480084CB7D /* 4_NavLinkStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E74FA72FAFA0410084CB7D /* 4_NavLinkStyle.swift */; };
+		05E74FAA2FAFA07F0084CB7D /* 2_NavDestination.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E74FA92FAFA0780084CB7D /* 2_NavDestination.swift */; };
 		05F97AEF2F882D1F00205019 /* ShapesPathsTopic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05F97AEE2F882D1E00205019 /* ShapesPathsTopic.swift */; };
 		05F97AF12F882DB700205019 /* 1_Built-inShapes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05F97AF02F882DB300205019 /* 1_Built-inShapes.swift */; };
 		05F97AF32F882E0B00205019 /* 2_Fill&Stroke.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05F97AF22F882E0600205019 /* 2_Fill&Stroke.swift */; };
@@ -707,6 +716,15 @@
 		05E5070D2F8AD28D00817190 /* 6_@Environmentwith@Observable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "6_@Environmentwith@Observable.swift"; sourceTree = "<group>"; };
 		05E5070F2F8AD2B700817190 /* 7_OldvsNew.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 7_OldvsNew.swift; sourceTree = "<group>"; };
 		05E507112F8AD30600817190 /* 8_Patterns&Pitfalls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "8_Patterns&Pitfalls.swift"; sourceTree = "<group>"; };
+		05E74F992FAEFAEC0084CB7D /* 1_NavBasics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 1_NavBasics.swift; sourceTree = "<group>"; };
+		05E74F9A2FAEFAEC0084CB7D /* 3_NavPath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 3_NavPath.swift; sourceTree = "<group>"; };
+		05E74F9B2FAEFAEC0084CB7D /* 5_SplitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 5_SplitView.swift; sourceTree = "<group>"; };
+		05E74F9C2FAEFAEC0084CB7D /* 7_NavDeepLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 7_NavDeepLinks.swift; sourceTree = "<group>"; };
+		05E74F9D2FAEFAEC0084CB7D /* NavigationDeepDiveTopic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationDeepDiveTopic.swift; sourceTree = "<group>"; };
+		05E74FA32FAF9FB80084CB7D /* 8_NavPatterns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 8_NavPatterns.swift; sourceTree = "<group>"; };
+		05E74FA52FAFA0030084CB7D /* 6_NavToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 6_NavToolbar.swift; sourceTree = "<group>"; };
+		05E74FA72FAFA0410084CB7D /* 4_NavLinkStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 4_NavLinkStyle.swift; sourceTree = "<group>"; };
+		05E74FA92FAFA0780084CB7D /* 2_NavDestination.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 2_NavDestination.swift; sourceTree = "<group>"; };
 		05F97AEE2F882D1E00205019 /* ShapesPathsTopic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShapesPathsTopic.swift; sourceTree = "<group>"; };
 		05F97AF02F882DB300205019 /* 1_Built-inShapes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "1_Built-inShapes.swift"; sourceTree = "<group>"; };
 		05F97AF22F882E0600205019 /* 2_Fill&Stroke.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "2_Fill&Stroke.swift"; sourceTree = "<group>"; };
@@ -814,6 +832,22 @@
 				051C4A872F7D17350003C63A /* 8_multipleSources.swift */,
 			);
 			path = StateBinding;
+			sourceTree = "<group>";
+		};
+		051D481D2FAEF4C600EA692F /* NavStack Deep Dive */ = {
+			isa = PBXGroup;
+			children = (
+				05E74F9D2FAEFAEC0084CB7D /* NavigationDeepDiveTopic.swift */,
+				05E74F992FAEFAEC0084CB7D /* 1_NavBasics.swift */,
+				05E74FA92FAFA0780084CB7D /* 2_NavDestination.swift */,
+				05E74F9A2FAEFAEC0084CB7D /* 3_NavPath.swift */,
+				05E74FA72FAFA0410084CB7D /* 4_NavLinkStyle.swift */,
+				05E74F9B2FAEFAEC0084CB7D /* 5_SplitView.swift */,
+				05E74FA52FAFA0030084CB7D /* 6_NavToolbar.swift */,
+				05E74F9C2FAEFAEC0084CB7D /* 7_NavDeepLinks.swift */,
+				05E74FA32FAF9FB80084CB7D /* 8_NavPatterns.swift */,
+			);
+			path = "NavStack Deep Dive";
 			sourceTree = "<group>";
 		};
 		051FDFB82F4732330013F19E /* Extensions */ = {
@@ -1429,6 +1463,7 @@
 		C8B046B12DBE39FA0088D969 /* Topics */ = {
 			isa = PBXGroup;
 			children = (
+				051D481D2FAEF4C600EA692F /* NavStack Deep Dive */,
 				05E507002F8AD04900817190 /* @Observable & @State */,
 				05FBC4A92F87A5FC0033F0C3 /* AlertsSheetsTopic */,
 				0572B0CE2F8ABAA40037331F /* Animation Deep Dive */,
@@ -1656,6 +1691,7 @@
 				05D7DA622F8E062D009BF94A /* 2_TipViewInlineTips.swift in Sources */,
 				05A69F942F862420004663AD /* 4_ViewExtensions.swift in Sources */,
 				050464402F8A6A310092A145 /* 1_TabViewBasics.swift in Sources */,
+				05E74FA42FAF9FCC0084CB7D /* 8_NavPatterns.swift in Sources */,
 				0572B0D22F8ABADC0037331F /* 1_AnimationTypes.swift in Sources */,
 				05AB11D22F8A130F00C6A5C4 /* 1_ToggleDeepDive.swift in Sources */,
 				054ED8D02F71194B003BA047 /* 1_renderingmodes.swift in Sources */,
@@ -1717,6 +1753,7 @@
 				051191922F6FE9EE0089F2FF /* 11_ scrollanim.swift in Sources */,
 				051191882F6FE2300089F2FF /* AnimationsTopic.swift in Sources */,
 				05F97AEF2F882D1F00205019 /* ShapesPathsTopic.swift in Sources */,
+				05E74FA62FAFA00A0084CB7D /* 6_NavToolbar.swift in Sources */,
 				05D7DA6A2F8E07F5009BF94A /* 6_TipCustomisation.swift in Sources */,
 				05351D752F85794100E291E8 /* 8_ColorHarmony.swift in Sources */,
 				05B149812F7F91CC00F00B04 /* 6_navigationSplitView.swift in Sources */,
@@ -1747,6 +1784,11 @@
 				05ADDCC62F83BEEA001F2DA9 /* 5_rotate.swift in Sources */,
 				05ADDCC72F83BEEA001F2DA9 /* 8_custom&State.swift in Sources */,
 				05ADDCC82F83BEEA001F2DA9 /* 3_drag.swift in Sources */,
+				05E74F9E2FAEFAEC0084CB7D /* 1_NavBasics.swift in Sources */,
+				05E74F9F2FAEFAEC0084CB7D /* 7_NavDeepLinks.swift in Sources */,
+				05E74FA02FAEFAEC0084CB7D /* 3_NavPath.swift in Sources */,
+				05E74FA12FAEFAEC0084CB7D /* 5_SplitView.swift in Sources */,
+				05E74FA22FAEFAEC0084CB7D /* NavigationDeepDiveTopic.swift in Sources */,
 				0551B6752F8963170084A2CB /* 8_TextFieldInLists.swift in Sources */,
 				05ADDCC92F83BEEA001F2DA9 /* 4_magnify.swift in Sources */,
 				0535841C2F8E2E3C000BD2C1 /* SwiftChartsTopic.swift in Sources */,
@@ -1806,8 +1848,10 @@
 				0546F0C62F817A270062C81B /* TextTypographyTopic.swift in Sources */,
 				050464422F8A6B0E0092A145 /* 2_ProgrammaticSelection.swift in Sources */,
 				05AED11B2F80E6B800E3C2BE /* 4_SwipeActions.swift in Sources */,
+				05E74FAA2FAFA07F0084CB7D /* 2_NavDestination.swift in Sources */,
 				05685B9D2F6A8F9D004643FF /* 2_Concurrent.swift in Sources */,
 				058836672F82CFFB0041B682 /* 8_LayoutPriority.swift in Sources */,
+				05E74FA82FAFA0480084CB7D /* 4_NavLinkStyle.swift in Sources */,
 				05AB11DE2F8A152F00C6A5C4 /* 7_StepperDeepDive.swift in Sources */,
 				0546F0CC2F817C5F0062C81B /* 3_TextTruncation.swift in Sources */,
 				05685BB12F6AAF1A004643FF /* TopicRegistry.swift in Sources */,
