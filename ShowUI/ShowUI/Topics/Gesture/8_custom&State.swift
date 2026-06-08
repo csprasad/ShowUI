@@ -191,7 +191,7 @@ struct CustomGestureExplanation: View {
 
             CalloutBox(style: .info, title: "Scrubbing pattern", contentBody: "A DragGesture where translation.width controls a value is called 'scrubbing' - the interaction Apple uses in video playback and the iOS Clock app. It's much more precise than a slider for fine-grained control.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // @GestureState - auto-resets on gesture end
 @GestureState private var dragAmount = CGSize.zero
 @State private var position = CGSize.zero

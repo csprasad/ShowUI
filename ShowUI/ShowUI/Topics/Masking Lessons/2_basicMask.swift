@@ -82,7 +82,7 @@ struct BasicMaskExplanation: View {
 
             CalloutBox(style: .warning, title: "Color doesn't matter, Opacity does", contentBody: "A red circle and a white circle produce identical masks. What matters is the alpha channel, not the color. Use black for hidden, white for visible.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // SF Symbol as mask
 MaskBaseGradient()
     .mask {

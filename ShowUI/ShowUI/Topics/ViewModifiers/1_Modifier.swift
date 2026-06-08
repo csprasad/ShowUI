@@ -141,7 +141,7 @@ struct WhatIsModifierExplanation: View {
 
             CalloutBox(style: .info, title: "Modifiers create a view tree", contentBody: "Text(\"Hi\").padding().background(.blue) creates: BackgroundView(PaddingView(Text(\"Hi\"))). SwiftUI renders this nested structure. Understanding this helps explain why modifier order matters so much.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Each modifier wraps the previous view
 Text("Hello")
     .padding(16)           // PaddingView(Text)

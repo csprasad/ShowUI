@@ -143,7 +143,7 @@ struct AlignmentGuideExplanation: View {
 
             CalloutBox(style: .info, title: "alignmentGuide for creative layouts", contentBody: ".alignmentGuide lets you shift where a view 'thinks' its alignment edge is, without changing its visual position in isolation. This is how you create overlapping or offset layouts.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Basic stack alignment
 VStack(alignment: .trailing) {
     Text("Short")

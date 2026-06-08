@@ -189,7 +189,7 @@ struct FormattedFieldsExplanation: View {
 
             CalloutBox(style: .info, title: "Custom ParseableFormatStyle", contentBody: "Implement ParseableFormatStyle with format(_ value:) and a ParseStrategy for completely custom input - hex numbers, country codes, custom date formats, or any domain type. The field handles display and parsing automatically.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Currency
 @State private var amount: Double = 0
 TextField("Price", value: $amount, format: .currency(code: "USD"))

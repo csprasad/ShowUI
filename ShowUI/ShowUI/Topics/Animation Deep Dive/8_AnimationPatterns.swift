@@ -219,7 +219,7 @@ struct AnimPatternsExplanation: View {
 
             CalloutBox(style: .info, title: "Performance: scale/opacity over layout", contentBody: "Animating .offset(), .scaleEffect(), .opacity(), and .rotationEffect() is cheap - rendered by Core Animation without layout passes. Animating .frame(), .padding(), .font(size:) triggers layout passes per frame - expensive for many views.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Stagger - delay per item
 ForEach(items.indices, id: \\.self) { i in
     ItemView(item: items[i])

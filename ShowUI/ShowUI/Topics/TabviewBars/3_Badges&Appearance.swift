@@ -171,7 +171,7 @@ struct TVBadgesExplanation: View {
 
             CalloutBox(style: .info, title: ".badge on the tab view, not TabView", contentBody: ".badge is applied to the child view inside TabView: HomeView().badge(3), not TabView { }.badge(3). Each tab item gets its own badge independently.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 TabView(selection: $selected) {
     HomeView()
         .tabItem { Label("Home", systemImage: "house") }

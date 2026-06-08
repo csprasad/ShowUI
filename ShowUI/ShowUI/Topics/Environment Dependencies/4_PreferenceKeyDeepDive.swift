@@ -196,7 +196,7 @@ struct PreferenceKeyDeepExplanation: View {
 
             CalloutBox(style: .warning, title: "Don't create feedback loops", contentBody: "Writing a @State value inside .onPreferenceChange and using that @State to size a view that contains the preference writer creates a layout loop. Always write preference values from non-layout-affecting backgrounds (Color.clear), not from the view itself.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // 1. Declare
 struct MaxWidthKey: PreferenceKey {
     static var defaultValue: CGFloat = 0

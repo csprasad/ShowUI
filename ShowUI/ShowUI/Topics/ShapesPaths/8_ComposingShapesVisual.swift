@@ -205,5 +205,5 @@ combined.addPath(innerPath)
 // Alias to avoid duplication
 private struct CodeCode: View {
     let code: String
-    var body: some View { CodeBlock(code: code) }
+    var body: some View { codeBlock(code: code) }
 }

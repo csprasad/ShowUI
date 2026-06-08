@@ -100,7 +100,7 @@ struct PinnedHeadersExplanation: View {
 
             CalloutBox(style: .success, title: "Material background on pinned headers", contentBody: "When a pinned header sits above scrolling content, use .background(.regularMaterial) on the header view. This gives the frosted-glass look that makes it clear content is scrolling behind it.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 LazyVGrid(
     columns: columns,
     spacing: 8,

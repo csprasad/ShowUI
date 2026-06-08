@@ -140,7 +140,7 @@ struct TopicDetailView: View {
         var seen = [String]()
         var dict = [String: [AnyLesson]]()
         for lesson in topic.lessons {
-            let key = lesson.section ?? ""
+            guard let key = lesson.section else { continue }
             if !seen.contains(key) { seen.append(key) }
             dict[key, default: []].append(lesson)
         }

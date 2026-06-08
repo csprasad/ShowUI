@@ -101,7 +101,7 @@ struct BlendIntroExplanation: View {
 
             CalloutBox(style: .warning, title: "Requires something behind it", contentBody: "A blend mode on a view with nothing behind it has no visible effect. The mode only activates when pixels from two layers overlap.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 ZStack {
     Image("photo")
         .resizable()

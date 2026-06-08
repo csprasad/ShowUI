@@ -114,7 +114,7 @@ struct LongPressGestureExplanation: View {
 
             CalloutBox(style: .info, title: "Combine with haptics", contentBody: "UIImpactFeedbackGenerator or sensoryFeedback(.impact) when the long press completes makes the interaction feel native. Trigger it in onEnded.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @State private var isPressed = false
 
 // Simple long press

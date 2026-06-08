@@ -173,7 +173,7 @@ struct TrimExplanation: View {
 
             CalloutBox(style: .success, title: "The progress ring pattern", contentBody: "Circle() track + Circle().trim(from:0, to:progress) foreground + .rotationEffect(-.degrees(90)) is the standard iOS progress ring. Use .stroke with .lineCap: .round for the polished Apple Watch look.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Progress ring
 ZStack {
     // Track

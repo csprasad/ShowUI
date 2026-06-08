@@ -229,7 +229,7 @@ struct SDPredicatesExplanation: View {
 
             CalloutBox(style: .warning, title: "#Predicate is compiled - not all Swift works", contentBody: "#Predicate compiles to SQL - not every Swift expression is supported. Avoid method calls, initializers, or complex logic. Stick to comparisons (==, !=, <, >, <=, >=), boolean operators, and .contains() on strings.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Basic predicate
 let activePredicate = #Predicate<TodoItem> { item in
     item.isCompleted == false

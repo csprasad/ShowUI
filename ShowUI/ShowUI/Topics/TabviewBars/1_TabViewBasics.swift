@@ -156,7 +156,7 @@ struct TVBasicsExplanation: View {
 
             CalloutBox(style: .warning, title: ".tabItem only accepts Label, Text or Image", contentBody: "Only Label(title:systemImage:), Text, and Image work inside .tabItem. Any other view - VStack, HStack, custom views - is silently ignored. For custom tab bars, build your own (Lesson 6).")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 enum Tab { case home, search, profile }
 @State private var selected: Tab = .home
 

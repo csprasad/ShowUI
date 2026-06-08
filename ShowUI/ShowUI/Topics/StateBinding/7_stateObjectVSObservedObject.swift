@@ -167,7 +167,7 @@ struct StateObjectExplanation: View {
 
             CalloutBox(style: .info, title: "With @Observable (iOS 17+)", contentBody: "The distinction is simpler: @State owns (creates and stores), plain var references. No need for @StateObject or @ObservedObject with @Observable classes.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // ---- Modern API (@Observable, iOS 17+) ----
 
 // Owner - creates the model

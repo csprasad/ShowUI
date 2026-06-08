@@ -127,7 +127,7 @@ struct TapGestureExplanation: View {
 
             CalloutBox(style: .info, title: "SpatialTapGesture for location", contentBody: "TapGesture doesn't tell you where the tap happened. SpatialTapGesture(count:coordinateSpace:) gives you a CGPoint so you can respond at the tap location - useful for placing objects on a canvas.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Single tap
 Text("Tap me")
     .onTapGesture { print("tapped") }

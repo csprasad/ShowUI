@@ -188,7 +188,7 @@ struct ScrollModifiersExplanation: View {
 
             CalloutBox(style: .success, title: ".contentMargins vs .padding in scroll views", contentBody: ".padding inside a scroll view doesn't extend to the edges - the first/last items still clip. .contentMargins(.horizontal, 16) correctly pads both the content and the scroll position so first/last items are fully visible.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Clip shadows outside scroll frame
 ScrollView(.horizontal) {
     carouselCards

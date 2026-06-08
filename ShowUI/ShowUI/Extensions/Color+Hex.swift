@@ -11,9 +11,20 @@
 
 import SwiftUI
 
-// MARK: - Color Hex Extension
+// MARK: - Creates a Color from a hex string.
+///
+/// Supports 3, 6, or 8-digit hex formats:
+/// - 3 digits: RGB (e.g., "F0A" → #FF00AA)
+/// - 6 digits: RRGGBB (e.g., "FF00AA")
+/// - 8 digits: AARRGGBB (e.g., "80FF00AA")
+///
+/// Non-alphanumeric characters (like `#`) are automatically trimmed.
+/// Invalid or unsupported formats fall back to opaque black.
+///
+/// - Parameter hex: The hex color string to parse
+///
 extension Color {
-    init(hex: String) {
+    public init(hex: String) {
         let hex = hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)
         var int: UInt64 = 0
         Scanner(string: hex).scanHexInt64(&int)

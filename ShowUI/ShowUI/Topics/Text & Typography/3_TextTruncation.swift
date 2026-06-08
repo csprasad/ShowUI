@@ -57,7 +57,7 @@ struct TextTruncationExplanation: View {
             StepRow(number: 1, text: ".lineLimit(n) restricts text to a specific number of lines.", color: Color(hex: "#1D9E75"))
             StepRow(number: 2, text: ".truncationMode determines where the '...' appears.", color: Color(hex: "#1D9E75"))
 
-            CodeBlock(code: """
+            codeBlock(code: """
 Text("Long string...")
     .lineLimit(2)
     .truncationMode(.middle)

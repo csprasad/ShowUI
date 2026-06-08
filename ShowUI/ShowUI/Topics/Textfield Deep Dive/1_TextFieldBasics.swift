@@ -162,7 +162,7 @@ struct TFBasicsExplanation: View {
 
             CalloutBox(style: .info, title: "Floating label pattern", contentBody: "SwiftUI doesn't provide a floating label field natively. Build it with ZStack, animating the label's font size and y-offset based on whether the field is empty. Combine with .animation(.spring()) for smooth transition.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Basic
 TextField("Full name", text: $name)
     .textFieldStyle(.roundedBorder)

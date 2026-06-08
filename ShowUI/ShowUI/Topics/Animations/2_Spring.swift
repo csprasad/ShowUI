@@ -176,7 +176,7 @@ struct SpringExplanation: View {
 
             CalloutBox(style: .info, title: "bounce parameter", contentBody: "0.0 = critically damped (no overshoot). 0.3 = light bounce. 1.0 = very springy. Values above 1 are allowed but rarely useful.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Semantic presets - use these first
 .smooth          // calm, no bounce
 .snappy          // quick, minimal bounce

@@ -205,7 +205,7 @@ struct CBTimerNotifExplanation: View {
                 StepRow(number: 5, text: "Keyboard height: observe keyboardWillShow + keyboardWillHide, merge, compactMap height.", color: .appOrange)
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Timer - 1s tick
 let timer = Timer.publish(every: 1, on: .main, in: .common)
     .autoconnect()

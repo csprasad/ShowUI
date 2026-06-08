@@ -196,7 +196,7 @@ struct PreferenceKeyExplanation: View {
 
             CalloutBox(style: .info, title: "Use the background trick to avoid layout issues", contentBody: ".background(GeometryReader { geo in Color.clear.preference(key:…, value: geo.size.width) }) reads the view's size without the GeometryReader affecting the view's own layout contribution.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // 1. Declare the key
 struct MaxWidthKey: PreferenceKey {
     static var defaultValue: CGFloat = 0

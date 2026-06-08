@@ -144,7 +144,7 @@ struct LazyHGridBasicsExplanation: View {
 
             CalloutBox(style: .success, title: "Single-row LazyHGrid = shelf", contentBody: "A single-row LazyHGrid with fixed-width cells is the cleanest way to build a horizontally scrolling shelf. Much more efficient than HStack for large item counts - cells are lazy.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Single-row carousel / shelf
 let rows = [GridItem(.fixed(120))]
 

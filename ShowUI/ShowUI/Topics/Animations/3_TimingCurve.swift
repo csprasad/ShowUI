@@ -196,7 +196,7 @@ struct TimingCurveExplanation: View {
 
             CalloutBox(style: .info, title: "Rule of thumb", contentBody: "easeOut for things entering, easeIn for things leaving, easeInOut for things changing in place. Spring covers most other cases.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 .linear(duration: 0.4)
 .easeIn(duration: 0.3)
 .easeOut(duration: 0.4)

@@ -181,7 +181,7 @@ struct FormTextFieldExplanation: View {
 
             CalloutBox(style: .success, title: "Focus chain for smooth UX", contentBody: "Set up a @FocusState enum and .onSubmit { focusedField = .next } to advance through form fields on Return. This matches the expected iOS behavior and makes forms feel native.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 enum Field: Hashable { case name, email, password }
 @FocusState private var focus: Field?
 

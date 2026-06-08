@@ -171,7 +171,7 @@ struct ScrollBasicsExplanation: View {
 
             CalloutBox(style: .info, title: "ScrollView doesn't clip by default", contentBody: "Content inside a ScrollView expands to its natural size - there's no implicit clipping. This is why LazyVGrid and LazyHStack work: they're inside a ScrollView so they can be as tall/wide as needed.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Vertical (default)
 ScrollView {
     VStack { content }

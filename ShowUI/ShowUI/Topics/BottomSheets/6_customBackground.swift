@@ -166,7 +166,7 @@ struct CustomBackgroundExplanation: View {
 
             CalloutBox(style: .success, title: "Large corner radius for modern feel", contentBody: ".presentationCornerRadius(32) with a white or light background gives sheets the modern iOS Maps look. Combine with .presentationDragIndicator(.visible) for the complete effect.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 .sheet(isPresented: $show) {
     SheetContent()
         // Background material

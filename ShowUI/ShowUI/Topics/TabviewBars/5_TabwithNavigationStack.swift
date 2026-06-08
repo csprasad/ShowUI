@@ -202,7 +202,7 @@ struct TVWithNavExplanation: View {
 
             CalloutBox(style: .warning, title: "Don't put NavigationStack outside TabView", contentBody: "NavigationStack outside TabView means the tab bar disappears on push - the navigation overlays everything including the tab bar. Always put NavigationStack inside each tab, not wrapping TabView.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // ✓ Correct - NavigationStack inside tab
 @State private var homePath = NavigationPath()
 @State private var selected = Tab.home

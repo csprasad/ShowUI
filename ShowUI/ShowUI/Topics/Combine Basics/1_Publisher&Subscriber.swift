@@ -266,7 +266,7 @@ struct CBPubSubExplanation: View {
 
             CalloutBox(style: .danger, title: "Store the AnyCancellable", contentBody: "If you discard the AnyCancellable returned by .sink(), the subscription immediately cancels and you'll receive no values. Always store it: assign to a property, or call .store(in: &cancellables) on a Set<AnyCancellable>.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 import Combine
 
 var cancellables = Set<AnyCancellable>()

@@ -157,7 +157,7 @@ struct ColorSystemExplanation: View {
 
             CalloutBox(style: .info, title: "Asset catalog colors are the best of both", contentBody: "Define colors in the asset catalog with light and dark variants. Access them with Color(\"MyColorName\") - they adapt to dark mode like semantic colors but let you use any specific hex values you need.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Adaptive semantic colors - always prefer these for UI
 Text("Hello").foregroundStyle(.primary)
 Rectangle().fill(Color(.systemBackground))

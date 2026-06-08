@@ -229,7 +229,7 @@ struct FullScreenCoverExplanation: View {
 
             CalloutBox(style: .danger, title: "Always provide a way to close", contentBody: "Unlike .sheet, users cannot swipe down to dismiss a fullScreenCover. If you don't add a close button, users are trapped. App Review will reject apps with inaccessible full screen covers.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 .fullScreenCover(isPresented: $showOnboarding) {
     OnboardingFlow()
 }

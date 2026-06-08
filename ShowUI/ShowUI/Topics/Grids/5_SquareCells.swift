@@ -148,7 +148,7 @@ struct SquareCellsExplanation: View {
 
             CalloutBox(style: .info, title: "GeometryReader for exact dimensions", contentBody: "Use GeometryReader when you need to pass the cell size to a child view - for example, to size a Canvas drawing or position overlay elements precisely relative to cell size.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Simplest - square with aspectRatio
 LazyVGrid(columns: columns, spacing: 8) {
     ForEach(items) { item in

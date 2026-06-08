@@ -238,7 +238,7 @@ struct ListPerformanceExplanation: View {
 
             CalloutBox(style: .info, title: "When LazyVStack beats List", contentBody: "LazyVStack inside ScrollView when you need: custom spacing between items, no separator lines, horizontal padding that List won't give, or views mixed with non-row content above and below.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // List - system styling, lazy, editing support
 List(items) { item in
     ItemRow(item: item)

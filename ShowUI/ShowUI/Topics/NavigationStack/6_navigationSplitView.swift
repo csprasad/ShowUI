@@ -191,7 +191,7 @@ struct SplitViewExplanation: View {
 
             CalloutBox(style: .info, title: "Selection drives detail", contentBody: "The pattern is: optional @State var selected: Item? The sidebar sets this on tap, the detail reads it. When nil, show a placeholder - 'Select an item'. When non-nil, show the content.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @State private var selectedCategory: Category?
 @State private var selectedItem: Item?
 

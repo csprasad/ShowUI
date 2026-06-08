@@ -238,7 +238,7 @@ struct ColorHarmonyExplanation: View {
 
             CalloutBox(style: .success, title: "Build semantic color tokens", contentBody: "Define your app as named tokens - brand.primary, brand.secondary, surface.background, text.primary. This makes dark mode, rebranding, and accessibility easy. Store them in the asset catalog with light/dark variants.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Generate tints and shades
 let baseHue = 0.6  // blue
 

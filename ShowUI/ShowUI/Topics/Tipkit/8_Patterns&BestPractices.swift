@@ -233,7 +233,7 @@ struct TKPatternsExplanation: View {
 
             CalloutBox(style: .info, title: "Tips are not tutorials", contentBody: "TipKit is for feature discovery - highlighting things users might not find on their own. Don't use it to explain basic navigation or required steps. Those belong in onboarding screens, not tips. Tips are for the 'did you know?' moments.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Production app pattern - full setup
 @main struct MyApp: App {
     init() {

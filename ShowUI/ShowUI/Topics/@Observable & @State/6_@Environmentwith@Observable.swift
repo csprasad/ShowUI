@@ -202,7 +202,7 @@ struct EnvironmentModelsExplanation: View {
 
             CalloutBox(style: .info, title: "Environment for truly global models", contentBody: "Only inject via environment if the model is needed by many views at different levels of the tree. For models needed by only 2-3 closely related views, passing as a parameter is cleaner and easier to reason about.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Root - own and inject the model
 struct RootView: View {
     @State private var settings = AppSettings()

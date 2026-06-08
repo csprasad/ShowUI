@@ -275,7 +275,7 @@ struct ClippingExplanation: View {
 
             CalloutBox(style: .warning, title: "Overlay order - after clipShape", contentBody: "Put .overlay() AFTER .clipShape(). If you overlay first, the overlay gets clipped too. The border/ring should always sit on top of the clipped image, following its shape outline.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Circular avatar
 Image("avatar")
     .resizable()

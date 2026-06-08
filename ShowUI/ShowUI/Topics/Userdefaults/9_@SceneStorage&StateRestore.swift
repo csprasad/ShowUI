@@ -169,7 +169,7 @@ struct UDSceneStorageExplanation: View {
 
             CalloutBox(style: .success, title: "Perfect for draft preservation", contentBody: "@SceneStorage(\"draft\") var draft = \"\" is the easiest way to save a text draft. When the user backgrounds the app, edits the draft, then the OS kills the app, on return they'll find their draft exactly where they left it — with one line of code.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 struct ComposeView: View {
     @SceneStorage("composeDraft") var draft  = ""
     @SceneStorage("composeTab")   var tab    = 0

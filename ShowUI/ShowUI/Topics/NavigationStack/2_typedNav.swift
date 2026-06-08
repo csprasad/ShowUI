@@ -186,7 +186,7 @@ struct TypedNavExplanation: View {
 
             CalloutBox(style: .info, title: "Types must be Hashable", contentBody: "The value you push must conform to Hashable (and ideally Codable for path restoration). Structs conforming to Hashable work perfectly. Add id, name, and a manual hash if needed.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Register destinations once at the stack
 NavigationStack(path: $path) {
     List(categories) { category in

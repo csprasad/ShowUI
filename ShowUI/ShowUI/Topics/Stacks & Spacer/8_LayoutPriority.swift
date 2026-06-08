@@ -156,7 +156,7 @@ struct LayoutPriorityExplanation: View {
 
             CalloutBox(style: .info, title: "fixedSize() is the nuclear option", contentBody: ".fixedSize() tells a view to ignore its parent's size offer entirely and use its ideal size. The view will overflow rather than shrink. Useful when a view must never truncate - like a critical label - but use carefully.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Without priority - both truncate equally
 HStack {
     Text("Important long title")  // truncates at same rate

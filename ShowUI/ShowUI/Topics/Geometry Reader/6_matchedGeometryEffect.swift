@@ -170,7 +170,7 @@ struct MatchedGeoExplanation: View {
 
             CalloutBox(style: .warning, title: "Only one view active at a time", contentBody: "matchedGeometryEffect works best when exactly one view with a given ID is in the hierarchy at once - use if/else to swap between them. Two simultaneously-visible matching views can cause layout warnings.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @Namespace private var ns
 @State private var isExpanded = false
 

@@ -202,7 +202,7 @@ struct CanvasExplanation: View {
 
             CalloutBox(style: .info, title: "Drawing symbols in Canvas", contentBody: "Canvas can draw SwiftUI views as symbols: let image = ctx.resolve(Image(systemName: \"star.fill\")); ctx.draw(image, at: point). This lets you place SF Symbols, Text, or custom views precisely in the canvas.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 Canvas { context, size in
     // Fill circles
     for point in points {

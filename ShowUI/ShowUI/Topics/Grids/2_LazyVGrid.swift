@@ -123,7 +123,7 @@ struct LazyVGridBasicsExplanation: View {
 
             CalloutBox(style: .warning, title: "Always wrap in ScrollView", contentBody: "LazyVGrid doesn't scroll by itself - it just lays out content vertically. Wrap it in ScrollView { LazyVGrid { } } to make it scrollable. The LazyVGrid will expand to fit all its content inside the ScrollView.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 let columns = Array(
     repeating: GridItem(.flexible(), spacing: 8),
     count: 3

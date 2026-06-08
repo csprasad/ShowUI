@@ -226,7 +226,7 @@ struct TestingStrategiesExplanation: View {
 
             CalloutBox(style: .success, title: "Test against real in-memory SwiftData", contentBody: "Don't mock ModelContext with protocols - create a real in-memory store. It's fast (sub-millisecond), isolated, and tests the actual SwiftData behaviour. Mocks hide real bugs like cascade rule mistakes and predicate errors.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 class TodoServiceTests: XCTestCase {
     var container: ModelContainer!
     var context: ModelContext!

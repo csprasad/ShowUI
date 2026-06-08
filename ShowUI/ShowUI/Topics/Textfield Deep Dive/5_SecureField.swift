@@ -236,7 +236,7 @@ struct SecureFieldExplanation: View {
 
             CalloutBox(style: .warning, title: "Focus is lost when swapping field types", contentBody: "SwiftUI treats SecureField and TextField as different views. Switching between them with if/else destroys one and creates the other - focus is lost. Store @FocusState and re-set it to true immediately after the toggle.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @State private var password = ""
 @State private var showPassword = false
 @FocusState private var isFocused: Bool

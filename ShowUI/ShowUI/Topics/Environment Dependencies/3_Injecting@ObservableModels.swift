@@ -290,7 +290,7 @@ struct InjectObservableExplanation: View {
 
             CalloutBox(style: .warning, title: "@Environment crashes if not injected", contentBody: "@Environment(Store.self) crashes at runtime if Store was never injected. Use the optional variant @Environment(Store.self) var store? - nil if not present. Always inject at the root for app-wide models.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Root - own and inject
 @main struct App: App {
     @State private var cart    = CartStore()

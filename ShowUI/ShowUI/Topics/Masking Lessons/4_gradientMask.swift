@@ -133,7 +133,7 @@ struct GradientMaskExplanation: View {
 
             CalloutBox(style: .success, title: "Common use case", contentBody: "Fading the bottom of a list or image into the background, or vice versa, is a common use case. This is why SwiftUI ships with GradientMask, which makes it easy to apply a black-to-white gradient mask from bottom to top so content fades out naturally.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Fade bottom of image into background
 Image("photo")
     .resizable()

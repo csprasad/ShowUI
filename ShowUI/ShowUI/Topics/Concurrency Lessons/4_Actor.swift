@@ -189,7 +189,7 @@ struct ActorExplanation: View {
 
             CalloutBox(style: .warning, title: "Actor reentrancy", contentBody: "If your actor method contains an await, another task can enter while the first is suspended. Always complete your read + write in a single non-suspending step.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 actor BankAccount {
     private var balance = 100
 

@@ -173,7 +173,7 @@ struct PaddingOffsetExplanation: View {
 
             CalloutBox(style: .info, title: "Padding order matters", contentBody: ".background() then .padding() - padding is outside the background. .padding() then .background() - background extends into the padding area. The order changes the visual result.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Padding - affects layout space
 Text("Hello")
     .padding(16)          // 16pt all sides

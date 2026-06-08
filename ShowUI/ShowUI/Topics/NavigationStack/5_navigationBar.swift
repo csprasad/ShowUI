@@ -191,7 +191,7 @@ struct NavBarExplanation: View {
 
             CalloutBox(style: .warning, title: "Each screen sets its own bar", contentBody: "When you navigate to a detail view, its .navigationTitle and .toolbar modifiers replace the previous screen's bar. The back button is added automatically - you don't configure it in the destination.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 List(items) { item in
     NavigationLink(value: item) { Text(item.name) }
 }

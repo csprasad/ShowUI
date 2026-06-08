@@ -163,7 +163,7 @@ struct TxtKeyboardTypesExplanation: View {
 
             CalloutBox(style: .success, title: "textContentType unlocks autofill", contentBody: "Setting both .keyboardType and .textContentType correctly enables powerful iOS autofill - passwords from iCloud Keychain, email from Contacts, phone numbers, addresses and more. Always set both for user-facing form fields.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Email field - full hints
 TextField("Email", text: $email)
     .keyboardType(.emailAddress)

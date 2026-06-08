@@ -107,7 +107,7 @@ struct TextPrivacyExplanation: View {
                 StepRow(number: 3, text: "Redaction is hierarchical: applying it to a VStack affects all children automatically.", color: Color.animTeal)
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Enable Copy/Paste menu
 Text("Interactive Content")
     .textSelection(.enabled)

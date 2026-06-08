@@ -172,7 +172,7 @@ struct ModifierOrderExplanation: View {
 
             CalloutBox(style: .info, title: "Mental model: read bottom to top", contentBody: "When reasoning about modifier order, read from the inside out. The innermost modifier (closest to the view) is applied first. The outermost modifier (last in the chain) wraps everything else.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // ✓ Padding inside background
 Text("Card")
     .padding(16)         // space inside blue area

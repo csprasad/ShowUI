@@ -238,7 +238,7 @@ struct TKEventsExplanation: View {
 
             CalloutBox(style: .info, title: "Events are persisted automatically", contentBody: "Event donations are stored in the TipKit datastore and persist across launches. You don't need to track them yourself - TipKit counts total lifetime donations and uses them to evaluate rules.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 struct FilterTip: Tip {
     // Event - counts occurrences
     static let searchPerformed = Event(id: "searchPerformed")

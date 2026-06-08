@@ -170,7 +170,7 @@ struct GestureCompositionExplanation: View {
 
             CalloutBox(style: .success, title: "sequenced for drag-to-reorder", contentBody: "LongPressGesture().sequenced(before: DragGesture()) is the standard drag-to-reorder pattern. The item 'unlocks' on long press (showing visual feedback), then the subsequent drag moves it.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // .sequenced - long press THEN drag
 LongPressGesture(minimumDuration: 0.5)
     .sequenced(before: DragGesture())

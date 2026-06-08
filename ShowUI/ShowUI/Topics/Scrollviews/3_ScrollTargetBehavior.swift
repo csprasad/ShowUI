@@ -179,7 +179,7 @@ struct ScrollTargetExplanation: View {
 
             CalloutBox(style: .success, title: "viewAligned is the modern carousel", contentBody: ".scrollTargetBehavior(.viewAligned) with .scrollTargetLayout() is the correct iOS 17+ way to build a snapping carousel. Much cleaner than the old TabView(.page) hack.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Snapping carousel - iOS 17+
 ScrollView(.horizontal, showsIndicators: false) {
     HStack(spacing: 12) {

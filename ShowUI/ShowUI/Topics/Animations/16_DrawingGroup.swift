@@ -132,7 +132,7 @@ struct DrawingGroupExplanation: View {
 
             CalloutBox(style: .info, title: "Profile first", contentBody: "Use Instruments → Core Animation to check if you're actually dropping frames. drawingGroup adds memory pressure, so it's best to only apply it when you've confirmed a performance problem, not preemptively.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Wrap heavy animation in drawingGroup
 ZStack {
     ForEach(particles) { particle in

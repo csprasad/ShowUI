@@ -161,7 +161,7 @@ struct FineGrainedVisual: View {
                         Text("withObservationTracking - observe from non-view code")
                             .font(.system(size: 11, weight: .semibold)).foregroundStyle(.secondary)
 
-                        CodeBlock(code: """
+                        codeBlock(code: """
 // Track changes in non-view code
 withObservationTracking {
     // Access properties to subscribe
@@ -230,7 +230,7 @@ struct FineGrainedExplanation: View {
 
             CalloutBox(style: .success, title: "Extract to sub-views for efficiency", contentBody: "The best way to leverage fine-grained observation: extract each part of your UI into its own View struct. Each sub-view only subscribes to the properties it reads - unrelated changes don't trigger re-renders.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @Observable class Store {
     var cart = Cart()      // read by CartView
     var profile = Profile() // read by ProfileView

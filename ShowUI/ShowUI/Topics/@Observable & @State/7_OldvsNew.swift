@@ -123,7 +123,7 @@ struct OldVsNewVisual: View {
 
                         BindableDemo(model: newModel)
 
-                        CodeBlock(code: """
+                        codeBlock(code: """
 // @Bindable creates $bindings from @Observable
 struct EditView: View {
     @Bindable var model: NewCounterModel
@@ -224,7 +224,7 @@ struct OldVsNewExplanation: View {
 
             CalloutBox(style: .info, title: "@Bindable for bindings", contentBody: "With @Observable, $ bindings don't work directly on a let constant. Use @Bindable var m = model at the top of body, or declare the property as @Bindable in the view struct. This gives you $m.name etc.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Before - ObservableObject
 class CartStore: ObservableObject {
     @Published var items: [Item] = []

@@ -210,7 +210,7 @@ struct CustomTFStyleExplanation: View {
 
             CalloutBox(style: .warning, title: "_body is a private API", contentBody: "TextFieldStyle's _body(configuration:) uses an underscore - it's technically private API. It works reliably but Apple hasn't officially documented the protocol. For production, wrapping in a ViewModifier or View extension is safer and fully supported.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // TextFieldStyle conformance
 struct OutlinedField: TextFieldStyle {
     var isFocused: Bool

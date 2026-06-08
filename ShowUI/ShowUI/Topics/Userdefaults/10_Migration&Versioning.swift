@@ -220,7 +220,7 @@ struct UDMigrationExplanation: View {
                 StepRow(number: 5, text: "After all migrations: set schemaVersion = latest. This gate means migrations run exactly once.", color: .appPurple)
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Migration runner
 func migrate() {
     let stored = UserDefaults.standard.integer(forKey: "schemaVersion")

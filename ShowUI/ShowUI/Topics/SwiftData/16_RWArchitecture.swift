@@ -226,7 +226,7 @@ struct ArchitectureExplanation: View {
 
             CalloutBox(style: .info, title: "Keep @Query where it belongs", contentBody: "@Query in a view is perfectly fine for simple screens. Only reach for a ViewModel/Repository when you need: business logic on top of fetches, multiple data sources combined, testability, or complex filtering that changes at runtime.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // The three layers
 // 1. Model (SwiftData)
 @Model class TodoItem { var title = ""; var isDone = false }

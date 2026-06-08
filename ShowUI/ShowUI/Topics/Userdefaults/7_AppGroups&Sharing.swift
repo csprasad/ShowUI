@@ -190,7 +190,7 @@ struct UDAppGroupsExplanation: View {
                 StepRow(number: 5, text: "Widgets (WidgetKit) must read from shared container — they have their own process.", color: .appPurple)
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Shared utilities — use in ALL targets
 enum SharedStore {
     static let groupID  = "group.com.myapp.shared"

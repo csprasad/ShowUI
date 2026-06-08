@@ -235,7 +235,7 @@ struct SCRealWorldExplanation: View {
 
             CalloutBox(style: .success, title: "Always implement accessibility", contentBody: "Swift Charts generates basic VoiceOver by default, but add .accessibilityLabel() and .accessibilityValue() to each mark for meaningful spoken values. AXChartDescriptorRepresentable provides a full tabular data summary for users who can't see charts.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Entry animation
 @State private var appeared = false
 Chart(data) { d in

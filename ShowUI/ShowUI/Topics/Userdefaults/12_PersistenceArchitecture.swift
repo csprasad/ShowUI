@@ -181,7 +181,7 @@ struct UDArchitectureExplanation: View {
 
             CalloutBox(style: .info, title: "The three-layer model", contentBody: "Layer 1 — UserDefaults: user preferences, feature flags, settings, first-launch state. Layer 2 — FileManager: app-generated content, exported files, downloaded assets. Layer 3 — Keychain: credentials, tokens, private data. Each layer has appropriate security, backup, and access characteristics.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Production-ready AppSettings
 @Observable
 final class AppSettings {

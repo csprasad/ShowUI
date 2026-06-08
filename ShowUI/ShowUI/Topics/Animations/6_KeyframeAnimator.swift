@@ -227,7 +227,7 @@ struct KeyframeAnimatorExplanation: View {
 
             CalloutBox(style: .success, title: "PhaseAnimator vs KeyframeAnimator", contentBody: "PhaseAnimator for sequential multi-step effects with the same properties each phase. KeyframeAnimator for simultaneous multi-property animations with precise timing per property.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 struct KFValues {
     var scale: CGFloat = 1
     var opacity: CGFloat = 1

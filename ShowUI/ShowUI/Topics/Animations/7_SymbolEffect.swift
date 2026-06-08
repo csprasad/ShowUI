@@ -222,7 +222,7 @@ struct SymbolEffectExplanation: View {
 
             CalloutBox(style: .success, title: "Layer-aware", contentBody: "Unlike a CSS animation, symbolEffect understands the symbol's internal layer structure. .bounce.byLayer bounces each layer independently far more sophisticated than a whole-image scale.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Trigger once on tap
 Image(systemName: "bell.fill")
     .symbolEffect(.bounce, value: tapCount)

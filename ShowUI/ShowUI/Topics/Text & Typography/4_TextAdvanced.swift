@@ -58,7 +58,7 @@ struct TextAdvancedExplanation: View {
             StepRow(number: 1, text: ".kerning(n) adds fixed spacing between characters.", color: Color(hex: "#1D9E75"))
             StepRow(number: 2, text: ".lineSpacing(n) adds vertical space between lines of text.", color: Color(hex: "#1D9E75"))
 
-            CodeBlock(code: """
+            codeBlock(code: """
 Text("Modern UI")
     .kerning(2.0)
     .lineSpacing(10)

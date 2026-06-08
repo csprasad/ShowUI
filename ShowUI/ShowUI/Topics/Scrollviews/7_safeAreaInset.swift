@@ -183,7 +183,7 @@ struct SafeAreaInsetExplanation: View {
 
             CalloutBox(style: .success, title: "The proper way to float over lists", contentBody: "The old approach - overlaying a button with ZStack - hides list items behind it. .safeAreaInset solves this: the scroll content is inset so the last item can scroll above the button, not behind it.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Floating action button - last item visible ✓
 ScrollView {
     content

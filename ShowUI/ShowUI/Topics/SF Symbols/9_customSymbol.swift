@@ -97,7 +97,7 @@ struct CustomSymbolExplanation: View {
 
             CalloutBox(style: .warning, title: "Name conflicts", contentBody: "Custom symbol names shadow system symbol names if they match. Use a unique prefix like \"custom.\" or your app prefix to avoid accidental conflicts across iOS versions.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // In asset catalog: named "app.chart.line"
 Image(systemName: "app.chart.line")
     .font(.system(size: 24, weight: .semibold))

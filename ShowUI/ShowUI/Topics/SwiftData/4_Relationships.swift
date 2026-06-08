@@ -237,7 +237,7 @@ struct SDRelationshipsExplanation: View {
 
             CalloutBox(style: .success, title: "Inverse relationships are automatic", contentBody: "When you add an item to project.tasks, SwiftData automatically sets item.project = project on the other side. You rarely need to manage both sides manually.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @Model
 class Project {
     var name: String

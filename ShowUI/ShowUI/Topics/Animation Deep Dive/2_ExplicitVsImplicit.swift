@@ -206,7 +206,7 @@ struct ExplicitImplicitExplanation: View {
 
             CalloutBox(style: .info, title: "Prefer value: on .animation()", contentBody: ".animation(.spring()) without value: is deprecated and animates every property change. Always specify the value: .animation(.spring(), value: isExpanded) - only animates when isExpanded changes.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Explicit - wraps state change
 Button("Toggle") {
     withAnimation(.spring(bounce: 0.3)) {

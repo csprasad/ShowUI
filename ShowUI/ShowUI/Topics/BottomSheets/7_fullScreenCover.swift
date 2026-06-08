@@ -161,7 +161,7 @@ struct BottomSheetFullScreenCoverExplanation: View {
 
             CalloutBox(style: .info, title: "Good use cases", contentBody: "Onboarding flows, login/signup, camera or photo picker, video player, AR experiences, and any flow where you want to completely replace the current context.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // fullScreenCover
 Button("Start onboarding") {
     showOnboarding = true

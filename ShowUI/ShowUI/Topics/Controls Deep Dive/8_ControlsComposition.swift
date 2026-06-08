@@ -161,7 +161,7 @@ struct ControlsCompositionExplanation: View {
 
             CalloutBox(style: .success, title: "Form applies system styling automatically", contentBody: "Put Toggle, Picker, Slider and Stepper inside Form and they all get the correct system inset-grouped appearance automatically. No custom padding, background or border code needed - Form handles it all.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 Form {
     Section("Notifications") {
         // Toggle - boolean

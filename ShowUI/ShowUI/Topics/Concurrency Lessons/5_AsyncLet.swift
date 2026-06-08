@@ -184,7 +184,7 @@ struct AsyncLetExplanation: View {
                 StepRow(number: 3, text: "Note the tuple destructuring on the left, this is the correct Swift syntax.", color: Color(hex: "#3B6D11"))
             }
             CalloutBox(style: .success, title: "Use async let when", contentBody: "You have a fixed, known set of independent async tasks. If the count is dynamic, use a TaskGroup instead.")
-            CodeBlock(code: """
+            codeBlock(code: """
 async let profile   = fetchProfile()
 async let posts     = fetchPosts()
 async let followers = fetchFollowers()

@@ -277,7 +277,7 @@ struct CBCombiningExplanation: View {
                 StepRow(number: 6, text: ".switchToLatest - subscribe to latest inner publisher, cancel previous. Use after .map { innerPublisher }.", color: .appOrange)
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // merge - interleave
 let a = [1, 3, 5].publisher
 let b = [2, 4, 6].publisher

@@ -166,7 +166,7 @@ struct UDiCloudKVSExplanation: View {
                 StepRow(number: 5, text: "1MB total quota, 1,024 key limit — strictly enforced. Exceeding causes data to stop syncing.", color: .appPurple)
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // App launch: start syncing
 NSUbiquitousKeyValueStore.default.synchronize()
 

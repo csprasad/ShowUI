@@ -170,7 +170,7 @@ struct MenuButtonExplanation: View {
 
             CalloutBox(style: .info, title: "menuOrder and primaryAction", contentBody: ".menuOrder(.fixed) preserves your ordering. Menu can also take a primaryAction, which is triggered by a long press or secondary tap. When a direct tap fires the primary action while a long press or secondary tap opens the menu.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Basic menu
 Menu {
     Button("Share") { share() }

@@ -174,7 +174,7 @@ struct MaterialsExplanation: View {
 
             CalloutBox(style: .success, title: "Materials work in dark mode", contentBody: "Materials automatically adapt between light and dark mode - lighter in light mode, darker in dark mode. This is another reason to prefer materials over custom semi-transparent backgrounds.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Frosted card
 VStack { content }
     .padding(16)

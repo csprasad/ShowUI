@@ -135,7 +135,7 @@ struct ToggleButtonExplanation: View {
 
             CalloutBox(style: .success, title: "Animate the state transition", contentBody: "Wrap the toggle action in withAnimation(.spring(bounce: 0.4)), and watch the slight bounce on a heart fill or follow button makes it feel much more satisfying than a plain state change.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Simple icon toggle
 @State private var isFavorited = false
 

@@ -154,7 +154,7 @@ struct MixedLayoutExplanation: View {
 
             CalloutBox(style: .info, title: "True masonry requires custom Layout", contentBody: "SwiftUI's LazyVGrid doesn't support true masonry (variable-height cells filling space optimally). For production masonry, implement the Layout protocol in iOS 16+ which gives full control over cell placement.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Hero + grid pattern
 ScrollView {
     VStack(spacing: 12) {

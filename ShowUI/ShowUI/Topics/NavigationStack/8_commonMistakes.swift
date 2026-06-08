@@ -127,7 +127,7 @@ struct NavMistakesExplanation: View {
 
             CalloutBox(style: .danger, title: "The deprecated NavigationLink(destination:) in a List", contentBody: "In a List of 1,000 items, NavigationLink(destination: DetailView(item: item)) constructs 1,000 DetailView instances before any navigation happens. This is a major performance issue. Always use value-based links in lists.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // ✗ Deprecated - don't use NavigationView
 NavigationView { ... }
 

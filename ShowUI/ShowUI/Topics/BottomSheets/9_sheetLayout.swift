@@ -197,7 +197,7 @@ struct SheetLayoutExplanation: View {
 
             CalloutBox(style: .info, title: "NavigationStack inside sheets", contentBody: "Wrapping sheet content in NavigationStack gives you a proper navigation bar with title and toolbar items inside the sheet. It also handles the back button for pushed views within the sheet.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Scrollable sheet
 .sheet(isPresented: $show) {
     NavigationStack {

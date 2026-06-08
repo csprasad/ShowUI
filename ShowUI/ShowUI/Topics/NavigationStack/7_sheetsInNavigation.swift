@@ -228,7 +228,7 @@ struct SheetsInNavExplanation: View {
 
             CalloutBox(style: .info, title: "Sheet with its own navigation", contentBody: "A common pattern: a sheet that contains a multi-step form or flow. Wrap the sheet content in NavigationStack to push between steps within the sheet, independent of the presenting stack.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // ✓ Sheet on the content view - correct
 NavigationStack {
     ListView()

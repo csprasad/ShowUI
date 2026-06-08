@@ -220,7 +220,7 @@ struct LinearGradientExplanation: View {
 
             CalloutBox(style: .success, title: "Use .gradient on Color", contentBody: "Color.blue.gradient returns a lightweight gradient that goes from the color to a slightly lighter version. Great for subtle backgrounds without needing to specify a full LinearGradient.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Basic
 LinearGradient(
     colors: [.purple, .blue],

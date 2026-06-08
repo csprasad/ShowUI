@@ -230,7 +230,7 @@ struct ObservableBasicsExplanation: View {
 
             CalloutBox(style: .success, title: "No @Published, no ObjectWillChange", contentBody: "@Observable removes all the boilerplate. No protocol conformance, no @Published on every property, no AnyCancellable, no objectWillChange. Just add @Observable and use the class.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // New @Observable - iOS 17+
 @Observable
 class CounterModel {

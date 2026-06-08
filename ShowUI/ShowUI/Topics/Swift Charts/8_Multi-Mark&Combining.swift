@@ -152,7 +152,7 @@ struct SCMultiMarkExplanation: View {
                 StepRow(number: 5, text: ".chartForegroundStyleScale(range: Gradient(colors:)) - map quantitative value to a colour gradient.", color: .appBlue)
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Combo: Bar (actual) + Line (target)
 Chart {
     ForEach(actuals) { d in

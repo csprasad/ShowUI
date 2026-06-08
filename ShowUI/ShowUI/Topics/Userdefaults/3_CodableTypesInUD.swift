@@ -266,7 +266,7 @@ struct UDCodableExplanation: View {
 
             CalloutBox(style: .warning, title: "Add default values for schema stability", contentBody: "When you add a new property to a Codable struct stored in UserDefaults, existing users' saved data won't have that key. Always provide a default value (var newProp: String = \"\") so the decoder doesn't fail on the missing key during the first launch after an update.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 struct Settings: Codable {
     var theme:     String = "system"   // defaults protect old data
     var fontSize:  Int    = 16

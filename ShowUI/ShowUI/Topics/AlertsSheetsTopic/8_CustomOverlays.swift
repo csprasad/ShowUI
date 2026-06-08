@@ -193,7 +193,7 @@ struct CustomOverlayExplanation: View {
 
             CalloutBox(style: .info, title: "matchedGeometryEffect for hero transitions", contentBody: "When the same view ID is in two states (thumbnail + expanded), matchedGeometryEffect animates its frame, size, and position between them. Wrap the animation in withAnimation for a smooth spring transition.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Toast notification
 ZStack(alignment: .top) {
     content

@@ -235,7 +235,7 @@ struct CustomModifierExplanation: View {
 
             CalloutBox(style: .info, title: "@State in ViewModifier", contentBody: "ViewModifier structs can hold @State just like Views. The state persists as long as the modifier is attached. This is how ShimmerModifier holds its animation phase - it lives inside the modifier, not the parent view.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Define the modifier
 struct CardStyle: ViewModifier {
     var accentColor: Color = .blue

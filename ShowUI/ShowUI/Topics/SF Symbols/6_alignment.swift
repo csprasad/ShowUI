@@ -128,7 +128,7 @@ struct AlignmentExplanation: View {
 
             CalloutBox(style: .warning, title: "Symbol size affects alignment", contentBody: "If your symbol is a different size than the text (e.g. a large icon next to small text), optical alignment requires manual adjustment with .alignmentGuide or .offset.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Best - Label handles everything
 Label("Downloads", systemImage: "arrow.down.circle.fill")
     .font(.body)

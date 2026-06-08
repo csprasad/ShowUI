@@ -180,7 +180,7 @@ struct GeometryEffectExplanation: View {
 
             CalloutBox(style: .success, title: "Why not just .offset or .scaleEffect?", contentBody: "GeometryEffect runs during the render pass without triggering view body re-evaluation. This makes complex animated transforms significantly cheaper than driving them from @State.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 struct ShakeEffect: GeometryEffect {
     var shakes: Int
     var trigger: CGFloat  // animate this from 0 → 1

@@ -259,7 +259,7 @@ struct UDFileSystemExplanation: View {
 
             CalloutBox(style: .info, title: "Use .atomic for file writes", contentBody: "data.write(to: url, options: .atomic) first writes to a temporary file then atomically renames it to the destination. If the app crashes mid-write, the original file is preserved. Never write directly without .atomic for anything that matters.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Safe write helper
 func saveJSON<T: Encodable>(_ value: T, to filename: String) throws {
     let data = try JSONEncoder().encode(value)

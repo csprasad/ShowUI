@@ -174,7 +174,7 @@ struct ImageModifiersExplanation: View {
 
             CalloutBox(style: .success, title: "Modifiers apply to any view", contentBody: "These modifiers work on VStack, ZStack, or any container - not just Image. Apply .blur() to a background view, .saturation(0) to a disabled card, or .brightness(0.1) to a highlighted state.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Grayscale
 image.saturation(0)
 

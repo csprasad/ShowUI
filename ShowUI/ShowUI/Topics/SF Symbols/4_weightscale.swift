@@ -135,7 +135,7 @@ struct WeightScaleExplanation: View {
 
             CalloutBox(style: .info, title: "imageScale vs font size", contentBody: ".imageScale changes the symbol's size relative to the text context. Setting an explicit font size directly on the Image overrides this and removes the optical alignment benefit.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Weight follows font
 Label("Download", systemImage: "arrow.down.circle.fill")
     .font(.system(size: 16, weight: .semibold))

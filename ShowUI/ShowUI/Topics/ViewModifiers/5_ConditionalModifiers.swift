@@ -208,7 +208,7 @@ struct ConditionalModifierExplanation: View {
 
             CalloutBox(style: .info, title: "The .if() extension caveat", contentBody: "The .if() extension is popular but has a subtle issue - it uses @ViewBuilder which can affect view identity. Use it for non-animated state changes. For animated state, stick to ternary on modifier values.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Ternary - same view, animated ✓
 Text("Label")
     .foregroundStyle(isActive ? .blue : .gray)

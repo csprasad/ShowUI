@@ -124,7 +124,7 @@ struct ConfirmationExplanation: View {
 
             CalloutBox(style: .warning, title: "Don't confirm everything", contentBody: "Only confirm irreversible or high-stakes actions. Confirmations on low-stakes actions (e.g. 'Are you sure you want to like this?') feel patronising and train users to dismiss without reading.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // confirmationDialog - multiple options as sheet
 Button("Delete", role: .destructive) {
     showDialog = true

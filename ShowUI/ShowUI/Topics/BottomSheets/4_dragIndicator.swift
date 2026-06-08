@@ -141,7 +141,7 @@ struct DragIndicatorExplanation: View {
 
             CalloutBox(style: .warning, title: "The indicator doesn't prevent dismissal", contentBody: "Hiding the indicator doesn't lock the sheet. Users can still swipe down to dismiss. To prevent dismissal, use .interactiveDismissDisabled() covered in Lesson 8.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Always show
 .sheet(isPresented: $show) {
     Content()

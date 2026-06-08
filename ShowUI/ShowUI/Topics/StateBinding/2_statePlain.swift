@@ -161,7 +161,7 @@ struct StatePlainExplanation: View {
 
             CalloutBox(style: .success, title: "When plain let/var IS correct", contentBody: "Data that comes from outside and never changes inside this view - like a title string or a fixed color - should be a plain let or var property. If the view receives it and never modifies it, @State would be wrong.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // ✗ Plain var - SwiftUI can't observe this
 struct BrokenCounter: View {
     var count = 0  // plain property

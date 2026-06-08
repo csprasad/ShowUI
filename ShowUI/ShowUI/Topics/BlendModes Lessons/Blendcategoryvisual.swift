@@ -176,7 +176,7 @@ struct BlendCategoryExplanation: View {
 
             categoryCallout
 
-            CodeBlock(code: categoryCode)
+            codeBlock(code: categoryCode)
         }
     }
 

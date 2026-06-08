@@ -41,14 +41,23 @@ struct NavScreenMock: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 VStack(spacing: 0) {
-                    ForEach(items.prefix(3), id: \.self) { item in
+                    ForEach(Array(items.prefix(3).enumerated()), id: \.offset) { _, item in
                         HStack {
-                            Text(item).font(.system(size: 9)).foregroundStyle(.primary)
+                            Text(item)
+                                .font(.system(size: 9))
+                                .foregroundStyle(.primary)
+
                             Spacer()
-                            Image(systemName: "chevron.right").font(.system(size: 7)).foregroundStyle(.tertiary)
+
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 7))
+                                .foregroundStyle(.tertiary)
                         }
-                        .padding(.horizontal, 8).padding(.vertical, 4)
-                        Divider().padding(.leading, 8)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+
+                        Divider()
+                            .padding(.leading, 8)
                     }
                     Spacer()
                 }

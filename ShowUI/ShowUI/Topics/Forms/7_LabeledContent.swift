@@ -181,7 +181,7 @@ struct LabeledContentExplanation: View {
 
             CalloutBox(style: .info, title: "GroupBox outside Form", contentBody: "GroupBox gives you a rounded, labeled card for grouping content anywhere - not just inside Form. Use it on detail screens, dashboards, or info panels where Form's full-screen styling isn't appropriate.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // LabeledContent - read-only row
 LabeledContent("Version", value: "2.0.1")
 

@@ -152,7 +152,7 @@ struct RotateGestureExplanation: View {
 
             CalloutBox(style: .success, title: "Rotate + scale together", contentBody: "RotateGesture().simultaneously(with: MagnifyGesture()) gives both values at once. value.first is the rotation, value.second is the magnification. This is the standard sticker/photo editing pattern.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @State private var angle: Angle = .zero
 @State private var lastAngle: Angle = .zero
 

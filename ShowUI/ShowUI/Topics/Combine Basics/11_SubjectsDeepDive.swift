@@ -200,7 +200,7 @@ struct CBSubjectsExplanation: View {
                 StepRow(number: 5, text: ".multicast(subject:) - manually controlled sharing. Call .connect() to start the upstream.", color: .appOrange)
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // PassthroughSubject as event bus
 class EventBus {
     static let shared = EventBus()

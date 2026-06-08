@@ -149,7 +149,7 @@ struct TransitionsExplanation: View {
 
             CalloutBox(style: .warning, title: "Transitions need withAnimation", contentBody: "Without withAnimation, transitions don't animate - the view just appears/disappears instantly. The transition describes HOW to animate; withAnimation provides the timing to do so.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Basic transitions
 view.transition(.opacity)
 view.transition(.scale)

@@ -178,7 +178,7 @@ struct SDMigrationsExplanation: View {
 
             CalloutBox(style: .danger, title: "Always use VersionedSchema from day one", contentBody: "If you ship an app without VersionedSchema and later need to migrate, SwiftData will destroy and recreate the store (deleting all user data). Wrap your initial schema in a VersionedSchema from your first release.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // V1 - initial
 enum SchemaV1: VersionedSchema {
     static var versionIdentifier = Schema.Version(1, 0, 0)

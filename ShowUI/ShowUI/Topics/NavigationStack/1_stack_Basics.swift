@@ -138,7 +138,7 @@ struct NavBasicsExplanation: View {
 
             CalloutBox(style: .warning, title: ".navigationTitle goes inside, not outside", contentBody: "Apply .navigationTitle to the view inside NavigationStack - not to the NavigationStack itself. Same for .toolbar and .navigationBarTitleDisplayMode.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 struct ContentView: View {
     var body: some View {
         NavigationStack {

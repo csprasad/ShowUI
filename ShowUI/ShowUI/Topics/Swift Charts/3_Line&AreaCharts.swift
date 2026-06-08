@@ -166,7 +166,7 @@ struct SCLineAreaExplanation: View {
                 StepRow(number: 5, text: ".lineStyle(StrokeStyle(lineWidth:dash:)) - dashed or solid line per series.", color: .appBlue)
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Line + area combo
 Chart(data) { point in
     AreaMark(

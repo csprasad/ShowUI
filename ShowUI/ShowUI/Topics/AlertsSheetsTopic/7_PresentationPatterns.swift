@@ -220,7 +220,7 @@ struct PresentationPatternsExplanation: View {
 
             CalloutBox(style: .danger, title: "Two .sheet modifiers on the same view", contentBody: "Attaching two .sheet modifiers to the same view silently breaks - only the first one works. Use a single .sheet(item:) with an enum to present different content based on the selected item.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // ✗ Two sheets - only first works
 view
     .sheet(isPresented: $showA) { SheetA() }

@@ -144,7 +144,7 @@ struct SCAnnotationsExplanation: View {
                 StepRow(number: 5, text: "BarMark .annotation(position: .top) - per-bar value labels.", color: .appBlue)
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 Chart {
     ForEach(data) { d in
         BarMark(x: .value("M", d.month), y: .value("R", d.revenue))

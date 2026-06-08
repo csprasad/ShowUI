@@ -227,7 +227,7 @@ struct TVSidebarExplanation: View {
 
             CalloutBox(style: .info, title: "iOS 17 and earlier", contentBody: "Before iOS 18, NavigationSplitView is the standard pattern for sidebar navigation on iPad. The new .sidebarAdaptable is iOS 18+ only. For broad compatibility, use NavigationSplitView or conditionally check the size class.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // iOS 18+
 TabView {
     Tab("Home", systemImage: "house.fill") {

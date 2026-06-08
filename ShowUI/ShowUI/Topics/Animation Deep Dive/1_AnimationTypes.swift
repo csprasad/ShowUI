@@ -149,7 +149,7 @@ struct AnimTypesExplanation: View {
 
             CalloutBox(style: .success, title: "Prefer springs for UI", contentBody: "Springs feel more natural than timing curves because they simulate physics. .spring() with its default parameters works well for almost everything. Only reach for easeInOut when you need exact duration control.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Springs
 .spring()                          // default - great starting point
 .spring(duration: 0.5)            // control duration

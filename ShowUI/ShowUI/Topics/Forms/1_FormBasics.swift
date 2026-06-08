@@ -117,7 +117,7 @@ struct FormBasicsExplanation: View {
 
             CalloutBox(style: .info, title: "Section header and footer", contentBody: "Section headers appear as uppercase labels above the group. Footers appear as small gray text below - perfect for help text, warnings, or version numbers.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 Form {
     Section("Account") {
         LabeledContent("Email", value: user.email)

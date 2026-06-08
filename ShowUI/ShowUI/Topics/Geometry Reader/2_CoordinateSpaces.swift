@@ -151,7 +151,7 @@ struct CoordSpacesExplanation: View {
 
             CalloutBox(style: .success, title: "Named spaces for scroll offset", contentBody: ".coordinateSpace(name: \"scroll\") on the ScrollView, then GeometryReader { geo in Color.clear.preference(key:…, value: geo.frame(in: .named(\"scroll\")).minY) } inside gives the scroll offset without UIKit.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 GeometryReader { geo in
     // Local - view's own coord system, always (0,0)
     let localFrame = geo.frame(in: .local)

@@ -236,7 +236,7 @@ struct CBBuiltInPublishersExplanation: View {
 
             CalloutBox(style: .info, title: "PassthroughSubject vs CurrentValueSubject", contentBody: "Use PassthroughSubject for events (button taps, notifications) where new subscribers should NOT get the last event. Use CurrentValueSubject for state (isLoggedIn, currentUser) where new subscribers should receive the current state immediately via .value.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // PassthroughSubject - imperative push
 let events = PassthroughSubject<String, Never>()
 events.send("login")

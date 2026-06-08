@@ -233,7 +233,7 @@ struct CBSchedulersExplanation: View {
 
             CalloutBox(style: .danger, title: "Always receive on main before UI updates", contentBody: "Any @Published property that drives a SwiftUI view MUST be updated on the main thread. Combine pipelines from network calls run on background threads. Always add .receive(on: RunLoop.main) as the last operator before .sink or .assign that touches UI state.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // The essential pattern
 URLSession.shared.dataTaskPublisher(for: url)
     .subscribe(on: DispatchQueue.global(qos: .userInitiated))

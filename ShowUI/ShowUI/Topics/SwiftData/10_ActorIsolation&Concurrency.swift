@@ -239,7 +239,7 @@ struct ModelActorExplanation: View {
 
             CalloutBox(style: .danger, title: "Never pass @Model objects across actors", contentBody: "@Model objects are bound to their ModelContext's thread. Passing them to a different actor causes a data race. Pass PersistentIdentifier (item.persistentModelID) across the boundary, then fetch a fresh copy inside the receiving actor.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Define the background actor
 @ModelActor
 actor ImportService {

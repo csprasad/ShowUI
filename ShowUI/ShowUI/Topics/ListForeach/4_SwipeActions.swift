@@ -135,7 +135,7 @@ struct SwipeActionsExplanation: View {
 
             CalloutBox(style: .info, title: "Swipe actions replace onDelete", contentBody: ".swipeActions is more flexible than .onDelete - multiple buttons, custom colors, leading edge. Use .onDelete only for simple backward-compatible scenarios.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 List {
     ForEach(items) { item in
         ItemRow(item: item)

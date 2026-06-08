@@ -160,7 +160,7 @@ struct ReturnKeyExplanation: View {
 
             CalloutBox(style: .success, title: "The full pattern", contentBody: "submitLabel + onSubmit + @FocusState together give you a fully keyboard-navigable form - no Done buttons needed on most fields.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @FocusState private var focused: Field?
 
 TextField("First name", text: $firstName)

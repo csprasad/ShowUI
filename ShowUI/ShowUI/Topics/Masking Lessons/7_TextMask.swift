@@ -116,7 +116,7 @@ struct TextMaskExplanation: View {
 
             CalloutBox(style: .warning, title: "Background matters", contentBody: "The masked text is transparent outside the letters. Put a dark background behind it so the gradient text is legible.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Gradient text
 LinearGradient(
     colors: [.blue, .purple, .pink],

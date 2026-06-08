@@ -124,7 +124,7 @@ struct EnvironmentExplanation: View {
 
             CalloutBox(style: .info, title: "System environment keys", contentBody: "SwiftUI provides dozens: colorScheme, locale, calendar, timeZone, dynamicTypeSize, horizontalSizeClass, verticalSizeClass, layoutDirection, undoManager, dismiss, openURL, and more.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Read system values
 @Environment(\\.colorScheme) var scheme
 @Environment(\\.dismiss) var dismiss

@@ -169,7 +169,7 @@ struct EnvironmentModifierExplanation: View {
 
             CalloutBox(style: .info, title: "Environment vs regular modifiers", contentBody: "Environment modifiers: .font(), .foregroundStyle(), .environment(), .tint(), .disabled(). Regular (non-propagating) modifiers: .padding(), .background(), .opacity(), .frame(). Knowing which is which prevents unexpected cascading.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Environment modifier - propagates to all children
 VStack {
     Text("Title").fontWeight(.bold)     // overrides weight

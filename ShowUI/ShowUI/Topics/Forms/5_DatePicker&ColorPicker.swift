@@ -162,7 +162,7 @@ struct DateColorPickerExplanation: View {
 
             CalloutBox(style: .info, title: "Format displayed dates", contentBody: "Use Date.formatted() to show selected values in your own UI. The .abbreviated style gives '6 Jun 2024', .complete gives the full localized date. Always use the system formatter rather than DateFormatter manually.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Basic date picker
 @State private var date = Date()
 

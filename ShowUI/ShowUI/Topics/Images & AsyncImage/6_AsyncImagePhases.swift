@@ -151,7 +151,7 @@ struct AsyncImagePhasesExplanation: View {
 
             CalloutBox(style: .info, title: "Shimmer placeholder", contentBody: "In the .empty phase, show a gradient animated from left to right over the placeholder shape - this is the standard 'shimmer' loading pattern. Combine with @State and .onAppear animation.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 AsyncImage(
     url: URL(string: imageURLString),
     transaction: Transaction(animation: .spring())

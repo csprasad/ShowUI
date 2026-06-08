@@ -137,7 +137,7 @@ struct VisualEffectExplanation: View {
 
             CalloutBox(style: .success, title: "visualEffect doesn't break layout", contentBody: "Unlike GeometryReader which can affect layout, .visualEffect is purely visual - it modifies rendering without changing the view's layout contribution. Safe to use on grid and list cells.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Scale + opacity by scroll position
 .visualEffect { content, proxy in
     let frame = proxy.frame(in: .scrollView)

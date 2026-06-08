@@ -132,7 +132,7 @@ struct VariableColorExplanation: View {
 
             CalloutBox(style: .info, title: "variableValue vs symbolEffect", contentBody: "Image(systemName:variableValue:) sets a static value. .symbolEffect(.variableColor) animates the value automatically in a loop, or you can use the effect for looping animations, the parameter for data-driven display.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Data-driven - show actual value
 Image(systemName: "speaker.wave.3.fill", variableValue: volume)
     .symbolRenderingMode(.hierarchical)

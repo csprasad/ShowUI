@@ -154,7 +154,7 @@ struct MultipleDetentsExplanation: View {
 
             CalloutBox(style: .info, title: "Programmatic size changes", contentBody: "Assign to the selectedDetent binding from a button inside the sheet to animate it to a different size. e.g. a 'Expand' button that jumps from .medium to .large.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @State private var selectedDetent = PresentationDetent.medium
 
 .sheet(isPresented: $show) {

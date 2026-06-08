@@ -126,7 +126,7 @@ struct ButtonBasicsExplanation: View {
 
             CalloutBox(style: .success, title: "Always use a label closure for complex labels", contentBody: "Button(\"Title\") { } is fine for plain text. For anything with an image, padding, or custom styling, use Button { action } label: { } so styling is inside the label and hit testing works correctly.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Simple text button
 Button("Tap me") {
     count += 1

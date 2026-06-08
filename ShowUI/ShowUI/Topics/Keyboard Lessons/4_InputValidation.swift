@@ -171,7 +171,7 @@ struct InputValidationExplanation: View {
 
             CalloutBox(style: .info, title: "Format as you type", contentBody: "Use onChange to reformat input - e.g. insert dashes into a phone number automatically as the user types digits.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 var emailValid: Bool {
     email.contains("@") && email.contains(".")
 }

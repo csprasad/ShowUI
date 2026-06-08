@@ -163,7 +163,7 @@ struct ProportionalSizingExplanation: View {
 
             CalloutBox(style: .info, title: "containerRelativeFrame is often simpler", contentBody: "For simple proportional sizing, .containerRelativeFrame(.horizontal, count: 3, span: 1, spacing: 8) in iOS 17+ replaces most GeometryReader-for-sizing patterns. Consider it first before reaching for GeometryReader.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Proportional width
 GeometryReader { geo in
     HStack {

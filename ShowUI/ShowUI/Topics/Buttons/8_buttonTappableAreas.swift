@@ -158,7 +158,7 @@ struct TappableAreasExplanation: View {
 
             CalloutBox(style: .success, title: "contentShape also fixes List rows", contentBody: "SwiftUI List rows with Spacer() in an HStack don't make the Spacer tappable. Add .contentShape(Rectangle()) to the HStack to make the entire row respond to taps.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Problem - 16pt icon, tiny hit area
 Button { } label: {
     Image(systemName: "star")

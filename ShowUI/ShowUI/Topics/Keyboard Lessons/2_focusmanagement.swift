@@ -174,7 +174,7 @@ struct FocusManagementExplanation: View {
 
             CalloutBox(style: .info, title: "onAppear focus", contentBody: "Set focusedField = .firstField inside onAppear to open the keyboard immediately when a screen appears - common in search screens.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 enum Field: Hashable { case name, email, password }
 
 @FocusState private var focused: Field?

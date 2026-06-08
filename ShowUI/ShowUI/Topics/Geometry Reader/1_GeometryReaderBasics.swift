@@ -156,7 +156,7 @@ struct GeoBasicsExplanation: View {
 
             CalloutBox(style: .warning, title: "The background trick", contentBody: ".background(GeometryReader { geo in Color.clear.preference(key:…, value: geo.size) }) reads size without affecting the layout of the view it's attached to. The view sizes normally and the GeometryReader reads whatever space was given.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Basic usage
 GeometryReader { geo in
     let w = geo.size.width

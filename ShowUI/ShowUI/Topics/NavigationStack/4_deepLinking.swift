@@ -129,7 +129,7 @@ struct DeepLinkExplanation: View {
 
             CalloutBox(style: .info, title: "Scene restoration", contentBody: "Use @SceneStorage to persist the encoded NavigationPath across app launches. When the user returns, restore the path so they land exactly where they left off.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @main
 struct MyApp: App {
     @State private var path = NavigationPath()

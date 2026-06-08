@@ -178,7 +178,7 @@ struct TKFundamentalsExplanation: View {
 
             CalloutBox(style: .warning, title: "Configure before first render", contentBody: "Tips.configure() must be called before SwiftUI renders any view that contains tips. The best place is App.init(). Calling it later can cause tips to not appear correctly or state to be inconsistent.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 import TipKit
 
 // 1. App setup

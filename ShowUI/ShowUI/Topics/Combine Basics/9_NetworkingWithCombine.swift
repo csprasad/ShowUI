@@ -250,7 +250,7 @@ struct CBNetworkingExplanation: View {
                 StepRow(number: 6, text: "AnyPublisher<Output, Failure> - the type-erased return type for network functions.", color: .appOrange)
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 func fetchUser(id: Int) -> AnyPublisher<User, AppError> {
     URLSession.shared
         .dataTaskPublisher(for: apiURL(for: id))

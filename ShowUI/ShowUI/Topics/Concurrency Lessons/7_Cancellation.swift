@@ -172,14 +172,14 @@ struct CancellationExplanation: View {
                 StepRow(number: 3, text: "For custom long-running work, use withTaskCancellationHandler to react immediately mid-suspension.", color: Color(hex: "#993C1D"))
             }
             CalloutBox(style: .info, title: "Polling - the common case", contentBody: "Check before each unit of work. If cancelled, CancellationError is thrown and the task unwinds cleanly.")
-            CodeBlock(code: """
+            codeBlock(code: """
 for item in items {
     try Task.checkCancellation()
     await process(item)
 }
 """)
             CalloutBox(style: .warning, title: "Advanced - react mid-suspension", contentBody: "checkCancellation only fires when execution reaches that line. If your task is suspended inside a long call, use withTaskCancellationHandler.")
-            CodeBlock(code: """
+            codeBlock(code: """
 await withTaskCancellationHandler {
     await doLongRunningWork()
 } onCancel: {

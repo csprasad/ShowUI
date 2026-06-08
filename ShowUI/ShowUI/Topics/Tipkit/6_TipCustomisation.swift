@@ -242,7 +242,7 @@ struct TKCustomisationExplanation: View {
                 StepRow(number: 6, text: "configuration.tip.invalidate(reason: .tipClosed) - dismiss from custom style.", color: .appWarning)
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Full tip definition
 struct OnboardingTip: Tip {
     var title: Text {

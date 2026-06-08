@@ -13,7 +13,7 @@ import SwiftUI
 
 private struct CodeCode: View {
     let code: String
-    var body: some View { CodeBlock(code: code) }
+    var body: some View { codeBlock(code: code) }
 }
 
 // MARK: - LESSON 6: Custom Tab Bar
@@ -213,7 +213,7 @@ struct TVCustomBarExplanation: View {
 
             CalloutBox(style: .info, title: "safeAreaInset vs ZStack", contentBody: "ZStack positions the bar on top of content - content can scroll under it. .safeAreaInset(edge: .bottom) adds the bar height to the bottom safe area so content scrolls just above it. Use safeAreaInset for lists/scrollviews to prevent content hiding behind the bar.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @State private var selected: Tab = .home
 
 ZStack(alignment: .bottom) {

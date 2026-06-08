@@ -124,7 +124,7 @@ struct AnimBasicsExplanation: View {
 
             CalloutBox(style: .info, title: "withAnimation vs .animation()", contentBody: "withAnimation applies to a whole state change. .animation(_, value:) is scoped to one view and one value more precise, preferred in SwiftUI.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // withAnimation - applies to all changes in the block
 Button("Animate") {
     withAnimation(.easeInOut(duration: 0.4)) {

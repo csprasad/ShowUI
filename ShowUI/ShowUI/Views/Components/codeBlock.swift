@@ -12,7 +12,7 @@
 import SwiftUI
 
 // MARK: - Code Block
-struct CodeBlock: View {
+struct codeBlock: View {
     let code: String
 
     private var lines: [String] {
@@ -83,18 +83,24 @@ struct CodeBlock: View {
                 .stroke(Color(.separator).opacity(0.3), lineWidth: 0.5)
         )
     }
+    
+    private static let stringPattern = try! NSRegularExpression(pattern: #""[^"]*""#)
+    private static let typePattern = try! NSRegularExpression(pattern: "\\b[A-Z][a-zA-Z0-9]*\\b")
+    private static let dotPattern = try! NSRegularExpression(pattern: #"\.[a-zA-Z][a-zA-Z0-9]*"#)
+    private static let keywordPattern: NSRegularExpression = {
+          let keywords = ["let", "var", "func", "struct", "class", "actor", "enum",
+                          "if", "else", "guard", "return", "for", "in", "try", "await",
+                          "async", "throws", "private", "public", "static", "import",
+                          "true", "false", "nil", "self", "some", "any"]
+          let pattern = "\\b(" + keywords.joined(separator: "|") + ")\\b"
+          return try! NSRegularExpression(pattern: pattern)
+      }()
 
     // Basic Swift syntax colouring
     private func attributedLine(_ line: String) -> AttributedString {
         var result = AttributedString(line)
         result.foregroundColor = UIColor.label
 
-        let keywords = ["let", "var", "func", "struct", "class", "actor", "enum",
-                        "if", "else", "guard", "return", "for", "in", "try", "await",
-                        "async", "throws", "private", "public", "static", "import",
-                        "true", "false", "nil", "self", "some", "any"]
-
-        // Comments - grey
         if let commentRange = line.range(of: "//") {
             let nsStart = line.distance(from: line.startIndex, to: commentRange.lowerBound)
             if let attrRange = Range(NSRange(location: nsStart, length: line.count - nsStart), in: result) {
@@ -102,39 +108,26 @@ struct CodeBlock: View {
             }
         }
 
-        // String literals - orange/amber
-        let stringPattern = try? NSRegularExpression(pattern: #""[^"]*""#)
-        let nsLine = line as NSString
-        stringPattern?.enumerateMatches(in: line, range: NSRange(location: 0, length: nsLine.length)) { match, _, _ in
-            guard let match, let range = Range(match.range, in: result) else { return }
-            result[range].foregroundColor = UIColor.systemOrange
-        }
-
-        // Keywords - purple/indigo
-        for keyword in keywords {
-            let pattern = "\\b\(keyword)\\b"
-            guard let regex = try? NSRegularExpression(pattern: pattern) else { continue }
-            regex.enumerateMatches(in: line, range: NSRange(location: 0, length: nsLine.length)) { match, _, _ in
-                guard let match, let range = Range(match.range, in: result) else { return }
-                result[range].foregroundColor = UIColor.systemPurple
-            }
-        }
-
-        // Type names starting with uppercase - blue
-        let typePattern = try? NSRegularExpression(pattern: "\\b[A-Z][a-zA-Z0-9]*\\b")
-        typePattern?.enumerateMatches(in: line, range: NSRange(location: 0, length: nsLine.length)) { match, _, _ in
-            guard let match, let range = Range(match.range, in: result) else { return }
-            result[range].foregroundColor = UIColor.systemBlue
-        }
-
-        // Modifiers starting with . - teal
-        let dotPattern = try? NSRegularExpression(pattern: #"\.[a-zA-Z][a-zA-Z0-9]*"#)
-        dotPattern?.enumerateMatches(in: line, range: NSRange(location: 0, length: nsLine.length)) { match, _, _ in
-            guard let match, let range = Range(match.range, in: result) else { return }
-            result[range].foregroundColor = UIColor.systemTeal
-        }
+        applyColor(.systemOrange, using: Self.stringPattern, to: &result, line: line)
+        applyColor(.systemPurple, using: Self.keywordPattern, to: &result, line: line)
+        applyColor(.systemBlue, using: Self.typePattern, to: &result, line: line)
+        applyColor(.systemTeal, using: Self.dotPattern, to: &result, line: line)
 
         return result
+    }
+    
+    private func applyColor(_ color: UIColor, using regex: NSRegularExpression,
+        to result: inout AttributedString, line: String) {
+        let range = NSRange(line.startIndex..., in: line)
+
+        regex.enumerateMatches(in: line, range: range) { match, _, _ in
+            guard let match,
+                  let attrRange = Range(match.range, in: result) else {
+                return
+            }
+
+            result[attrRange].foregroundColor = color
+        }
     }
 }
 

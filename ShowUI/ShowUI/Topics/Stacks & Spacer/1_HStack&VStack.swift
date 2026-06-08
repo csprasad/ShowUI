@@ -147,7 +147,7 @@ struct HVStackExplanation: View {
 
             CalloutBox(style: .success, title: "Nest freely", contentBody: "Nest HStack inside VStack and vice versa for complex layouts. SwiftUI's layout engine handles arbitrary nesting efficiently - don't hesitate to nest 4 or 5 levels deep for the right result.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Horizontal stack
 HStack(alignment: .center, spacing: 12) {
     Image(systemName: "star.fill")

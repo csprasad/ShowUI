@@ -185,7 +185,7 @@ struct TVPatternsExplanation: View {
 
             CalloutBox(style: .warning, title: "5-tab limit", contentBody: "iOS truncates tabs beyond 5 with a 'More' row - an older UIKit behaviour that still applies in SwiftUI. If your app needs more than 5 sections, consider a sidebar (iPad), NavigationSplitView, or restructuring the information architecture.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // ✓ The correct full structure
 @State private var tab: Tab = .home
 @State private var homePath = NavigationPath()

@@ -148,7 +148,7 @@ struct ListBasicsExplanation: View {
 
             CalloutBox(style: .success, title: "Selection requires Edit mode on iOS", contentBody: "Multi-selection in List only shows checkmarks when EditButton is active or .environment(\\.editMode, .constant(.active)) is set. Single selection works without edit mode.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Basic list
 List(contacts) { contact in
     Text(contact.name)

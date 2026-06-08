@@ -163,7 +163,7 @@ struct ScopedAnimationExplanation: View {
 
             CalloutBox(style: .info, title: "withAnimation still has its place", contentBody: "withAnimation animates all state changes in the block. animation(_:body:) is for view-level scoping. Use withAnimation at the call site, animation(body:) at the view level when you need precision.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // OLD - animates everything including unintended properties
 Text("\\(count)")
     .animation(.spring(), value: count)  // animates text transition too

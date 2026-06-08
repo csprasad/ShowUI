@@ -41,7 +41,7 @@
 		0518ADE32F6B1C2800BA2F73 /* BlendmodesTopic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0518ADE22F6B1C2600BA2F73 /* BlendmodesTopic.swift */; };
 		0518ADE52F6B1D2400BA2F73 /* 1_blendintro.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0518ADE42F6B1D1D00BA2F73 /* 1_blendintro.swift */; };
 		0518ADE72F6B1D4300BA2F73 /* Blendcategoryvisual.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0518ADE62F6B1D4200BA2F73 /* Blendcategoryvisual.swift */; };
-		0518ADEB2F6B2A6900BA2F73 /* CodeBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0518ADEA2F6B2A6700BA2F73 /* CodeBlock.swift */; };
+		0518ADEB2F6B2A6900BA2F73 /* codeBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0518ADEA2F6B2A6700BA2F73 /* codeBlock.swift */; };
 		051C4A732F7D14240003C63A /* StatebindingTopic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 051C4A722F7D14200003C63A /* StatebindingTopic.swift */; };
 		051C4A752F7D14420003C63A /* 1_stateBasics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 051C4A742F7D14380003C63A /* 1_stateBasics.swift */; };
 		051C4A772F7D14B50003C63A /* 2_statePlain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 051C4A762F7D14B00003C63A /* 2_statePlain.swift */; };
@@ -402,7 +402,7 @@
 		0518ADE22F6B1C2600BA2F73 /* BlendmodesTopic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlendmodesTopic.swift; sourceTree = "<group>"; };
 		0518ADE42F6B1D1D00BA2F73 /* 1_blendintro.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 1_blendintro.swift; sourceTree = "<group>"; };
 		0518ADE62F6B1D4200BA2F73 /* Blendcategoryvisual.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Blendcategoryvisual.swift; sourceTree = "<group>"; };
-		0518ADEA2F6B2A6700BA2F73 /* CodeBlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeBlock.swift; sourceTree = "<group>"; };
+		0518ADEA2F6B2A6700BA2F73 /* codeBlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = codeBlock.swift; sourceTree = "<group>"; };
 		051C4A722F7D14200003C63A /* StatebindingTopic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatebindingTopic.swift; sourceTree = "<group>"; };
 		051C4A742F7D14380003C63A /* 1_stateBasics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 1_stateBasics.swift; sourceTree = "<group>"; };
 		051C4A762F7D14B00003C63A /* 2_statePlain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 2_statePlain.swift; sourceTree = "<group>"; };
@@ -1057,7 +1057,7 @@
 				055885152F8424F6004779A1 /* TagBadge.swift */,
 				051FABC42F83F93700AE69D6 /* PressableButtonStyle.swift */,
 				051FABC22F83F91E00AE69D6 /* EmptyLessonsView.swift */,
-				0518ADEA2F6B2A6700BA2F73 /* CodeBlock.swift */,
+				0518ADEA2F6B2A6700BA2F73 /* codeBlock.swift */,
 				05235D8F2F7FDF090002614B /* diagram+Helper.swift */,
 			);
 			path = Components;
@@ -1650,7 +1650,7 @@
 				05C4906F2F8BF68B003EAD0B /* 10_ActorIsolation&Concurrency.swift in Sources */,
 				051191A32F6FFB990089F2FF /* 5_PhaseAnimator.swift in Sources */,
 				0535841E2F8E2E62000BD2C1 /* 1_ChartFundamentals.swift in Sources */,
-				0518ADEB2F6B2A6900BA2F73 /* CodeBlock.swift in Sources */,
+				0518ADEB2F6B2A6900BA2F73 /* codeBlock.swift in Sources */,
 				053584222F8E2ED8000BD2C1 /* 3_Line&AreaCharts.swift in Sources */,
 				0558851A2F842530004779A1 /* SectionHeader.swift in Sources */,
 				05D7DA622F8E062D009BF94A /* 2_TipViewInlineTips.swift in Sources */,

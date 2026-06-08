@@ -215,7 +215,7 @@ struct CustomLayoutExplanation: View {
 
             CalloutBox(style: .success, title: "AnyLayout for animated layout switching", contentBody: "let layout = isWide ? AnyLayout(HStackLayout()) : AnyLayout(VStackLayout()); layout { children } - wrapping in AnyLayout lets SwiftUI animate the transition between layout modes with full matchedGeometry.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 struct FlowLayout: Layout {
     var spacing: CGFloat = 8
 

@@ -197,7 +197,7 @@ struct RaceConditionExplanation: View {
 
             CalloutBox(style: .info, title: "Why it's hard to catch", contentBody: "This only happens when the timing lines up exactly. It works perfectly in development and fails unpredictably in production, which is why it's called a ghost bug.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Dangerous - class is not protected
 class BankAccount {
     var balance = 100

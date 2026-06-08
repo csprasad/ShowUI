@@ -224,7 +224,7 @@ struct CBSwiftUIExplanation: View {
                 StepRow(number: 6, text: "Prefer @Observable + AsyncStream in new code (iOS 17+). Use ObservableObject+Combine for iOS 14-16 targets.", color: .appOrange)
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Full ViewModel pattern
 class SearchViewModel: ObservableObject {
     @Published var query     = ""

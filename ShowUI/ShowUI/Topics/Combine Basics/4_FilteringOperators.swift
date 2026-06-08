@@ -253,7 +253,7 @@ struct CBFilterExplanation: View {
 
             CalloutBox(style: .success, title: "debounce for search bars", contentBody: "Pair debounce(for: .milliseconds(300), scheduler: RunLoop.main) with a text field publisher to avoid firing a network request on every keystroke. The pipeline only fires 300ms after the user stops typing.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Search bar pipeline
 @Published var searchText = ""
 

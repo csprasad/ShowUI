@@ -240,7 +240,7 @@ struct UndoHistoryExplanation: View {
 
             CalloutBox(style: .info, title: "Persistent history for shared stores", contentBody: "When your app and a Widget or App Extension share the same SwiftData store, changes made by the extension won't automatically refresh @Query. Enable NSPersistentHistoryTracking and merge changes when the app becomes active.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Access UndoManager
 @Environment(\\.modelContext) var context
 

@@ -104,7 +104,7 @@ struct EditModeExplanation: View {
 
             CalloutBox(style: .success, title: "EditButton is the easy path", contentBody: "Adding EditButton() to the toolbar automatically handles the Edit/Done toggle and connects it to the List's edit mode - no @State needed. Use custom edit mode only when you need programmatic control.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @State private var items = ["Item 1", "Item 2", "Item 3"]
 @State private var editMode: EditMode = .inactive
 

@@ -127,7 +127,7 @@ struct LongPressExplanation: View {
 
             CalloutBox(style: .success, title: "Context menu preview", contentBody: "Add a preview: closure to contextMenu to show a custom view when the menu appears, such as an image. This is great for image galleries and file browsers where you want a large preview on hold.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Long press gesture on a button
 Button { shortTap() } label: { Text("Action") }
     .simultaneousGesture(

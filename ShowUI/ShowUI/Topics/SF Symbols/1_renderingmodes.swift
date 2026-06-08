@@ -148,7 +148,7 @@ struct RenderingModesExplanation: View {
 
             CalloutBox(style: .success, title: "Not all symbols support all modes", contentBody: "Multicolor and hierarchical only work on symbols that have defined layer structure. Check SF Symbols app it shows which modes each symbol supports.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Monochrome - default
 Image(systemName: "sun.max.fill")
     .foregroundStyle(.yellow)

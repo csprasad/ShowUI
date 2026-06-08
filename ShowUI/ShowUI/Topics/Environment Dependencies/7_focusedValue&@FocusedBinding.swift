@@ -196,7 +196,7 @@ struct FocusedValueExplanation: View {
                 StepRow(number: 5, text: "Use to enable/disable menu commands based on document state (.disabled(doc == nil)).", color: .envGreen)
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // 1. Declare the key
 struct DocKey: FocusedValueKey {
     typealias Value = Document

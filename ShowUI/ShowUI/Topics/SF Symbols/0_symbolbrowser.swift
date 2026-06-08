@@ -234,7 +234,7 @@ struct SymbolBrowserExplanation: View {
 
             CalloutBox(style: .success, title: "Naming convention", contentBody: "Symbol names follow a pattern: noun.modifier.modifier. 'arrow.down.circle.fill' = arrow pointing down, inside a circle, filled. Learning this pattern lets you guess names without looking them up.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Basic
 Image(systemName: "star.fill")
 

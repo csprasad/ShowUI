@@ -155,7 +155,7 @@ struct ScrollTransitionExplanation: View {
 
             CalloutBox(style: .success, title: "The standard entrance pattern", contentBody: "scaleEffect(phase.isIdentity ? 1 : 0.85) + opacity(phase.isIdentity ? 1 : 0) is the clean, subtle entrance effect used throughout system apps. Simple, smooth, not distracting.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Standard fade-scale entrance
 .scrollTransition { content, phase in
     content

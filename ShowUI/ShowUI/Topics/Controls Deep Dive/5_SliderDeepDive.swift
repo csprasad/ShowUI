@@ -181,7 +181,7 @@ struct SliderDeepDiveExplanation: View {
 
             CalloutBox(style: .success, title: "Defer expensive work with onEditingChanged", contentBody: "Don't run network calls or heavy computation every time the slider value changes. Use onEditingChanged and only apply the value when isEditing becomes false - when the user releases the thumb.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Full anatomy
 Slider(value: $volume, in: 0...100, step: 1) {
     Text("Volume")                // accessibility label

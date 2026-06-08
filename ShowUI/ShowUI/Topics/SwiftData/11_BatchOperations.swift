@@ -227,7 +227,7 @@ struct BatchOpsExplanation: View {
 
             CalloutBox(style: .warning, title: "NSBatch operations bypass observers", contentBody: "NSBatchInsertRequest and NSBatchDeleteRequest skip the in-memory object graph entirely. @Query and other observers are NOT notified automatically. After a batch operation, call context.refreshAllObjects() on the main context, or merge changes manually.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Chunked insert - balanced approach
 @ModelActor
 actor BulkImporter {

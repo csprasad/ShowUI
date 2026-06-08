@@ -207,7 +207,7 @@ struct SDPatternsExplanation: View {
 
             CalloutBox(style: .success, title: "Preview containers", contentBody: "Create a static ModelContainer.preview property with isStoredInMemoryOnly: true and pre-seeded data. Attach it with .modelContainer(ModelContainer.preview) in #Preview blocks. Previews stay fast and never touch the real database.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // ✓ Safe @Model - MainActor isolated
 @MainActor
 @Model class TodoItem {

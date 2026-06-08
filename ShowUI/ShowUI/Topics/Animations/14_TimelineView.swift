@@ -171,7 +171,7 @@ struct TimelineViewExplanation: View {
 
             CalloutBox(style: .info, title: "timeIntervalSinceReferenceDate", contentBody: "Use Date().timeIntervalSinceReferenceDate as your t value. Feed it into sin() and cos() to get smooth oscillating values, which is the foundation of most continuous animations.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // 60fps animation timeline
 TimelineView(.animation) { context in
     let t = context.date.timeIntervalSinceReferenceDate

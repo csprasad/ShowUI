@@ -171,7 +171,7 @@ struct SCScrollingExplanation: View {
                 StepRow(number: 5, text: "Slide window: array.append(new); if array.count > max { array.removeFirst() }", color: .appBlue)
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Scrollable bar chart - 6 visible items
 Chart(allMonths) { d in
     BarMark(x: .value("Month", d.month),

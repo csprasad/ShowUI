@@ -227,7 +227,7 @@ struct SheetBasicsDiagramExplanation: View {
 
             CalloutBox(style: .success, title: "Prefer item: over isPresented:", contentBody: ".sheet(item:) is more expressive. The closure receives the item directly - no need to separately store which item was tapped. When the sheet is dismissed, item automatically becomes nil.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // isPresented - simple toggle
 @State private var showSheet = false
 

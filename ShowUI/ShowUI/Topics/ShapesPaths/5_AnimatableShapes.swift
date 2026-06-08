@@ -212,7 +212,7 @@ struct AnimatableShapesExplanation: View {
 
             CalloutBox(style: .success, title: "Animate shape parameters directly", contentBody: "Once animatableData is set up, just change the shape's parameter inside withAnimation { } - the path smoothly interpolates. No keyframes or custom transitions needed.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 struct FluidBlob: Shape {
     var morph: CGFloat   // 0 = circle, 1 = blob
 

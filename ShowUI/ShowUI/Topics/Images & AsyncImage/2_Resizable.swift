@@ -126,7 +126,7 @@ struct ResizableExplanation: View {
 
             CalloutBox(style: .info, title: "Order matters", contentBody: "The correct order: Image → .resizable() → content mode → .frame() → .clipped() / .clipShape(). Getting the order wrong is the most common image sizing mistake.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Correct order
 Image("photo")
     .resizable()              // 1. enable scaling

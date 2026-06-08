@@ -193,7 +193,7 @@ struct CustomStyleExplanation: View {
 
             CalloutBox(style: .info, title: "PrimitiveButtonStyle for full control", contentBody: "ButtonStyle automatically handles the tap gesture. PrimitiveButtonStyle gives you trigger() to fire the action manually, use it when you need to delay the action, add a long press first, or intercept the tap entirely.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 struct ScaleButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label

@@ -212,7 +212,7 @@ struct ObservableExplanation: View {
 
             CalloutBox(style: .info, title: "Computed properties work too", contentBody: "If a view reads a computed property on an @Observable class, SwiftUI tracks which stored properties that computed property depends on and re-renders only when those change.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Define the model
 @Observable
 class UserModel {

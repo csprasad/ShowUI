@@ -225,7 +225,7 @@ struct CBRealWorldExplanation: View {
 
             CalloutBox(style: .info, title: "Combine vs async/await (iOS 15+)", contentBody: "async/await is better for: sequential async operations, simple network calls, task cancellation. Combine is better for: combining multiple publishers (combineLatest, merge), debounce/throttle, complex operator chains, @Published bindings. Both coexist via AsyncPublisher and publishers with .values.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Search pipeline - complete production pattern
 class SearchViewModel: ObservableObject {
     @Published var query   = ""

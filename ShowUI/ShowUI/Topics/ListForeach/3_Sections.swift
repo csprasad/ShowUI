@@ -149,7 +149,7 @@ struct SectionsExplanation: View {
 
             CalloutBox(style: .success, title: "Dynamic sections pattern", contentBody: "Group your data before passing it to the view: let grouped = Dictionary(grouping: items, by: { $0.category }). Then ForEach over the groups, and Section + ForEach for the items inside each group.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Static sections
 List {
     Section("Pinned") {

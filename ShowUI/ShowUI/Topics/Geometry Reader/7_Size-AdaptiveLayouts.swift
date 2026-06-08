@@ -156,7 +156,7 @@ struct AdaptiveLayoutExplanation: View {
 
             CalloutBox(style: .success, title: "ViewThatFits - no GeometryReader needed", contentBody: "ViewThatFits { HStack { children } VStack { children } } automatically tries each layout and picks the first one that fits without truncation. For simple HStack/VStack switching, it's cleaner than a GeometryReader with breakpoints.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // GeometryReader breakpoint approach
 GeometryReader { geo in
     let isWide = geo.size.width > 400

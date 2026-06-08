@@ -188,7 +188,7 @@ struct AsyncImageBasicsExplanation: View {
 
             CalloutBox(style: .warning, title: "AsyncImage doesn't persist cache across launches", contentBody: "NSURLCache is an in-memory + disk cache but doesn't persist between cold app launches by default. For aggressive image caching, use a dedicated image caching library like Kingfisher or Nuke.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Simplest - auto ProgressView placeholder
 AsyncImage(url: URL(string: imageURL))
     .frame(width: 200, height: 150)

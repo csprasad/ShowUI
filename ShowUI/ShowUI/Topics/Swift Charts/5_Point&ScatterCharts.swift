@@ -140,7 +140,7 @@ struct SCScatterExplanation: View {
                 StepRow(number: 5, text: ".chartSymbolScale([\"A\": .circle, \"B\": .square]) - explicit symbol per category.", color: .appBlue)
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Basic scatter
 Chart(points) { p in
     PointMark(x: .value("X", p.x), y: .value("Y", p.y))

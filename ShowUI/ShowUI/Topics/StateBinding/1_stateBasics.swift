@@ -148,7 +148,7 @@ struct StateBasicsExplanation: View {
 
             CalloutBox(style: .warning, title: "private is important", contentBody: "@State is local to this view. If you find yourself wanting to pass @State up to a parent or sideways to a sibling, that's a signal the state belongs higher up the tree - use @Binding or @Observable instead.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 struct CounterView: View {
     @State private var count = 0      // owned by this view
     @State private var isVisible = true

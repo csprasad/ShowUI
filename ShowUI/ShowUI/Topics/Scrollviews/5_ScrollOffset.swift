@@ -172,7 +172,7 @@ struct ScrollOffsetExplanation: View {
 
             CalloutBox(style: .info, title: "iOS 17: onScrollGeometryChange", contentBody: ".onScrollGeometryChange(for: CGRect.self) { geo in geo.visibleRect } action: { old, new in } is the modern direct approach. No PreferenceKey or GeometryReader needed. Use it when targeting iOS 17+.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // PreferenceKey approach (iOS 14+)
 struct OffsetKey: PreferenceKey {
     static var defaultValue: CGFloat = 0

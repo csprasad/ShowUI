@@ -159,7 +159,7 @@ struct TVPageStyleExplanation: View {
 
             CalloutBox(style: .success, title: "PageTabViewStyle for onboarding", contentBody: "The canonical pattern: TabView(selection: $page) with .tabViewStyle(.page), a Page N/Total counter, and Next/Skip buttons that set page = page + 1 or page = total. Much cleaner than the old UIPageViewController.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @State private var page = 0
 let pages = OnboardingPage.allCases
 

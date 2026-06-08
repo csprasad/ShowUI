@@ -260,7 +260,7 @@ struct KeyboardTypesExplanation: View {
 
             CalloutBox(style: .info, title: "This is a hint, not a filter", contentBody: "keyboardType only changes what the keyboard looks like - it doesn't prevent other input. Always validate programmatically too.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 TextField("Email", text: $email)
     .keyboardType(.emailAddress)
     .textContentType(.emailAddress)

@@ -188,7 +188,7 @@ struct CustomAttributeExplanation: View {
 
             CalloutBox(style: .info, title: "Codable vs transformable", contentBody: "If your type conforms to Codable, just declare it as a property - SwiftData handles JSON serialisation automatically. ValueTransformer is the old CoreData approach; only use it for types you cannot make Codable.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Enum - must be Codable + RawRepresentable
 enum Status: String, Codable { case draft, published, archived }
 

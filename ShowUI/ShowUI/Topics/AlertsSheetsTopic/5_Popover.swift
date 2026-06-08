@@ -199,7 +199,7 @@ struct PopoverExplanation: View {
 
             CalloutBox(style: .success, title: "Use popover for contextual info", contentBody: "Great for tooltip-style explanations, inline pickers, contextual menus tied to a specific element, and compact settings panels on iPad. Avoid for complex flows - use .sheet for those.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Basic popover
 Button("More info") { showPopover = true }
     .popover(isPresented: $showPopover,

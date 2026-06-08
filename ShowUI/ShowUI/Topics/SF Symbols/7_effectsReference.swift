@@ -150,7 +150,7 @@ struct EffectsReferenceExplanation: View {
 
             CalloutBox(style: .info, title: "See Animations → Lesson 7", contentBody: "The full interactive lesson with all effects, trigger vs loop modes, and layer-aware behaviour is in the Animations topic.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Trigger once - value changes fire the effect
 Image(systemName: "bell.fill")
     .symbolEffect(.bounce, value: notificationCount)

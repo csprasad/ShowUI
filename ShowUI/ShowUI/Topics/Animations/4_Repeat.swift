@@ -172,7 +172,7 @@ struct RepeatExplanation: View {
 
             CalloutBox(style: .info, title: "Pulse effect pattern", contentBody: "Scale + opacity with repeatForever and autoreverses: true is the standard way to build a heartbeat or notification pulse effect.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Fixed repeat
 withAnimation(.easeInOut(duration: 0.5).repeatCount(3)) {
     scale = 1.2

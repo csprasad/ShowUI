@@ -149,7 +149,7 @@ struct SCAxesScalesExplanation: View {
                 StepRow(number: 5, text: ".chartXAxis(.hidden) / .chartYAxis(.hidden) - hide an axis entirely.", color: .appBlue)
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 Chart(data) { ... }
 // Custom Y axis
 .chartYAxis {

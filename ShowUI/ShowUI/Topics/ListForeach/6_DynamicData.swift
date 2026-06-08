@@ -162,7 +162,7 @@ struct DynamicDataExplanation: View {
 
             CalloutBox(style: .success, title: "withAnimation for list changes", contentBody: "Wrap array mutations in withAnimation { } to get smooth insert/remove animations. Without it, changes are still applied but snap instantly with no animation.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @State private var items: [Item] = []
 @State private var searchText = ""
 

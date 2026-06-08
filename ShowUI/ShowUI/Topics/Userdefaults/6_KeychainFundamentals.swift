@@ -241,7 +241,7 @@ struct UDKeychainExplanation: View {
 
             CalloutBox(style: .success, title: "Keychain survives reinstall", contentBody: "Unlike UserDefaults and file system data which are deleted on reinstall, Keychain items persist. This means tokens from a previous install can be found on first launch after reinstall. Always check for existing items on fresh install and clean up if needed.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Simple Keychain wrapper
 struct KeychainStore {
     static func save(_ value: String, for key: String) {

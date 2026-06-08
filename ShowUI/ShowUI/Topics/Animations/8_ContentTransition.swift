@@ -154,7 +154,7 @@ struct ContentTransitionExplanation: View {
 
             CalloutBox(style: .warning, title: "Requires animation context", contentBody: "contentTransition only fires inside a withAnimation block or when a value driving an .animation() modifier changes. Without an animation, content snaps.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Animated counter
 Text("\\(score)")
     .contentTransition(.numericText())

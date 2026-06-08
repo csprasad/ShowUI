@@ -228,7 +228,7 @@ struct ShapeProtocolExplanation: View {
 
             CalloutBox(style: .success, title: "Shape is better than Path inline", contentBody: "Use Path { } inline for one-off drawings. Create a Shape-conforming struct for anything you'll reuse, parameterize, or animate. The struct gives you a named, testable, composable type.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Custom Shape
 struct Polygon: Shape {
     var sides: Int

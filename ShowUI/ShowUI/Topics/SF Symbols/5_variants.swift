@@ -122,7 +122,7 @@ struct VariantsExplanation: View {
 
             CalloutBox(style: .info, title: "Not all variants exist for all symbols", contentBody: "If a variant doesn't exist for a symbol, SwiftUI falls back to the base symbol silently. Always test with your specific symbols in the SF Symbols app.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Direct variant
 Image(systemName: "heart")
     .symbolVariant(.fill)    // heart.fill

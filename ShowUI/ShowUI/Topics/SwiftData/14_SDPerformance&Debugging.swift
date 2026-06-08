@@ -167,7 +167,7 @@ struct PerformanceDebugExplanation: View {
 
             CalloutBox(style: .warning, title: "Watch for faulting in lists", contentBody: "When SwiftData fetches objects, relationships start as 'faults' - placeholders. Accessing them triggers a SQL SELECT per object. In a list of 100 items, accessing item.category fires 100 extra queries. Enable SQL logging to spot this pattern immediately.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // 1. Enable SQL logging in scheme
 // Edit Scheme → Arguments → -com.apple.CoreData.SQLDebug 1
 

@@ -132,7 +132,7 @@ struct ButtonStylesExplanation: View {
 
             CalloutBox(style: .info, title: "controlSize adjusts scale", contentBody: ".controlSize(.large / .regular / .small / .mini) adjusts the padding and font size of bordered buttons, making them useful for building toolbar buttons, form buttons, or compact UI without manual sizing.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Primary action
 Button("Save") { save() }
     .buttonStyle(.borderedProminent)

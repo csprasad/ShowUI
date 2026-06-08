@@ -157,7 +157,7 @@ struct RowCustomizationExplanation: View {
 
             CalloutBox(style: .success, title: "Combining modifiers", contentBody: ".listRowSeparator(.hidden) + .listRowBackground(Color.clear) + .listRowInsets(EdgeInsets()) gives you a completely blank canvas for fully custom rows while keeping List's lazy rendering.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 List(items) { item in
     CustomRowView(item: item)
         .listRowSeparator(.hidden)          // no line

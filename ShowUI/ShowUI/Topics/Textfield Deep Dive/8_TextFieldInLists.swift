@@ -209,7 +209,7 @@ struct TFInListExplanation: View {
 
             CalloutBox(style: .info, title: "Delay focus assignment", contentBody: "Setting focus immediately when switching from Text to TextField can fail because SwiftUI hasn't committed the view tree change yet. DispatchQueue.main.async { focus = id } delays by one run-loop, by which point the TextField exists and can receive focus.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @State private var editingID: UUID? = nil
 @FocusState private var focus: UUID?
 

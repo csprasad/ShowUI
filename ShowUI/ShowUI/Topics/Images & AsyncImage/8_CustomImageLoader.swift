@@ -245,7 +245,7 @@ struct ImageLoaderExplanation: View {
 
             CalloutBox(style: .info, title: "For production - use a library", contentBody: "For production apps with aggressive caching, disk persistence, and progressive loading, use a dedicated library. Kingfisher and Nuke are the two most popular Swift image loading libraries - both integrate well with SwiftUI.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Actor-based cache
 actor ImageCache {
     static let shared = ImageCache()

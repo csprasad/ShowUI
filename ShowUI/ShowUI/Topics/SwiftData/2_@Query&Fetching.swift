@@ -218,7 +218,7 @@ struct SDQueryExplanation: View {
 
             CalloutBox(style: .success, title: "@Query is always in sync", contentBody: "@Query is backed by a live database observer. Any insert, update or delete - even from another context - automatically re-fetches and updates the view. You never need to manually refresh.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Simple fetch - all items
 @Query var todos: [TodoItem]
 

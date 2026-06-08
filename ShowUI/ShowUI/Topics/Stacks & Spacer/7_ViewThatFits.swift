@@ -191,7 +191,7 @@ struct ViewThatFitsExplanation: View {
 
             CalloutBox(style: .info, title: "All variants are measured, only one is shown", contentBody: "SwiftUI measures all variants but only renders the chosen one. There's no performance cost for defining many alternatives.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Adaptive button label
 ViewThatFits {
     // Most detailed - shown if it fits

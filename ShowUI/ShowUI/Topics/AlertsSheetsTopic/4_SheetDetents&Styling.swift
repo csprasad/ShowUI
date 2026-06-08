@@ -243,7 +243,7 @@ struct SheetDetentsExplanation: View {
 
             CalloutBox(style: .info, title: "All presentation modifiers go inside the sheet", contentBody: ".presentationDetents, .presentationBackground, .presentationCornerRadius - all applied on the content view inside the sheet closure, not on the trigger button or the .sheet modifier itself.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 .sheet(isPresented: $show) {
     SheetContent()
         // Height

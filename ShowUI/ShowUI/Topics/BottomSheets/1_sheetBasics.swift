@@ -108,7 +108,7 @@ struct SheetBasicsExplanation: View {
 
             CalloutBox(style: .info, title: "Sheet must be on a stable view", contentBody: ".sheet should be attached to a view that stays in the hierarchy not inside a conditional or a ForEach row. If the anchor view disappears, the sheet is dismissed automatically.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // isPresented style
 @State private var showSheet = false
 

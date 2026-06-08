@@ -187,7 +187,7 @@ struct SliderStepperExplanation: View {
 
             CalloutBox(style: .success, title: "Combine slider + stepper", contentBody: "For precise numeric input, pair a Slider for fast coarse adjustment with a Stepper for fine-tuning one unit at a time. Both bound to the same @State value.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Basic slider
 Slider(value: $volume, in: 0...100)
     .tint(.blue)

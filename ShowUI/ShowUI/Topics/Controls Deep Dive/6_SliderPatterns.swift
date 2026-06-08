@@ -198,7 +198,7 @@ struct SliderPatternsExplanation: View {
 
             CalloutBox(style: .info, title: "Gradient track trick", contentBody: "SwiftUI doesn't support custom track colors natively. The trick: overlay a gradient on the track area, then place a nearly-invisible (opacity 0.015) standard Slider on top to capture all drag gestures. The thumb stays invisible; overlay your own.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Range slider - constrained
 @State private var low: Double = 20
 @State private var high: Double = 80

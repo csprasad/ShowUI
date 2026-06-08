@@ -187,7 +187,7 @@ struct ConcurrentExplanation: View {
 
             CalloutBox(style: .success, title: "Total: 2 seconds", contentBody: "2s instead of 4.5s; a 55% reduction. None of the requests depended on each other, so there was no reason to wait.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // async let - all three start immediately
 async let profile   = fetchProfile()
 async let posts     = fetchPosts()

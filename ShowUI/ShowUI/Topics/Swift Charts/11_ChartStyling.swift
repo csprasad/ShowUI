@@ -173,7 +173,7 @@ struct SCStylingExplanation: View {
                 StepRow(number: 5, text: ".chartForegroundStyleScale(range: Gradient(colors:)) - map numeric value to gradient.", color: .appBlue)
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Explicit series colour map
 .chartForegroundStyleScale([
     "iOS":     Color.blue,

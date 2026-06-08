@@ -214,7 +214,7 @@ struct LoadingStateExplanation: View {
 
             CalloutBox(style: .warning, title: "Always show success or error", contentBody: "A button that spins then just returns to idle is confusing. Always transition to a success or error state so users know their action completed.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @State private var isLoading = false
 @State private var isSuccess = false
 

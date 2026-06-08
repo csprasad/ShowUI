@@ -218,7 +218,7 @@ struct StateWithObservableExplanation: View {
 
             CalloutBox(style: .warning, title: "Don't use @State in the wrong place", contentBody: "@State inside a ForEach row is recreated when the row's identity changes. For models that should outlive a specific row, keep them in the parent view or a higher-level store.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // ✓ @State owns the model
 struct HomeView: View {
     @State private var store = ProductStore()

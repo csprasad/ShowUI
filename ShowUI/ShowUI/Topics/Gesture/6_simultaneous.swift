@@ -142,7 +142,7 @@ struct SimultaneousExplanation: View {
 
             CalloutBox(style: .success, title: "The photo editor pattern", contentBody: "Drag + MagnifyGesture + RotateGesture simultaneously is the standard pattern for any movable, scalable, rotatable element. Chain all three with .simultaneously and handle each @State variable independently.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 let drag = DragGesture()
     .onChanged { v in offset = lastOffset + v.translation }
     .onEnded { _ in lastOffset = offset }

@@ -169,7 +169,7 @@ struct ImageBasicsExplanation: View {
 
             CalloutBox(style: .success, title: "symbolRenderingMode rendering", contentBody: ".monochrome - single foreground color. .hierarchical - depth via opacity layers. .app - specify colors for each layer explicitly. .multicolor - uses the symbol's designed system colors.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // SF Symbol - scales with font
 Image(systemName: "star.fill")
     .foregroundStyle(.yellow)

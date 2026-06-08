@@ -190,7 +190,7 @@ struct AdvancedEnvExplanation: View {
 
             CalloutBox(style: .success, title: "The three data flow directions", contentBody: "Down: @Environment, @EnvironmentObject - parent → child. Up: PreferenceKey - child → ancestor. Sideways/shared: @Observable injected via .environment() - any view in the subtree reads and writes the same instance.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Nested overrides - inner wins
 Text("Large")
     .environment(\\.font, .largeTitle)

@@ -249,7 +249,7 @@ struct SDCRUDExplanation: View {
 
             CalloutBox(style: .info, title: "Auto-save vs explicit save", contentBody: "SwiftData automatically saves at the end of each run loop iteration. You only need try context.save() when you want to catch a save error, force a save before a background operation, or confirm data is flushed before navigation.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @Environment(\\.modelContext) var context
 
 // Insert

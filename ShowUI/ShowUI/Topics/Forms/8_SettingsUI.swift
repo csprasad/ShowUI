@@ -153,7 +153,7 @@ struct SettingsScreenExplanation: View {
 
             CalloutBox(style: .success, title: "Conditional rows with if inside Form", contentBody: "Use if statements inside Form to show/hide rows based on state - e.g., show 'Haptic feedback' only when notifications are enabled. SwiftUI animates the show/hide automatically.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 Form {
     // Profile
     Section {

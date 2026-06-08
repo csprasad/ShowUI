@@ -94,7 +94,7 @@ struct TextDynamicTypeExplanation: View {
                 StepRow(number: 3, text: "Use .dynamicTypeSize(...range) to allow scaling but prevent it from getting so large it breaks your UI.", color: .animTeal)
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // ✓ Best Practice: Scaling
 Text("I scale beautifully")
     .font(.body)

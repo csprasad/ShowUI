@@ -176,7 +176,7 @@ struct AnimateShapesExplanation: View {
 
             CalloutBox(style: .info, title: "AnimatablePair for multiple values", contentBody: "animatableData can only be one value. To animate two properties simultaneously, use AnimatablePair<CGFloat, CGFloat> they nest: AnimatablePair<A, AnimatablePair<B, C>> for three.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 struct ProgressRingShape: Shape {
     var progress: CGFloat  // 0.0 to 1.0
 

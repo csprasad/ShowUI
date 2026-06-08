@@ -226,7 +226,7 @@ struct UDAppStorageExplanation: View {
 
             CalloutBox(style: .info, title: "Multiple views sharing one key", contentBody: "Any number of views can declare @AppStorage(\"sameKey\"). They all observe the same UserDefaults entry. When one view writes, ALL views with that key re-render. This is how settings changes propagate app-wide without a singleton.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Basic usage
 @AppStorage("isDarkMode") var isDark = false
 @AppStorage("username")   var name   = ""

@@ -101,7 +101,7 @@ struct AccessibilityVisual: View {
                     "Image(systemName: \"person.fill.xmark\")\n    .accessibilityLabel(\"Remove user\")",
                     "Image(systemName: \"sparkles\")\n    .accessibilityHidden(true)"
                 ]
-                CodeBlock(code: codes[selectedDemo])
+                codeBlock(code: codes[selectedDemo])
             }
         }
     }
@@ -125,7 +125,7 @@ struct AccessibilityExplanation: View {
 
             CalloutBox(style: .success, title: "Context matters for labels", contentBody: "\"Star\" is a bad label. \"Add to favorites\" is good. The label should describe the action or meaning in the current context, not just name the icon.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Standalone symbol - describe its meaning
 Image(systemName: "heart.fill")
     .accessibilityLabel("Liked")

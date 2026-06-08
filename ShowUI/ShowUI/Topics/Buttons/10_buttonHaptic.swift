@@ -144,7 +144,7 @@ struct HapticExplanation: View {
 
             CalloutBox(style: .info, title: "Use sparingly", contentBody: "Haptics are powerful precisely because they're rare. Triggering impact feedback on every keystroke or scroll event desensitises users and drains the battery. Use them for meaningful moments only.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Impact - most common
 let impact = UIImpactFeedbackGenerator(style: .medium)
 impact.prepare()  // warm up the engine

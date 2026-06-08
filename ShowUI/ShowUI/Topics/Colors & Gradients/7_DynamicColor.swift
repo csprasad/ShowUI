@@ -194,7 +194,7 @@ struct DynamicColorExplanation: View {
 
             CalloutBox(style: .warning, title: "Avoid hardcoded colors in UI", contentBody: "Color(hex: \"#FFFFFF\") is always white - invisible in dark mode if used as text. For any UI element, use Color(.label) instead of .black, Color(.systemBackground) instead of .white.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Read current scheme
 @Environment(\\.colorScheme) var scheme
 

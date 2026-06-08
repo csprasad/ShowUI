@@ -135,7 +135,7 @@ struct PathMaskExplanation: View {
 
             CalloutBox(style: .info, title: "Shape protocol", contentBody: "Conforming to Shape is cleaner than using Path directly, because you get automatic animation support and can use the shape with both .clipShape() and .mask().")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Custom Shape conformance
 struct StarShape: Shape {
     let points: Int

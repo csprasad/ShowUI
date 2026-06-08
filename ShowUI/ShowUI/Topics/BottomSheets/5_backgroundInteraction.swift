@@ -151,7 +151,7 @@ struct BackgroundInteractionExplanation: View {
 
             CalloutBox(style: .warning, title: "Remove the dim when enabling interaction", contentBody: "When background interaction is enabled, also use .presentationBackground(.clear) or a custom background, to remove the dim. This is especially important when using .enabled(upThrough: .medium), as the default dim looks odd if users can interact through it.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Fully interactive background
 .sheet(isPresented: $show) {
     SheetContent()

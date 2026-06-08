@@ -169,7 +169,7 @@ struct MeshGradientExplanation: View {
 
             CalloutBox(style: .success, title: "Animate for living backgrounds", contentBody: "Move the interior mesh points slightly over time using sin/cos with a phase value for an organic flowing animation. Keep movement subtle (±0.05 to 0.1) for best results.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 if #available(iOS 18, *) {
     MeshGradient(
         width: 3,

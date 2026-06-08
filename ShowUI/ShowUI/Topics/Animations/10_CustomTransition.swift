@@ -137,7 +137,7 @@ struct CustomTransitionExplanation: View {
 
             CalloutBox(style: .success, title: "Asymmetric is underused", contentBody: "Having content slide in from the left and exit to the right (or slide in from bottom and fade out) feels much more polished than the same transition in both directions.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Built-in
 .transition(.slide)
 .transition(.scale)

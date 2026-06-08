@@ -128,7 +128,7 @@ struct AnimatedRevealExplanation: View {
 
             CalloutBox(style: .success, title: "Useful for onboarding", contentBody: "Animate a reveal on first appearance to draw attention to content. Combine with a spring animation for a satisfying elastic feel.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @State private var progress: CGFloat = 0
 
 // Trigger reveal

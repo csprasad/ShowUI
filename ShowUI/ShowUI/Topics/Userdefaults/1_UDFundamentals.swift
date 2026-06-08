@@ -231,7 +231,7 @@ struct UDFundamentalsExplanation: View {
 
             CalloutBox(style: .danger, title: "Never store sensitive data in UserDefaults", contentBody: "UserDefaults is stored as a plain-text plist file. It is NOT encrypted and is accessible on jailbroken devices. Store passwords, auth tokens, private keys, and any sensitive user data in the Keychain instead.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 let ud = UserDefaults.standard
 
 // Write

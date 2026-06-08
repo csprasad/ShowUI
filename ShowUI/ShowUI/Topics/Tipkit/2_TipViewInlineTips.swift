@@ -279,7 +279,7 @@ struct TKInlineTipExplanation: View {
 
             CalloutBox(style: .info, title: "TipView takes space in the layout", contentBody: "Unlike .popoverTip(), TipView is part of the layout flow. When it appears, it pushes other views. If the tip is dismissed, the space collapses. Wrap in a conditional if statement for smooth animated layout changes.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 struct FeatureView: View {
     let tip = SearchTip()
 

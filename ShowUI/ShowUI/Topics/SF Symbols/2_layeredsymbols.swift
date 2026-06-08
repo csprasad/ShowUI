@@ -121,7 +121,7 @@ struct LayeredSymbolsExplanation: View {
 
             CalloutBox(style: .warning, title: "Layer assignment varies by symbol", contentBody: "There's no universal rule for which part of a symbol is primary vs secondary. A cloud symbol might have the lightning as primary and the cloud as secondary or the reverse. Always check.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Palette mode - one color per layer
 Image(systemName: "cloud.bolt.rain.fill")
     .symbolRenderingMode(.app)

@@ -151,7 +151,7 @@ struct ViewExtensionExplanation: View {
 
             CalloutBox(style: .success, title: "This is how SwiftUI itself works", contentBody: "Text.bold(), View.padding(), View.foregroundStyle() - all of these are View extension methods returning modified views. Your custom modifiers are first-class citizens alongside the built-in ones.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Define modifier
 struct PrimaryButton: ViewModifier {
     var isLoading: Bool

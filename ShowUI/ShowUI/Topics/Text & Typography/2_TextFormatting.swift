@@ -50,7 +50,7 @@ struct TextFormattingExplanation: View {
                 StepRow(number: 3, text: "Use [title](url) for clickable links.", color: Color(hex: "#1D9E75"))
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 Text("Check out **[ShowUI](https://github.com)**!")
 """)
         }

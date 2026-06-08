@@ -174,7 +174,7 @@ struct NavPathExplanation: View {
 
             CalloutBox(style: .info, title: "Codable path restoration", contentBody: "If all your navigation values are Codable, NavigationPath can be encoded and decoded. Store the encoded path in UserDefaults or SceneStorage to restore the user's exact navigation state when they reopen the app.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @State private var path = NavigationPath()
 
 NavigationStack(path: $path) {

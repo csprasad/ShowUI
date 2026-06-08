@@ -179,7 +179,7 @@ struct BuiltInEnvExplanation: View {
 
             CalloutBox(style: .success, title: "Override for previews and testing", contentBody: ".environment(\\.colorScheme, .dark) on a #Preview is the easiest way to test dark mode without changing system settings. Override any environment value to preview edge cases - large font, right-to-left locale, disabled state.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Read system environment
 struct MyView: View {
     @Environment(\\.colorScheme)       var scheme

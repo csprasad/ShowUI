@@ -151,7 +151,7 @@ struct ScrollPositionExplanation: View {
 
             CalloutBox(style: .info, title: "The older scrollTo via namespace", contentBody: "Before iOS 17, programmatic scrolling used ScrollViewReader { proxy in proxy.scrollTo(id, anchor:) }. Still works and is the approach for iOS 15/16 support. ScrollPosition is the modern iOS 17 replacement.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // iOS 17+ approach
 @State private var position = ScrollPosition(idType: UUID.self)
 

@@ -138,7 +138,7 @@ struct ConfirmationDialogExplanation: View {
 
             CalloutBox(style: .warning, title: "Cancel button placement", contentBody: "The .cancel role button is always displayed separately at the bottom of the sheet, regardless of where you place it in the button builder. You don't need to add it last - SwiftUI positions it automatically.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 .confirmationDialog(
     "Options",
     isPresented: $showOptions,

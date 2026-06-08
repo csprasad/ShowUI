@@ -151,7 +151,7 @@ struct RadialAngularExplanation: View {
 
             CalloutBox(style: .success, title: "Angular gradient for progress rings", contentBody: "AngularGradient is perfect for progress indicators - sweep from 0° to 360° * progress. Combine with .trim on a Circle stroke and .rotationEffect(-.degrees(90)) for the standard clockface orientation.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Radial - spotlight effect
 RadialGradient(
     colors: [.yellow, .orange, .clear],

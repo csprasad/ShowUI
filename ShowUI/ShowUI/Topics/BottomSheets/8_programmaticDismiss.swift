@@ -188,7 +188,7 @@ struct ProgrammaticDismissExplanation: View {
 
             CalloutBox(style: .info, title: "onDismiss for cleanup", contentBody: ".sheet(isPresented:onDismiss:) lets you run cleanup code after the sheet closes, regardless of whether dismissed by the user, programmatically, or by losing the anchor view.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Dismiss from inside
 struct SheetView: View {
     @Environment(\\.dismiss) var dismiss

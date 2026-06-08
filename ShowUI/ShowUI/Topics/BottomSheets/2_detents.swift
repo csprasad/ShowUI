@@ -163,7 +163,7 @@ struct DetentsExplanation: View {
 
             CalloutBox(style: .info, title: "iOS 16+ required", contentBody: ".presentationDetents was introduced in iOS 16. For iOS 15 support, use third-party solutions or a custom sheet implementation with DragGesture.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Single detent
 .sheet(isPresented: $show) {
     ContentView()

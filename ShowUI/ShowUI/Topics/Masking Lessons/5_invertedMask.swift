@@ -110,7 +110,7 @@ struct InvertedMaskExplanation: View {
 
             CalloutBox(style: .info, title: "Common use", contentBody: "Notification badges that cut into an avatar, icon overlays with a hole, text cutouts on solid backgrounds.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 ZStack {
     // Content layer
     MaskBaseGradient()

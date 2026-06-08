@@ -241,7 +241,7 @@ struct CBTransformExplanation: View {
 
             CalloutBox(style: .info, title: "flatMap vs switchToLatest", contentBody: "flatMap merges ALL inner publishers concurrently - results from all are interleaved. switchToLatest subscribes to the latest inner publisher only and cancels the previous one. Use switchToLatest for search-as-you-type (cancel inflight request on new keystroke).")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // map - transform each value
 [1, 2, 3].publisher
     .map { $0 * $0 }          // → 1, 4, 9

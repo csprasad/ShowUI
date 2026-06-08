@@ -139,7 +139,7 @@ struct AlertBasicsExplanation: View {
 
             CalloutBox(style: .info, title: "Alert with item binding", contentBody: ".alert(item: $selectedItem) presents when item is non-nil and dismisses when nil. The alert closure receives the unwrapped item - useful for showing item-specific alerts like 'Delete «Alice»?'")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Simple alert
 .alert("Title", isPresented: $showAlert) {
     Button("OK") { }

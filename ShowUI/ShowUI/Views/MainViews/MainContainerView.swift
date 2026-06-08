@@ -12,7 +12,7 @@
 import SwiftUI
 
 enum TabItem {
-    case home, settings, filter, search
+    case home, filter, search
 }
 
 struct MainContainerView: View {

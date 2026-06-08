@@ -147,7 +147,7 @@ struct DerivedStateExplanation: View {
 
             CalloutBox(style: .warning, title: "Don't cache derived values in @State", contentBody: "A common mistake: @State var filteredItems = [] updated in .onChange. This creates a stale data problem - the filtered list can lag behind the search text. A computed property is always current.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 struct ShoppingList: View {
     // Minimal @State - only what's directly set
     @State private var items = ["Milk", "Eggs"]

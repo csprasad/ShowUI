@@ -77,7 +77,7 @@ struct TextBasicsExplanation: View {
                 StepRow(number: 3, text: "Weights range from .ultraLight to .black.", color: Color(hex: "#1D9E75"))
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 Text("Hello")
     .font(.system(size: 20, weight: .bold, design: .rounded))
 """)

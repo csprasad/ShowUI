@@ -143,7 +143,7 @@ struct GridItemExplanation: View {
 
             CalloutBox(style: .success, title: ".adaptive is the responsive grid", contentBody: "GridItem(.adaptive(minimum: 100)) automatically adjusts column count as screen width changes - 3 columns on iPhone, 5 on iPad, 8 on Mac. One line of code for a fully responsive grid.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // 3 fixed columns - always 80pt wide
 let fixed = Array(repeating: GridItem(.fixed(80)), count: 3)
 

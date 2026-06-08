@@ -216,7 +216,7 @@ struct CBErrorHandlingExplanation: View {
 
             CalloutBox(style: .warning, title: "retry can cause duplicate side effects", contentBody: "retry(n) resubscribes to the entire upstream pipeline - including any side effects (network calls, UI updates). For network requests this means re-firing the request n times. Combine with a delay or exponential backoff: retry(3).delay(for: .seconds(2), scheduler: RunLoop.main).")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Complete error handling pipeline
 URLSession.shared
     .dataTaskPublisher(for: url)

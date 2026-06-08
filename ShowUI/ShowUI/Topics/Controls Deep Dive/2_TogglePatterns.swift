@@ -201,7 +201,7 @@ struct TogglePatternsExplanation: View {
 
             CalloutBox(style: .info, title: "Derived binding for select-all", contentBody: "The derived Binding is read-only on get (all items are on?) and write-only on set (set all to the new value). This is a clean, no-extra-state approach - the binding derives from the source of truth.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Select-all derived binding
 @State private var items = [Item]()
 

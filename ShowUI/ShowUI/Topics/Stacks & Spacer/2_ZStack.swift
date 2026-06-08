@@ -168,7 +168,7 @@ struct ZStackExplanation: View {
 
             CalloutBox(style: .info, title: "Use Color.clear to claim space", contentBody: "Color.clear inside a ZStack claims space without drawing anything visible. Useful when you want the ZStack to be a specific size regardless of its visible children.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Basic layering
 ZStack {
     Color.blue           // background

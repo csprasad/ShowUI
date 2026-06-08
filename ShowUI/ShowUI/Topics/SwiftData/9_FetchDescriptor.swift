@@ -251,7 +251,7 @@ struct FetchDescriptorExplanation: View {
 
             CalloutBox(style: .success, title: "fetchCount for badges and counts", contentBody: "context.fetchCount(FetchDescriptor<TodoItem>(predicate: #Predicate { !$0.done })) returns the count without materialising any objects. Far more efficient than fetching all items and checking .count.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Pagination - page 2, 20 items per page
 var descriptor = FetchDescriptor<Article>(
     predicate: #Predicate { $0.isPublished },

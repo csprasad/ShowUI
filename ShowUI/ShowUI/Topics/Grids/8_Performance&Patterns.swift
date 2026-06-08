@@ -194,7 +194,7 @@ struct GridPerformanceExplanation: View {
 
             CalloutBox(style: .success, title: ".task(id:) for cell data loading", contentBody: "For grids where each cell loads its own data (e.g. a thumbnail), use .task(id: item.id) inside the cell. It starts the async work when the cell appears, automatically cancels when the cell scrolls off screen, and restarts if the id changes.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // ✓ Stable ID - Identifiable model
 struct Photo: Identifiable {
     let id = UUID()       // stable across app lifetime

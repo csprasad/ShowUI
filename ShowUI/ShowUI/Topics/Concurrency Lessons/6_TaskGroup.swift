@@ -142,7 +142,7 @@ struct TaskGroupExplanation: View {
                 .font(.system(size: 15)).foregroundStyle(.secondary).lineSpacing(4)
             CalloutBox(style: .warning, title: "Completion order, not submission order", contentBody: "The #1 Task Group mistake. If your UI needs ordered results? Like a photo grid or a feed then carry the original index with each result and sort before returning.")
             CalloutBox(style: .success, title: "Use Task Groups when", contentBody: "The number of tasks is determined at runtime. e.g., downloading every image in a list whose size you only know after a network call.")
-            CodeBlock(code: """
+            codeBlock(code: """
 func downloadImages(urls: [URL]) async throws -> [UIImage] {
     try await withThrowingTaskGroup(of: (Int, UIImage?).self) { group in
         for (index, url) in urls.enumerated() {

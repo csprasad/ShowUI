@@ -203,7 +203,7 @@ struct UDTestingExplanation: View {
 
             CalloutBox(style: .success, title: "Test against real UserDefaults", contentBody: "Unlike SwiftData (which needs in-memory config), UserDefaults with a fresh UUID suiteName is already effectively in-memory per test run. Don't mock UserDefaults — use real instances with isolated suite names. This tests the actual encode/decode behavior too.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 class SettingsTests: XCTestCase {
     var store: UserDefaults!
     var sut: SettingsStore!

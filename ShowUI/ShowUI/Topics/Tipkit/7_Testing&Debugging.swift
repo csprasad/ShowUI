@@ -231,7 +231,7 @@ struct TKTestingExplanation: View {
 
             CalloutBox(style: .success, title: "Always test with showAllTipsForTesting()", contentBody: "During UI development, wrap your preview content with Tips.showAllTipsForTesting() so tips always appear regardless of display rules. This lets you iterate on tip layout and copy without fighting rule conditions.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Development preview - always show tips
 #Preview {
     MyView()

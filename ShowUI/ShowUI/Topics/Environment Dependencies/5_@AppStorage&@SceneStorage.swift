@@ -244,7 +244,7 @@ struct StorageExplanation: View {
 
             CalloutBox(style: .info, title: "App Group for widget and extension sharing", contentBody: "@AppStorage(\"key\", store: UserDefaults(suiteName: \"group.com.yourapp\")) - use the same suite name in your widget and app extension. Both read and write to the shared container.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Basic types - auto-persisted
 @AppStorage("isDarkMode") var isDark = false
 @AppStorage("fontSize")   var size: Double = 16

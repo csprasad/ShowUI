@@ -219,7 +219,7 @@ struct BindingDeepDiveExplanation: View {
 
             CalloutBox(style: .info, title: "Binding(get:set:) for logic", contentBody: "Custom Binding(get:set:) lets you clamp values (min 0), bridge types (String from Int), negate booleans, or derive a Binding from unrelated storage. All without extra @State.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Basic - pass down with $
 struct Parent: View {
     @State private var isOn = false

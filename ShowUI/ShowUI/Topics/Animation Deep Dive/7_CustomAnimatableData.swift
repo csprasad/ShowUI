@@ -194,7 +194,7 @@ struct CustomAnimDataExplanation: View {
 
             CalloutBox(style: .info, title: "AnimatingNumber pattern", contentBody: "An AnimatableModifier that wraps a Double and renders Text(format(number)) gives you a smooth counting animation. Trigger with withAnimation { displayValue = targetValue } - the number counts up smoothly.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Animated counter modifier
 struct CountingNumber: AnimatableModifier {
     var number: Double

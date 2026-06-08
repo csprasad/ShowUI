@@ -226,7 +226,7 @@ struct FormValidationExplanation: View {
 
             CalloutBox(style: .warning, title: "Don't validate on every keystroke", contentBody: "Showing 'Email is invalid' while the user is still typing 'alice@' is frustrating. Only show errors after the field has been touched (focus has moved away) or after the first submit attempt.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @State private var email = ""
 @State private var submitted = false
 

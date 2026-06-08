@@ -239,7 +239,7 @@ struct BuiltInModifierExplanation: View {
 
             CalloutBox(style: .warning, title: "contentShape is required for HStack tap targets", contentBody: "HStack { Image(); Spacer(); Text() }.onTapGesture - only the Image and Text are tappable. The Spacer gap in the middle is not. Add .contentShape(Rectangle()) to make the entire row tappable.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // shadow - after clipShape
 view
     .clipShape(RoundedRectangle(cornerRadius: 16))

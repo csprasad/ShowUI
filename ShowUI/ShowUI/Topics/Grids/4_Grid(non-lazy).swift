@@ -171,7 +171,7 @@ struct GridNonLazyExplanation: View {
 
             CalloutBox(style: .info, title: "Grid vs LazyVGrid", contentBody: "LazyVGrid is for large data sets with repeating cell types - it's lazy and efficient. Grid is for small, structured layouts where column alignment matters - like a stats panel or custom table. Grid is not lazy - don't use it for long lists.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Aligned data table
 Grid(alignment: .leading, horizontalSpacing: 12) {
     // Header row

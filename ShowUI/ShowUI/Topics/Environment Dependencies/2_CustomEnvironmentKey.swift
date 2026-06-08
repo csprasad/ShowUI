@@ -264,7 +264,7 @@ struct CustomEnvKeyExplanation: View {
 
             CalloutBox(style: .info, title: "Default value matters", contentBody: "The defaultValue in EnvironmentKey is used when no parent has injected a value. Make it a sensible production default - never force-unwrap or use a dummy. This way views work correctly even when used outside a fully configured environment.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // 1. Declare the key
 struct ThemeKey: EnvironmentKey {
     static let defaultValue = AppTheme.default

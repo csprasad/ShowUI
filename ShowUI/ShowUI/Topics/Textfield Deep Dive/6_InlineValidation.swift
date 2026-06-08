@@ -205,7 +205,7 @@ struct InlineValidationExplanation: View {
 
             CalloutBox(style: .success, title: "Computed properties for errors", contentBody: "Store validation rules in computed var properties, not @State. They recompute on every render with the latest values - no risk of stale or out-of-sync error messages.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @State private var email = ""
 @State private var touched = Set<String>()
 @State private var submitted = false

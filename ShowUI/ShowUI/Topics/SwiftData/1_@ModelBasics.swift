@@ -172,7 +172,7 @@ struct SDModelBasicsExplanation: View {
 
             CalloutBox(style: .warning, title: "@Model must be a class", contentBody: "@Model only works on classes, not structs. This is because SwiftData needs reference semantics to track identity and changes. The macro adds Observation support so views re-render automatically when model properties change.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 import SwiftData
 
 @Model

@@ -179,7 +179,7 @@ struct FillStrokeExplanation: View {
 
             CalloutBox(style: .info, title: "stroke vs strokeBorder", contentBody: ".stroke() paints the line centered on the shape's edge - half goes outside the frame. .strokeBorder() keeps the entire stroke inside the frame. Use strokeBorder when the shape must fit exactly in its frame.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Fill with any ShapeStyle
 Circle().fill(.blue)
 Circle().fill(Color.blue.gradient)

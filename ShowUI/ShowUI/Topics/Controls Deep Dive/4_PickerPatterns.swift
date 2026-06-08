@@ -203,7 +203,7 @@ struct PickerPatternsExplanation: View {
 
             CalloutBox(style: .info, title: "System Picker doesn't support search", contentBody: "SwiftUI's Picker has no built-in search. For searchable selection, build a custom list: store options in an array, filter on a search string, and track selection yourself with a separate @State variable.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Dependent pickers
 @State private var continent = "Europe"
 @State private var country = "France"

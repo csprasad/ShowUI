@@ -205,7 +205,7 @@ struct StateFoundationsExplanation: View {
 
             CalloutBox(style: .warning, title: "@State is private source of truth", contentBody: "If two sibling views both need the same value, @State is in the wrong place - lift it to their shared parent and pass $binding down. @State should never be public or passed between unrelated views.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 struct CounterView: View {
     @State private var count = 0    // ← owned here
 

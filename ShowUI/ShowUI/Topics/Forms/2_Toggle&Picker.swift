@@ -149,7 +149,7 @@ struct TogglePickerExplanation: View {
 
             CalloutBox(style: .success, title: "Toggle in Form gets a row automatically", contentBody: "Inside a Form, Toggle renders as a full row - label on the left, switch on the right - without any extra layout code. This is one of the biggest benefits of using Form.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Toggle
 @State private var isEnabled = false
 

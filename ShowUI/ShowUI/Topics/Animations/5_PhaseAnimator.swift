@@ -160,7 +160,7 @@ struct PhaseAnimatorExplanation: View {
 
             CalloutBox(style: .success, title: "Great for multi-step effects", contentBody: "Bounce, shake, heartbeat, shimmer any effect with multiple stages. Replaces async chains and nested withAnimation calls.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Bounce effect - 3 phases
 PhaseAnimator([0, 1, 2], trigger: didTap) { phase in
     Circle()

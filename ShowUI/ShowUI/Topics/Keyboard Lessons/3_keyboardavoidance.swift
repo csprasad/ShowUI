@@ -62,7 +62,7 @@ struct KeyboardAvoidanceVisual: View {
                 modeDescription
 
                 // Code sample
-                CodeBlock(code: modeCode)
+                codeBlock(code: modeCode)
             }
         }
     }
@@ -187,7 +187,7 @@ struct KeyboardAvoidanceExplanation: View {
 
             CalloutBox(style: .warning, title: "Chat screen pattern", contentBody: "For a chat-style layout with a fixed input bar at the bottom, use .ignoresSafeArea(.keyboard) on the scroll view and animate the input bar with the keyboard height manually.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Dismiss keyboard when scrolling
 ScrollView {
     // messages...

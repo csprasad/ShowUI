@@ -200,7 +200,7 @@ struct PickerDeepDiveExplanation: View {
 
             CalloutBox(style: .danger, title: "Selection type must match .tag() type", contentBody: "If selection is String but .tag() values are Int, nothing will ever be selected and there's no error. Always use the same type: @State var selection: MyEnum and .tag(MyEnum.value).")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Enum-backed - cleanest pattern
 enum Theme: String, CaseIterable, Identifiable {
     case light, dark, system

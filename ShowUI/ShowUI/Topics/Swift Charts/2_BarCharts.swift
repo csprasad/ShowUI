@@ -164,7 +164,7 @@ struct SCBarChartsExplanation: View {
                 StepRow(number: 6, text: ".chartForegroundStyleScale([\"A\": .blue, \"B\": .green]) - explicit series colours.", color: .appBlue)
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Basic vertical bar
 Chart(data) { point in
     BarMark(

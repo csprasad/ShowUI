@@ -188,7 +188,7 @@ struct OffsetParallaxExplanation: View {
 
             CalloutBox(style: .success, title: "iOS 17: use .visualEffect instead", contentBody: ".visualEffect { content, proxy in } is the modern iOS 17 replacement for GeometryReader parallax inside scroll views. It's more efficient - doesn't affect layout - and the proxy directly gives scroll-relative position.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 ScrollView {
     VStack(spacing: 0) {
         // Parallax hero

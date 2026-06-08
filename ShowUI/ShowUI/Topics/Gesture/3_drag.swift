@@ -185,7 +185,7 @@ struct DragGestureExplanation: View {
 
             CalloutBox(style: .info, title: "minimumDistance prevents accidental drags", contentBody: "DragGesture(minimumDistance: 10) won't start until the finger has moved 10 points. Prevents drag from interfering with taps and scroll views. Default is 10pt.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @State private var offset: CGSize = .zero
 @State private var lastOffset: CGSize = .zero
 

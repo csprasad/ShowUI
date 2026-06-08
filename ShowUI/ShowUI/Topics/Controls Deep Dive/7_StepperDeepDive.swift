@@ -219,7 +219,7 @@ struct StepperDeepDiveExplanation: View {
 
             CalloutBox(style: .success, title: "Custom logic with callback form", contentBody: "onIncrement/onDecrement free you from fixed steps. Use them for exponential doubling, skip-rounding to multiples, circular wrapping (go past max → reset to min), or any custom increment logic.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Binding form
 Stepper("Quantity: \\(qty)", value: $qty, in: 1...99)
 Stepper(value: $qty, in: 1...99, step: 5) {

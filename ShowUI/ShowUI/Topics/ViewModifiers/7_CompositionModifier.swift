@@ -200,7 +200,7 @@ struct ModifierCompositionExplanation: View {
 
             CalloutBox(style: .info, title: "AnimatableModifier interpolates modifier values", contentBody: "When you animate a view using a custom modifier, SwiftUI calls body(content:) many times per second with interpolated values. AnimatableModifier tells SwiftUI how to interpolate your custom values.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Compose multiple modifiers in one
 struct SelectableCard: ViewModifier {
     var isSelected: Bool

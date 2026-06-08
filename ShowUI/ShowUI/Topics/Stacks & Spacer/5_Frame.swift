@@ -169,7 +169,7 @@ struct FrameExplanation: View {
 
             CalloutBox(style: .success, title: "maxWidth: .infinity is your friend", contentBody: "The most useful frame modifier: .frame(maxWidth: .infinity) makes a view fill its parent's width. Apply it to buttons, cards, and any container you want full-width. Combine with .padding(.horizontal) for insets.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Fixed size
 Image("logo")
     .frame(width: 44, height: 44)

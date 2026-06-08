@@ -235,7 +235,7 @@ struct TKPopoverTipExplanation: View {
                 StepRow(number: 5, text: "Only one popover tip appears at a time - TipKit queues them.", color: .appWarning)
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Basic popover tip
 Button("Share") { shareAction() }
     .popoverTip(ShareTip())

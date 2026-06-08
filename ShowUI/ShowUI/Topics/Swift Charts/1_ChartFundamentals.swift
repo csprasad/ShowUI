@@ -169,7 +169,7 @@ struct SCFundamentalsExplanation: View {
                 StepRow(number: 5, text: "Data model: any Identifiable collection - arrays of structs are most common.", color: .appBlue)
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 import Charts
 
 struct RevenuePoint: Identifiable {

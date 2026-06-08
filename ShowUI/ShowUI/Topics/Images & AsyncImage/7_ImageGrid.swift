@@ -120,7 +120,7 @@ struct ImageGridExplanation: View {
 
             CalloutBox(style: .info, title: "LazyVGrid vs LazyHGrid", contentBody: "LazyVGrid creates a grid that scrolls vertically. LazyHGrid creates a grid that scrolls horizontally - useful for carousels of fixed-height rows. Both are lazy and only render visible cells.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Square photo grid
 let columns = Array(
     repeating: GridItem(.flexible(), spacing: 2),

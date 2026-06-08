@@ -189,7 +189,7 @@ struct KeyframeExplanation: View {
 
             CalloutBox(style: .success, title: "Keyframes for realistic motion", contentBody: "Real physical motion squashes and stretches, overshoots and settles. Keyframes let you choreograph this precisely - scale up on launch, squash on impact, bounce back. Much more expressive than a single spring.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 struct BallValues {
     var offsetY: CGFloat = 0
     var scale: CGFloat = 1

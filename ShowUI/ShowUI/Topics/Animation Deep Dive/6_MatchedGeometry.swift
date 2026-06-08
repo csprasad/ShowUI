@@ -204,7 +204,7 @@ struct MatchedGeoAnimExplanation: View {
 
             CalloutBox(style: .warning, title: "Only one view active at a time", contentBody: "Avoid having both matched views visible simultaneously - it causes layout conflicts. Use if/else to ensure only one is in the hierarchy at once, or use isSource: false on the secondary view.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @Namespace private var ns
 @State private var isExpanded = false
 

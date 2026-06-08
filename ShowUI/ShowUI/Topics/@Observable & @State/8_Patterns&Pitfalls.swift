@@ -171,7 +171,7 @@ struct ObsPatternsExplanation: View {
 
             CalloutBox(style: .danger, title: "Always mutate on main thread", contentBody: "@Observable and @State must be read and written on the main thread. Mutating them from a Task or background queue causes data races. Mark your model class @MainActor or use await MainActor.run { }.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // ✗ Background mutation
 Task {
     let data = await fetchData()

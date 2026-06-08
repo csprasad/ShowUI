@@ -264,7 +264,7 @@ struct UDPropertyWrapperExplanation: View {
 
             CalloutBox(style: .success, title: "register(defaults:) for factory defaults", contentBody: "UserDefaults.standard.register(defaults: [\"key\": value]) sets values that are returned when a key has never been explicitly set. Unlike set(), register() does NOT overwrite user-modified values. Use it in App.init() to declare all your app's default settings in one place.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Define once
 @propertyWrapper
 struct Persisted<T: Codable> {

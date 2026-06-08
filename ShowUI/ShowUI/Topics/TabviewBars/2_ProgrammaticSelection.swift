@@ -180,7 +180,7 @@ struct TVProgrammaticExplanation: View {
 
             CalloutBox(style: .success, title: "Retap to scroll-to-top", contentBody: "iOS apps conventionally scroll the active tab's list back to the top when you tap its tab again. Detect this with onChange: if old == new, post a notification or set a flag that the child ScrollView observes.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 enum Tab: Hashable { case home, search, alerts, profile }
 @State private var selected: Tab = .home
 

@@ -163,7 +163,7 @@ struct SpacerDividerExplanation: View {
 
             CalloutBox(style: .warning, title: "Spacer in a stack without a frame", contentBody: "A Spacer in a VStack that has no explicit height will try to expand the VStack to fill all available space. This is often what you want (full-height screen) but can cause unexpected behavior inside a ScrollView or List.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Push views apart
 HStack {
     Text("Left")

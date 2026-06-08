@@ -153,7 +153,7 @@ struct TransactionExplanation: View {
 
             CalloutBox(style: .info, title: "When to use Transaction directly", contentBody: "Mostly you won't. withAnimation covers 95% of cases. Use Transaction when you need to conditionally disable animations, or when you need to pass animation context across a boundary that withAnimation doesn't reach.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Disable animation for one state change
 var t = Transaction()
 t.disablesAnimations = true

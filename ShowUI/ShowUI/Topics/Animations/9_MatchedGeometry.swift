@@ -117,7 +117,7 @@ struct MatchedGeometryExplanation: View {
 
             CalloutBox(style: .info, title: "Common uses", contentBody: "Grid-to-detail expansion, tab bar icon to full page, list item to card, search bar to full screen search.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @Namespace private var ns
 
 // Source view (grid item)

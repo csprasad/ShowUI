@@ -110,7 +110,7 @@ struct KeyboardToolbarExplanation: View {
 
             CalloutBox(style: .success, title: "Rich toolbar pattern", contentBody: "Combine a ScrollView(.horizontal) of action buttons on the left with a Spacer() and a Done button on the right - the standard iOS pattern.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 TextField("Amount", text: $amount)
     .keyboardType(.decimalPad)
     .focused($focused)

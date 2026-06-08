@@ -144,7 +144,7 @@ struct MagnifyGestureExplanation: View {
 
             CalloutBox(style: .info, title: "MagnifyGesture renamed in iOS 17", contentBody: "MagnifyGesture replaces MagnificationGesture on iOS 17+. Use value.magnification instead of the raw Angle. Both compile but MagnifyGesture is the current API.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @State private var scale: CGFloat = 1.0
 @State private var lastScale: CGFloat = 1.0
 

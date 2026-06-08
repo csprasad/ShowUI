@@ -233,7 +233,7 @@ struct TKDisplayRulesExplanation: View {
 
             CalloutBox(style: .success, title: "Design rules thoughtfully", contentBody: "The best tips are contextually relevant - shown exactly when a user would benefit from knowing about a feature. Use @Parameter to track user actions (has used feature X, completed step Y) and only show tips after those conditions are met.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 struct ExportTip: Tip {
     // Parameters observe state changes
     @Parameter static var hasCreatedDocument: Bool = false

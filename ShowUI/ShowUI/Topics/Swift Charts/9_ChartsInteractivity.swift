@@ -180,7 +180,7 @@ struct SCInteractiveExplanation: View {
                 StepRow(number: 5, text: "Change mark opacity based on selection - highlight selected, dim others.", color: .appBlue)
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 @State private var selectedMonth: String? = nil
 
 Chart(data) { d in

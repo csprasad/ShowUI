@@ -152,7 +152,7 @@ struct BuiltInShapesExplanation: View {
 
             CalloutBox(style: .success, title: ".continuous is the Apple standard", contentBody: "RoundedRectangle(cornerRadius: n, style: .continuous) matches the squircle look used throughout iOS - app icons, cards, buttons. Prefer it over .circular for a native-feeling UI.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 Rectangle().fill(.blue)
 Circle().fill(.red)
 Ellipse().fill(.green)

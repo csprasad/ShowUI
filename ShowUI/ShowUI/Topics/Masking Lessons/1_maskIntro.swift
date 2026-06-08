@@ -141,7 +141,7 @@ struct MaskIntroExplanation: View {
 
             CalloutBox(style: .info, title: "Mask vs clip", contentBody: "Clipping (.clipShape) cuts content to a hard edge. Masking (.mask) supports soft edges, gradients, and any shape, making it's more powerful but slightly heavier.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Content layer
 MaskBaseGradient()
     .mask {

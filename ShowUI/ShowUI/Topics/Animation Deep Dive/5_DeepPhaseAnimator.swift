@@ -153,7 +153,7 @@ struct DeepPhaseAnimatorExplanation: View {
 
             CalloutBox(style: .success, title: "PhaseAnimator for multi-step effects", contentBody: "Use PhaseAnimator when a KeyframeAnimator would require explicit duration math. Phases are declarative - each phase defines a state, the animation: closure defines how to get there. Great for icon effects, loading states, and attention-grabbing loops.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Looping idle animation
 enum PulsePhase: CaseIterable { case small, big }
 

@@ -137,7 +137,7 @@ struct ForEachBasicsExplanation: View {
 
             CalloutBox(style: .info, title: "Identifiable is the best approach", contentBody: "Conform your model to Identifiable by adding 'let id = UUID()'. This is the most reliable pattern - stable, unique IDs that SwiftUI can track across state changes.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Best - Identifiable model
 struct Contact: Identifiable {
     let id = UUID()   // stable, unique

@@ -28,7 +28,7 @@ extension View {
                 self // Return the view without the accessory slot
             }
         } else {
-            // iOS 18: Overlay approach
+            // Fallback for iOS < 26.0: Overlay approach
             self.overlay(alignment: .bottom) {
                 if isEnabled {
                     content()

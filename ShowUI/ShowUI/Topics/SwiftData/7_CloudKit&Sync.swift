@@ -184,7 +184,7 @@ struct SDCloudKitExplanation: View {
 
             CalloutBox(style: .warning, title: "Optional properties required", contentBody: "CloudKit cannot guarantee all properties are present when syncing across devices running different app versions. All @Model properties used with CloudKit must be Optional or have a default value - otherwise sync will fail silently.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Minimal CloudKit setup
 @main struct MyApp: App {
     var body: some Scene {

@@ -185,7 +185,7 @@ struct SCPieDonutExplanation: View {
                 StepRow(number: 6, text: ".chartAngleSelection(value: $selected) - interactive slice selection.", color: .appBlue)
             }
 
-            CodeBlock(code: """
+            codeBlock(code: """
 struct Segment: Identifiable {
     let id = UUID()
     let label: String; let value: Double

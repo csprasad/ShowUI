@@ -156,7 +156,7 @@ struct GradientFillExplanation: View {
 
             CalloutBox(style: .success, title: "Gradient text in one line", contentBody: "Text(\"Hello\").foregroundStyle(LinearGradient(...)) applies a gradient directly to the text. No masking or ZStack needed - SwiftUI handles it natively.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 let gradient = LinearGradient(
     colors: [.purple, .blue],
     startPoint: .leading,

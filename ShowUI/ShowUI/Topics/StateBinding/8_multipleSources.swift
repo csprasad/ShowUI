@@ -149,7 +149,7 @@ struct MultipleSourcesExplanation: View {
 
             CalloutBox(style: .warning, title: "Avoid mixing ownership", contentBody: "The most common architecture mistake is using @State for values that should be in an @Observable model, or passing @Observable objects through many layers of @Binding. Keep each type of state in its correct home.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 struct ProductDetailView: View {
     // From parent - product being shown
     let product: Product

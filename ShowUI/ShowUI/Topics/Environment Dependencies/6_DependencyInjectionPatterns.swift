@@ -234,7 +234,7 @@ struct DIPatternExplanation: View {
 
             CalloutBox(style: .success, title: "Environment DI is testable by default", contentBody: "Every SwiftUI view can be tested in isolation by providing mock implementations via the environment. No static singletons, no global state - each view subtree gets exactly the dependencies it needs.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Protocol
 protocol AnalyticsProtocol {
     func track(_ event: String)

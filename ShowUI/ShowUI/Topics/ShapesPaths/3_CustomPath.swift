@@ -222,7 +222,7 @@ struct CustomPathExplanation: View {
 
             CalloutBox(style: .info, title: "CGRect coordinates", contentBody: "Path commands use CGPoint in the shape's coordinate space. The rect parameter in path(in rect:) gives you the bounds - use rect.width, rect.midX etc. to draw shapes that scale with any frame size.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Simple triangle
 Path { path in
     path.move(to: CGPoint(x: rect.midX, y: rect.minY))

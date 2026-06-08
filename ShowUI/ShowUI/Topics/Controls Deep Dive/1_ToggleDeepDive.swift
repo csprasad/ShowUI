@@ -261,7 +261,7 @@ struct ToggleDeepDiveExplanation: View {
 
             CalloutBox(style: .success, title: "ToggleStyle for custom controls", contentBody: "Conform to ToggleStyle to build checkboxes, radio buttons, or icon-based two-state buttons. configuration.isOn gives the current state; toggle it with configuration.isOn.toggle(). configuration.label renders the label in any layout you choose.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // Basic toggle
 Toggle("Dark mode", isOn: $isDark)
     .tint(.indigo)

@@ -202,7 +202,7 @@ struct FocusChainExplanation: View {
 
             CalloutBox(style: .success, title: "Use an enum for multi-field forms", contentBody: "Declare an enum conforming to Hashable for your form fields (case name, email, password) and use it as the FocusState type. Much cleaner than multiple Bool @FocusState properties.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 enum Field: Hashable { case name, email, password }
 @FocusState private var focus: Field?
 

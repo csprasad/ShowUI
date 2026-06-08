@@ -179,7 +179,7 @@ struct ScrollAnimExplanation: View {
 
             CalloutBox(style: .warning, title: "Performance note", contentBody: "visualEffect runs on every scroll frame. Keep the closure lightweight, transforms and opacity are fine. Avoid layout changes or heavy computation inside it.")
 
-            CodeBlock(code: """
+            codeBlock(code: """
 // scrollTransition - fade and scale items as they scroll
 ForEach(items) { item in
     CardView(item: item)
