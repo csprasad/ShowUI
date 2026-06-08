@@ -1,0 +1,91 @@
+//
+//
+//  SFSymbolsTopic.swift
+//  ShowUI
+//
+/// Created by `C S Prasad` on `23/03/26`
+///
+/// ### Social
+/// `Instagram` : ``@csprasad.ios`` • `X` : ``@csprasad_ios`` • `Github` : ``@csprasad``
+///
+
+import SwiftUI
+
+// MARK: - SF Symbols Topic
+struct SFSymbolsTopic: TopicProtocol {
+    let id          = UUID()
+    let title       = "SF Symbols"
+    let subtitle    = "Browse 300+ symbols, rendering modes, variants, layers, effects and more"
+    let icon        = "star.circle.fill"
+    let color       = Color(hex: "#EAF3DE")
+    let accentColor = Color(hex: "#3B6D11")
+    let tag         = "Icons"
+
+    @MainActor
+    var lessons: [AnyLesson] {
+        SFSymbolsLessons.all.map { AnyLesson($0) }
+    }
+}
+
+// MARK: - Lesson List
+enum SFSymbolsLessons {
+    @MainActor
+    static let all: [any LessonProtocol] = [
+        Lesson(number: 1, title: "Symbol browser",
+                 subtitle: "Browse and search 300 common symbols & tap to copy name",
+                 icon: "square.grid.3x3.fill",
+                 visual: AnyView(SymbolBrowserVisual()),
+                 explanation: AnyView(SymbolBrowserExplanation())),
+        Lesson(number: 2, title: "Rendering modes",
+                 subtitle: "Monochrome, hierarchical, app and multicolor",
+                 icon: "circle.hexagongrid.fill",
+                 visual: AnyView(RenderingModesVisual()),
+                 explanation: AnyView(RenderingModesExplanation())),
+        Lesson(number: 3, title: "Layered symbols",
+                 subtitle: "Primary, secondary and tertiary layers explained",
+                 icon: "square.3.layers.3d.top.filled",
+                 visual: AnyView(LayeredSymbolsVisual()),
+                 explanation: AnyView(LayeredSymbolsExplanation())),
+        Lesson(number: 4, title: "Variable color",
+                 subtitle: "Animating the variable color layer",
+                 icon: "speaker.wave.3.fill",
+                 visual: AnyView(VariableColorVisual()),
+                 explanation: AnyView(VariableColorExplanation())),
+        Lesson(number: 5, title: "Font weight & scale",
+                 subtitle: "How weight and imageScale change symbol rendering",
+                 icon: "textformat.size",
+                 visual: AnyView(WeightScaleVisual()),
+                 explanation: AnyView(WeightScaleExplanation())),
+        Lesson(number: 6, title: "Symbol variants",
+                 subtitle: ".fill, .slash, .circle, .square and .rectangle variants",
+                 icon: "heart.circle.fill",
+                 visual: AnyView(VariantsVisual()),
+                 explanation: AnyView(VariantsExplanation())),
+        Lesson(number: 7, title: "Symbol alignment",
+                 subtitle: "Baseline alignment and mixing symbols with text",
+                 icon: "text.alignleft",
+                 visual: AnyView(AlignmentVisual()),
+                 explanation: AnyView(AlignmentExplanation())),
+        Lesson(number: 8, title: "Symbol effects",
+                 subtitle: "Quick reference. More covered in depth in Animations",
+                 icon: "sparkles",
+                 visual: AnyView(EffectsReferenceVisual()),
+                 explanation: AnyView(EffectsReferenceExplanation())),
+        Lesson(number: 9, title: "Accessibility",
+                 subtitle: "accessibilityLabel, accessibilityHidden and VoiceOver",
+                 icon: "accessibility.fill",
+                 visual: AnyView(AccessibilityVisual()),
+                 explanation: AnyView(AccessibilityExplanation())),
+        Lesson(number: 10, title: "Custom symbols",
+                 subtitle: "Importing your own SVG as an SF Symbol in Xcode",
+                 icon: "square.and.pencil",
+                 visual: AnyView(CustomSymbolVisual()),
+                 explanation: AnyView(CustomSymbolExplanation()))
+    ]
+}
+
+// MARK: - Shared accent
+extension Color {
+    static let sfGreen = Color(hex: "#3B6D11")
+    static let sfGreenLight = Color(hex: "#EAF3DE")
+}
