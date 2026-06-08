@@ -15,20 +15,18 @@ import SwiftUI
 
 struct ButtonStylesVisual: View {
     @State private var selectedStyle = 0
-    @State private var tapped = false
 
     struct StyleOption {
         let name: String
-        let code: String
         let description: String
     }
 
     let styles: [StyleOption] = [
-        StyleOption(name: "automatic", code: ".buttonStyle(.automatic)", description: "Context-aware default - varies by container"),
-        StyleOption(name: "plain", code: ".buttonStyle(.plain)", description: "No decoration - just the label content"),
-        StyleOption(name: "borderless", code: ".buttonStyle(.borderless)", description: "Tinted text, no border. Good for inline actions"),
-        StyleOption(name: "bordered", code: ".buttonStyle(.bordered)", description: "Rounded background tinted by role/tint color"),
-        StyleOption(name: "borderedProminent", code: ".buttonStyle(.borderedProminent)", description: "Filled background - primary action, most prominent")
+        StyleOption(name: "automatic", description: "Context-aware default - varies by container"),
+        StyleOption(name: "plain", description: "No decoration - just the label content"),
+        StyleOption(name: "borderless", description: "Tinted text, no border. Good for inline actions"),
+        StyleOption(name: "bordered", description: "Rounded background tinted by role/tint color"),
+        StyleOption(name: "borderedProminent", description: "Filled background - primary action, most prominent")
     ]
 
     var body: some View {

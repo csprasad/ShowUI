@@ -17,8 +17,6 @@ struct CBNetworkingVisual: View {
     @State private var selectedDemo = 0
     @State private var simulationState: SimState = .idle
     @State private var log: [LogEntry] = []
-    @State private var retryAttempt = 0
-    @State private var cancellables = Set<AnyCancellable>()
 
     enum SimState { case idle, loading, success, failure }
     struct LogEntry: Identifiable { let id = UUID(); let text: String; let color: Color }

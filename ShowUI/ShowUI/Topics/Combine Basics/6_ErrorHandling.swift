@@ -17,8 +17,6 @@ struct CBErrorHandlingVisual: View {
     @State private var selectedDemo  = 0
     @State private var retryCount    = 0
     @State private var catchResult   = ""
-    @State private var mapErrorLog: [String] = []
-    @State private var cancellables  = Set<AnyCancellable>()
     let demos = ["catch & retry", "mapError", "replaceError & assert"]
 
     enum SampleError: Error, LocalizedError {
@@ -156,8 +154,6 @@ struct CBErrorHandlingVisual: View {
                 code: "publisher\n    .tryCatch { error -> AnyPublisher<T, Error> in\n        guard canRecover(error) else { throw AppError.fatal }\n        return recoveryPublisher()\n    }")
         }
     }
-
-    var sampleCases: [SampleError] { [.serverDown, .timeout, .unauthorized] }
 
     func operatorCard2(_ name: String, color: Color, desc: String, code: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {

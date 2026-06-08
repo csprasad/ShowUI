@@ -15,7 +15,6 @@ import SwiftUI
 struct PresentationPatternsVisual: View {
     @State private var selectedPattern = 0
     @State private var showBug         = false
-    @State private var showFixed       = false
     @State private var outerSheet      = false
     @State private var innerSheet      = false
 

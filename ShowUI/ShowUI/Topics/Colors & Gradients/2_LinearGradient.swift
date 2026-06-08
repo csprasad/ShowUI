@@ -15,7 +15,6 @@ import SwiftUI
 struct LinearGradientVisual: View {
     @State private var selectedDemo   = 0
     @State private var angle: Double  = 45
-    @State private var colorCount     = 2
     @State private var animating      = false
 
     let demos = ["Direction", "Custom angle", "Stops", "Animated"]

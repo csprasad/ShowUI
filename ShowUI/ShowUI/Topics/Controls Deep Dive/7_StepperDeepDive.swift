@@ -17,7 +17,6 @@ struct StepperDeepDiveVisual: View {
     @State private var pages        = 10
     @State private var temperature  = 20.0
     @State private var fontSize     = 16.0
-    @State private var isEditing    = false
     @State private var selectedDemo = 0
     let demos = ["Anatomy", "Custom step logic", "Slider + Stepper"]
 

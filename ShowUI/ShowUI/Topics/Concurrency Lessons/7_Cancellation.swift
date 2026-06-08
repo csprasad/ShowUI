@@ -17,7 +17,6 @@ struct CancellationVisual: View {
     @State private var items: [ItemState] = (0..<8).map { ItemState(id: $0) }
     @State private var running = false
     @State private var cancelled = false
-    @State private var currentItem = -1
 
     struct ItemState: Identifiable {
         let id: Int

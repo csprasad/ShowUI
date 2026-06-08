@@ -16,7 +16,6 @@ struct CustomOverlayVisual: View {
     @State private var selectedOverlay   = 0
     @State private var showToast         = false
     @State private var showTooltip       = false
-    @State private var showBanner        = false
     @State private var selectedCard: Int?
     @Namespace private var ns
 

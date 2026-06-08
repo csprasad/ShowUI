@@ -18,7 +18,6 @@ struct CBTimerNotifVisual: View {
     @State private var timerCount    = 0
     @State private var timerRunning  = false
     @State private var timerCancellable: AnyCancellable?
-    @State private var cancellables  = Set<AnyCancellable>()
     @State private var interval: Double = 1.0
     let demos = ["Timer.publish", "NotificationCenter", "Keyboard & lifecycle"]
 

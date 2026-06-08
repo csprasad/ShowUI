@@ -14,7 +14,6 @@ import SwiftUI
 // MARK: - LESSON 6: Pinned Headers
 struct PinnedHeadersVisual: View {
     @State private var usePinned = true
-    @State private var selectedSection = 0
 
     let sections: [(title: String, color: Color, items: [GridItem_Data])] = [
         ("Featured", Color(hex: "#7E22CE"), GridItem_Data.samples(6)),

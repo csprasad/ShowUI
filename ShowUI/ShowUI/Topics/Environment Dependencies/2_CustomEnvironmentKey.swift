@@ -46,16 +46,6 @@ extension EnvironmentValues {
     }
 }
 
-// Convenience modifier
-extension View {
-    func withAppTheme(_ theme: AppThemeEnv) -> some View {
-        environment(\.appTheme, theme)
-    }
-    func withFeatureFlags(_ flags: FeatureFlagsEnv) -> some View {
-        environment(\.featureFlags, flags)
-    }
-}
-
 struct CustomEnvKeyVisual: View {
     @Environment(\.appTheme)     var theme
     @Environment(\.featureFlags) var flags

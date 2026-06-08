@@ -26,7 +26,6 @@ struct BuiltInEnvVisual: View {
     @State private var selectedDemo = 0
     @State private var forceScheme: ColorScheme?
     @State private var forcedTypeSize: DynamicTypeSize = .large
-    @State private var controlsEnabled = true
 
     let demos = ["Display values", "Override env", "Useful actions"]
 

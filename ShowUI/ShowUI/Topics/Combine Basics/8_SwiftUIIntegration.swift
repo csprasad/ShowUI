@@ -15,13 +15,11 @@ internal import Combine
 // MARK: - LESSON 8: SwiftUI Integration
 struct CBSwiftUIVisual: View {
     @State private var selectedDemo = 0
-    @State private var cancellables = Set<AnyCancellable>()
     let demos = ["@Published & sink", "assign(to:)", "onReceive"]
 
     // Demo observable object
     @State private var publishedValue = 0
     @State private var sinkLog: [String] = []
-    @State private var assignResult = "initial"
     @State private var timerCount = 0
     @State private var timerRunning = false
     @State private var timerCancellable: AnyCancellable?

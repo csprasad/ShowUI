@@ -14,7 +14,6 @@ import SwiftUI
 // MARK: - LESSON 4: Drag Indicator
 struct DragIndicatorVisual: View {
     @State private var showSheet = false
-    @State private var showIndicator = true
     @State private var selectedScenario = 0
 
     let scenarios = [

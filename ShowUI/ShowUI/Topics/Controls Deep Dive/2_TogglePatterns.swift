@@ -17,7 +17,6 @@ struct TogglePatternsVisual: View {
         "WiFi": true, "Bluetooth": false, "AirDrop": true,
         "Hotspot": false, "VPN": false, "Location": true
     ]
-    @State private var selectedMode  = 0
     @State private var notifOn       = true
     @State private var soundOn       = false
     @State private var badgeOn       = false
@@ -30,7 +29,6 @@ struct TogglePatternsVisual: View {
     let demos = ["Multi-select", "Dependent chain", "Icon toggles"]
 
     var allOn: Bool { features.values.allSatisfy { $0 } }
-    var someOn: Bool { features.values.contains { $0 } }
 
     var body: some View {
         VisualCard {

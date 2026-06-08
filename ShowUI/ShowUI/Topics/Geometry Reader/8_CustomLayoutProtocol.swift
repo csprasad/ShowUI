@@ -144,7 +144,6 @@ struct CustomLayoutVisual: View {
 }
 
 struct DiagonalGridDemo: View {
-    let items = Array(0..<9)
     var body: some View {
         ZStack {
             Color(.secondarySystemBackground)

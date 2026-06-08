@@ -16,9 +16,6 @@ struct ObsPatternsVisual: View {
     @State private var selectedDemo = 0
     let demos = ["Common mistakes", "Derived state", "Identity"]
 
-    // Models for demos
-    @State private var mistakeCounter = 0
-
     var body: some View {
         VisualCard {
             VStack(alignment: .leading, spacing: 16) {

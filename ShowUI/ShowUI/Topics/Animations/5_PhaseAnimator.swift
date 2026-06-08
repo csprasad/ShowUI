@@ -15,7 +15,6 @@ import SwiftUI
 struct PhaseAnimatorVisual: View {
     @State private var trigger = 0
     @State private var selectedEffect = 0
-    @State private var isAutoPlaying = false
 
     let effects = ["Bounce", "Appear", "Shake", "Pulse"]
 

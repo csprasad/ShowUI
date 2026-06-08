@@ -14,7 +14,6 @@ import SwiftUI
 // MARK: - LESSON 8: Programmatic Dismiss
 struct ProgrammaticDismissVisual: View {
     @State private var showSheet = false
-    @State private var showLocked = false
     @State private var selectedDemo = 0
 
     let demos = ["Auto dismiss", "Prevent dismiss", "Conditional"]

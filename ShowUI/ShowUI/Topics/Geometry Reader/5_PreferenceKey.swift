@@ -176,7 +176,7 @@ struct PreferenceKeyVisual: View {
 }
 
 extension Anchor<CGRect> {
-    func cgRect(in space: CoordinateSpace) -> CGRect { .zero } // stub - real impl via GeometryProxy
+    func cgRect(in _: CoordinateSpace) -> CGRect { .zero }
 }
 
 struct PreferenceKeyExplanation: View {

@@ -59,17 +59,11 @@ struct AnimateShapesVisual: View {
                 // Controls
                 switch selectedDemo {
                 case 0:
-                    sliderRow(label: "Radius", value: $cornerRadius, range: 0...80, format: "%.0fpt") {
-                        withAnimation(.spring(duration: 0.5, bounce: 0.3)) {}
-                    }
+                    sliderRow(label: "Radius", value: $cornerRadius, range: 0...80, format: "%.0fpt")
                 case 1:
-                    sliderRow(label: "Sides", value: $sides, range: 3...12, format: "%.0f") {
-                        withAnimation(.spring(duration: 0.5, bounce: 0.3)) {}
-                    }
+                    sliderRow(label: "Sides", value: $sides, range: 3...12, format: "%.0f")
                 default:
-                    sliderRow(label: "Progress", value: $progress, range: 0...1, format: "%.0f%%", scale: 100) {
-                        withAnimation(.spring(duration: 0.5, bounce: 0.3)) {}
-                    }
+                    sliderRow(label: "Progress", value: $progress, range: 0...1, format: "%.0f%%", scale: 100)
                 }
             }
         }
@@ -108,7 +102,7 @@ struct AnimateShapesVisual: View {
         }
     }
 
-    func sliderRow(label: String, value: Binding<CGFloat>, range: ClosedRange<CGFloat>, format: String, scale: CGFloat = 1, action: @escaping () -> Void) -> some View {
+    func sliderRow(label: String, value: Binding<CGFloat>, range: ClosedRange<CGFloat>, format: String, scale: CGFloat = 1) -> some View {
         HStack(spacing: 10) {
             Text(label).font(.system(size: 12)).foregroundStyle(.secondary).frame(width: 60, alignment: .leading)
             Slider(value: value, in: range).tint(.animCoral)

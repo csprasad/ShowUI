@@ -17,13 +17,11 @@ struct CBSchedulersVisual: View {
     @State private var selectedDemo = 0
     @State private var log: [ThreadEntry] = []
     @State private var isRunning = false
-    @State private var cancellables = Set<AnyCancellable>()
     let demos = ["receive vs subscribe", "Scheduler types", "Common patterns"]
 
     struct ThreadEntry: Identifiable {
         let id = UUID()
         let text: String
-        let isMain: Bool
         let color: Color
     }
 
@@ -145,17 +143,17 @@ struct CBSchedulersVisual: View {
 
     func runThreadSim() {
         isRunning = true; log = []
-        let steps: [(Double, String, Bool, Color)] = [
-            (0.0, "1. .subscribe(on: DispatchQueue.global()) - setup on background", false, Color(hex: "#7C3AED")),
-            (0.4, "2. Publisher starts work on global queue (background)", false, Color(hex: "#0F766E")),
-            (0.8, "3. Heavy computation running on background thread…", false, Color(hex: "#0F766E")),
-            (1.2, "4. .receive(on: RunLoop.main) - hop to main thread", true, .appOrange),
-            (1.6, "5. Value delivered on main thread ✓", true, .appOrange),
-            (2.0, "6. Sink receives value → safe to update UI", true, Color.formGreen)
+        let steps: [(Double, String, Color)] = [
+            (0.0, "1. .subscribe(on: DispatchQueue.global()) - setup on background", Color(hex: "#7C3AED")),
+            (0.4, "2. Publisher starts work on global queue (background)", Color(hex: "#0F766E")),
+            (0.8, "3. Heavy computation running on background thread…", Color(hex: "#0F766E")),
+            (1.2, "4. .receive(on: RunLoop.main) - hop to main thread", .appOrange),
+            (1.6, "5. Value delivered on main thread ✓", .appOrange),
+            (2.0, "6. Sink receives value → safe to update UI", Color.formGreen)
         ]
-        for (delay, text, isMain, color) in steps {
+        for (delay, text, color) in steps {
             DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
-                withAnimation { log.append(ThreadEntry(text: text, isMain: isMain, color: color)) }
+                withAnimation { log.append(ThreadEntry(text: text, color: color)) }
                 if delay == 2.0 { isRunning = false }
             }
         }

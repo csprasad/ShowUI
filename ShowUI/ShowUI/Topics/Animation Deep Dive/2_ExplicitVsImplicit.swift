@@ -14,8 +14,6 @@ import SwiftUI
 // MARK: - LESSON 2: Explicit withAnimation vs Implicit .animation()
 struct ExplicitImplicitVisual: View {
     @State private var isExpanded    = false
-    @State private var position: CGFloat = 0
-    @State private var tapped        = false
     @State private var selectedDemo  = 0
     let demos = ["Side by side", "Binding", "When to use"]
 

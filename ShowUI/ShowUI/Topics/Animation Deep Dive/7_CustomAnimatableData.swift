@@ -61,10 +61,8 @@ struct WaveRingShape: Shape {
 }
 
 struct CustomAnimDataVisual: View {
-    @State private var targetValue: Double  = 0
     @State private var displayValue: Double = 0
     @State private var waveProgress: Double = 0
-    @State private var morphProgress: Double = 0
     @State private var isAnimating           = false
     @State private var selectedDemo          = 0
 

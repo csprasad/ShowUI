@@ -92,8 +92,6 @@ struct CachedImageView: View {
 
 struct ImageLoaderVisual: View {
     @State private var selectedDemo = 0
-    @State private var cacheHits = 0
-    @State private var loadCount = 0
 
     let demoURLs = [
         URL(string: "https://picsum.photos/seed/cache1/300/200")!,

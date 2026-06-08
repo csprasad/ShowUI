@@ -16,7 +16,6 @@ struct LongPressVisual: View {
     @State private var isLongPressing = false
     @State private var longPressProgress: CGFloat = 0
     @State private var lastAction = "Nothing yet"
-    @State private var scale: CGFloat = 1.0
 
     var body: some View {
         VisualCard {

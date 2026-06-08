@@ -15,8 +15,6 @@ import SwiftUI
 struct ButtonBasicsVisual: View {
     @State private var tapCount = 0
     @State private var lastRole = "none"
-    @State private var showDestructive = false
-    @State private var showCancel = false
 
     var body: some View {
         VisualCard {

@@ -15,7 +15,6 @@ import SwiftUI
 
 struct KeyboardToolbarVisual: View {
     @State private var notes = ""
-    @State private var amount = ""
     @FocusState private var focused: Bool
     @State private var insertedSymbol = ""
 

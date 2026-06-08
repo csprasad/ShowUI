@@ -15,8 +15,6 @@ import SwiftUI
 struct TransitionsVisual: View {
     @State private var isShowing     = true
     @State private var selected      = 0
-    @State private var asymInsert    = 0
-    @State private var asymRemove    = 1
 
     struct TransitionConfig: Identifiable {
         let id = UUID()
@@ -34,10 +32,6 @@ struct TransitionsVisual: View {
         TransitionConfig(name: "scale + opacity", transition: .scale.combined(with: .opacity), color: Color(hex: "#BE123C")),
         TransitionConfig(name: "blur scale", transition: .modifier(active: BlurScaleModifier(isActive: true), identity: BlurScaleModifier(isActive: false)), color: Color(hex: "#0891B2"))
     ]
-
-    let transitionNames = ["opacity", "scale", "slide", "move top", "push leading", "scale+opacity", "blur scale"]
-    let insertNames    = ["opacity", "scale", "slide", "move(.top)", "push(.leading)"]
-    let removeNames    = ["opacity", "scale", "slide", "move(.bottom)", "push(.trailing)"]
 
     var body: some View {
         VisualCard {

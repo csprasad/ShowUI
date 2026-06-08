@@ -107,23 +107,6 @@ enum MaskingLessons {
 }
 
 // MARK: - Shared gradient used across all masking visuals
-// No image assets required - works out of the box
-extension View {
-    var maskBaseGradient: some View {
-        LinearGradient(
-            colors: [
-                Color(hex: "#B5D4F4"),
-                Color(hex: "#9FE1CB"),
-                Color(hex: "#FAC775"),
-                Color(hex: "#F5C4B3"),
-                Color(hex: "#CECBF6")
-            ],
-            startPoint: .topLeading,
-            endPoint: .bottomTrailing
-        )
-    }
-}
-
 struct MaskBaseGradient: View {
     var body: some View {
         LinearGradient(

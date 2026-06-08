@@ -14,10 +14,8 @@ import SwiftUI
 // MARK: - LESSON 5: Inverted Mask
 struct InvertedMaskVisual: View {
     @State private var selectedShape = 0
-    @State private var showCompositing = true
 
     let shapes = ["heart.fill", "star.fill", "bolt.fill", "circle.fill"]
-    let shapeNames = ["Heart", "Star", "Bolt", "Circle"]
 
     var body: some View {
         VisualCard {

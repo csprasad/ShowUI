@@ -16,7 +16,6 @@ import Observation
 // Old pattern
 class OldCounterModel: ObservableObject {
     @Published var count    = 0
-    @Published var name     = "Counter"
     @Published var history: [Int] = []
 
     func increment() { count += 1; history.append(count) }

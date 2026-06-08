@@ -21,7 +21,7 @@ struct FormTextFieldVisual: View {
     @State private var selectedDemo = 0
     @FocusState private var focusedField: FormField?
 
-    enum FormField: Hashable { case name, email, password, bio, amount }
+    enum FormField: Hashable { case name, email, password, amount }
 
     let demos = ["Basic fields", "Secure & axis", "Format & focus"]
 

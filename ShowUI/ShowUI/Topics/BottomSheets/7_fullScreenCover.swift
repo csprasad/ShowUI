@@ -15,7 +15,6 @@ import SwiftUI
 struct BottomSheetFullScreenCoverVisual: View {
     @State private var showSheet = false
     @State private var showFullScreen = false
-    @State private var selectedComparison = 0
 
     let comparisons: [(aspect: String, sheet: String, fullScreen: String)] = [
         ("Presentation", "Slides up, partial overlay", "Fills entire screen"),

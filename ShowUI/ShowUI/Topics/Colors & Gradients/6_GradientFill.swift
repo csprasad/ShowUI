@@ -14,7 +14,6 @@ import SwiftUI
 // MARK: - LESSON 6: Gradient as Fill
 struct GradientFillVisual: View {
     @State private var selectedDemo = 0
-    @State private var animating = false
 
     let demos = ["Shapes", "Text fill", "Stroke", "Background"]
 

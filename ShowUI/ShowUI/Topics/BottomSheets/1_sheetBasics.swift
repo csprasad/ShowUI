@@ -15,7 +15,6 @@ import SwiftUI
 struct SheetBasicsVisual: View {
     @State private var selectedItem: String?
     @State private var showSheet = false
-    @State private var showItemSheet = false
     let items = ["Settings", "Profile", "Notifications"]
 
     var body: some View {

@@ -16,7 +16,6 @@ struct DrawingGroupVisual: View {
     @State private var particleCount = 20
     @State private var useDrawingGroup = false
     @State private var isAnimating = false
-    @State private var fps: Double = 0
 
     var body: some View {
         VisualCard {

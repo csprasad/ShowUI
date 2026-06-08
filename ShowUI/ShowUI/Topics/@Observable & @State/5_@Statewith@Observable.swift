@@ -60,7 +60,6 @@ class NotificationStore {
 struct StateWithObservableVisual: View {
     // @State owns the @Observable model
     @State private var timer    = BindTimerModel()
-    @State private var settings = AppSettings()
     @State private var selectedDemo = 0
     let demos = ["Ownership", "Lifetime", "vs @StateObject"]
 

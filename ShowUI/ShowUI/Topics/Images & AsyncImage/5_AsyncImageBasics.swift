@@ -14,8 +14,6 @@ import SwiftUI
 // MARK: - LESSON 5: AsyncImage Basics
 struct AsyncImageBasicsVisual: View {
     @State private var selectedState = 0
-    @State private var simulatedProgress = 0.0
-    @State private var isLoading = false
 
     let states = ["Loading", "Success", "Failure", "With placeholder"]
     let sampleURLs = [

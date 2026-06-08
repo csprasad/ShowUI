@@ -17,14 +17,12 @@ struct CBBuiltInPublishersVisual: View {
     @State private var selectedDemo = 0
     @State private var cancellables = Set<AnyCancellable>()
     @State private var outputLog: [String] = []
-    @State private var selectedPublisher = 0
     @State private var subjectValue      = ""
     @State private var cvSubjectValue    = "Hello"
     @State private var futureResult: String = ""
     @State private var futureRunning = false
 
     let demos = ["Just / Empty / Fail", "Subject types", "Future & Deferred"]
-    let publishers = ["Just(42)", "Empty", "Fail(MyError)", "[1,2,3].publisher", "sequence"]
 
     var body: some View {
         VisualCard {

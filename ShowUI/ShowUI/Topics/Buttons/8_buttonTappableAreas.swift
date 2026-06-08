@@ -14,7 +14,6 @@ import SwiftUI
 // MARK: - LESSON 8: Tappable Areas & Hit Testing
 struct TappableAreasVisual: View {
     @State private var tapLog: [String] = []
-    @State private var showHitAreas = true
     @State private var selectedDemo = 0
 
     let demos = ["Small target", "Correct target", "contentShape"]

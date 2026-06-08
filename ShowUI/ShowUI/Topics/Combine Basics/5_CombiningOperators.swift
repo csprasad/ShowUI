@@ -15,7 +15,6 @@ internal import Combine
 // MARK: - LESSON 5: Combining Operators
 struct CBCombiningVisual: View {
     @State private var selectedDemo = 0
-    @State private var cancellables = Set<AnyCancellable>()
     @State private var mergeLog: [String] = []
     @State private var zipLog: [String] = []
     @State private var clLog: [String] = []

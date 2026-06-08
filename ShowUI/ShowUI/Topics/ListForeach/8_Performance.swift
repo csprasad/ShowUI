@@ -14,8 +14,6 @@ import SwiftUI
 // MARK: - LESSON 8: Performance
 struct ListPerformanceVisual: View {
     @State private var selectedComparison = 0
-    @State private var itemCount = 50
-    @State private var useList = true
 
     let comparisons = ["List vs VStack", "When to use each", "Lazy loading"]
 

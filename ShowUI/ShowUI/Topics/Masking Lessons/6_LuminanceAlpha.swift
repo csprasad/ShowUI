@@ -13,7 +13,6 @@ import SwiftUI
 
 // MARK: - LESSON 6: Luminance to Alpha
 struct LuminanceMaskVisual: View {
-    @State private var brightness: CGFloat = 0.5
     @State private var showInverted = false
 
     var body: some View {

@@ -107,19 +107,6 @@ struct NavBasicsVisual: View {
     }
 }
 
-struct CategoryDetailView: View {
-    let category: NavCategory
-
-    var body: some View {
-        List(category.items) { item in
-            Label(item.name, systemImage: item.icon)
-                .foregroundStyle(category.color)
-        }
-        .navigationTitle(category.name)
-        .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
 struct NavBasicsExplanation: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {

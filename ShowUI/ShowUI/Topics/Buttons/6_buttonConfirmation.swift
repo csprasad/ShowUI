@@ -15,7 +15,6 @@ import SwiftUI
 struct ConfirmationVisual: View {
     @State private var showConfirmation = false
     @State private var showAlert = false
-    @State private var showDestructiveAlert = false
     @State private var lastAction = "Nothing yet"
     @State private var itemName = "Project backup.zip"
 

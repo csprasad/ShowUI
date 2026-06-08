@@ -16,11 +16,9 @@ struct SettingsScreenVisual: View {
     @State private var notifications = true
     @State private var darkMode = false
     @State private var haptics = true
-    @State private var language = "English"
     @State private var fontSize = 1  // 0=small, 1=medium, 2=large
     @State private var accentChoice = 0
     @State private var showDeleteAlert = false
-    @State private var selectedSection = 0
 
     let fontLabels = ["Small", "Medium", "Large"]
     let accentColors: [(name: String, color: Color)] = [

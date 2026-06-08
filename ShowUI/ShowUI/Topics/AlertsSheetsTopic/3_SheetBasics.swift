@@ -11,57 +11,7 @@
 
 import SwiftUI
 
-// MARK: - Shared sheet mock components
-struct SheetMockView: View {
-    let title: String
-    var subtitle: String = "Sheet content"
-    var accentColor: Color = .asRed
-    var showHandle: Bool = true
-    var height: CGFloat = 80
-
-    var body: some View {
-        VStack(spacing: 0) {
-            if showHandle {
-                Capsule().fill(Color(.systemGray4)).frame(width: 32, height: 4).padding(.top, 6)
-            }
-            HStack {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(.system(size: 11, weight: .semibold)).foregroundStyle(.primary)
-                    Text(subtitle).font(.system(size: 9)).foregroundStyle(.secondary)
-                }
-                Spacer()
-                Circle().fill(accentColor.opacity(0.15)).frame(width: 18, height: 18)
-                    .overlay(Text("×").font(.system(size: 10)).foregroundStyle(accentColor))
-            }
-            .padding(.horizontal, 10).padding(.vertical, 6)
-        }
-        .frame(height: height)
-        .background(Color(.systemBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 12))
-        .shadow(color: .black.opacity(0.08), radius: 6, y: -2)
-    }
-}
-
-struct PhoneMockContainer<Content: View>: View {
-    var height: CGFloat = 160
-    let content: Content
-    init(height: CGFloat = 160, @ViewBuilder content: () -> Content) {
-        self.height = height
-        self.content = content()
-    }
-
-    var body: some View {
-        ZStack(alignment: .bottom) {
-            RoundedRectangle(cornerRadius: 14).fill(Color(.secondarySystemBackground))
-            content
-        }
-        .frame(maxWidth: .infinity).frame(height: height)
-        .clipShape(RoundedRectangle(cornerRadius: 14))
-    }
-}
-
 // MARK: - LESSON 3: Sheet Basics (diagram)
-
 struct SheetBasicsDiagramVisual: View {
     @State private var showIsPresented   = false
     @State private var selectedItem: String?

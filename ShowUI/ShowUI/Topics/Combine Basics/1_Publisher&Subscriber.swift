@@ -16,8 +16,6 @@ internal import Combine
 struct CBPubSubVisual: View {
     @State private var selectedDemo = 0
     @State private var log: [LogEntry]  = []
-    @State private var isRunning        = false
-    @State private var cancellables     = Set<AnyCancellable>()
     @State private var stepIndex        = 0
 
     struct LogEntry: Identifiable {

@@ -14,8 +14,6 @@ import SwiftUI
 // MARK: - LESSON 2: Coordinate Spaces
 struct CoordSpacesVisual: View {
     @State private var selectedSpace = 0
-    @State private var tapPoint: CGPoint = .zero
-    @State private var showTap = false
     let spaces = ["local", "global", "named"]
 
     var body: some View {

@@ -20,8 +20,6 @@ struct KeyboardAvoidanceVisual: View {
     }
 
     @State private var selectedMode: AvoidanceMode = .automatic
-    @State private var text = ""
-    @FocusState private var focused: Bool
 
     var body: some View {
         VisualCard {

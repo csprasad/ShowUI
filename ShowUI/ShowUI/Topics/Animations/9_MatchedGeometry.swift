@@ -15,7 +15,6 @@ import SwiftUI
 struct MatchedGeometryVisual: View {
     @Namespace private var ns
     @State private var selectedCard: Int?
-    @State private var selectedDemo = 0
 
     let colors: [Color] = [
         Color(hex: "#B5D4F4"), Color(hex: "#9FE1CB"),

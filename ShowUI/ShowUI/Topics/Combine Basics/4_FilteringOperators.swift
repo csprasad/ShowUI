@@ -17,10 +17,8 @@ struct CBFilterVisual: View {
     @State private var selectedDemo = 0
     @State private var debounceText = ""
     @State private var debouncedResult = ""
-    @State private var throttleCount  = 0
     @State private var cancellables   = Set<AnyCancellable>()
     @State private var debouncePublisher = PassthroughSubject<String, Never>()
-    @State private var lastUpdate: Date = .now
     @State private var removeDupInput = ""
     @State private var dupLog: [String] = []
 
