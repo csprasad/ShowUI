@@ -17,8 +17,6 @@ struct TKDisplayRulesVisual: View {
     @State private var selectedDemo    = 0
     @State private var appLaunchCount  = 0
     @State private var hasCompletedTour = false
-    @State private var isProUser       = false
-    @State private var tapCount        = 0
 
     // Simulate rule evaluation
     var ruleAResult: String {
@@ -27,11 +25,8 @@ struct TKDisplayRulesVisual: View {
     var ruleBResult: String {
         hasCompletedTour ? "✓ Pass" : "✗ Fail (tour not done)"
     }
-    var ruleCResult: String {
-        isProUser ? "✓ Pass" : "✗ Fail (not Pro)"
-    }
+
     var allPass: Bool { appLaunchCount >= 3 && hasCompletedTour }
-    var proTipEligible: Bool { isProUser && appLaunchCount >= 1 }
 
     let demos = ["#Rule anatomy", "Multiple rules", "MaxDisplayCount"]
 

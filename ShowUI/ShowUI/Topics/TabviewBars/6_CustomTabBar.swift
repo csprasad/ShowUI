@@ -11,11 +11,6 @@
 
 import SwiftUI
 
-private struct CodeCode: View {
-    let code: String
-    var body: some View { codeBlock(code: code) }
-}
-
 // MARK: - LESSON 6: Custom Tab Bar
 enum CustomTab: Int, CaseIterable {
     case home, explore, create, messages, profile
@@ -35,8 +30,6 @@ struct TVCustomBarVisual: View {
     @State private var selected: CustomTab = .home
     @State private var selectedDemo        = 0
     let demos = ["Floating pill bar", "Icon-only bar", "Highlighted center"]
-
-    let tabColors: [CustomTab: Color] = [.home: .appNavyBlue, .explore: Color(hex: "#0F766E"), .create: Color(hex: "#C2410C"), .messages: Color(hex: "#7C3AED"), .profile: Color(hex: "#B45309")]
 
     var body: some View {
         VisualCard {

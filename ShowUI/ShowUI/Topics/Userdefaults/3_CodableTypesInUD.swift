@@ -15,7 +15,6 @@ import SwiftUI
 struct Bookmark: Codable, Identifiable, Equatable {
     var id: UUID = UUID()
     var title: String
-    var url: String
     var isFavourite: Bool = false
 }
 
@@ -65,7 +64,7 @@ struct UDCodableVisual: View {
                 Button("+ Add & encode to UserDefaults") {
                     let t = newTitle.trimmingCharacters(in: .whitespaces)
                     guard !t.isEmpty else { return }
-                    let bm = Bookmark(title: t, url: newURL)
+                    let bm = Bookmark(title: t)
                     bookmarks.append(bm)
                     saveBookmarks()
                     withAnimation { newTitle = ""; newURL = "https://" }

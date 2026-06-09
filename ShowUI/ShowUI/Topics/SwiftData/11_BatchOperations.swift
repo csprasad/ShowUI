@@ -19,7 +19,6 @@ struct BatchOpsVisual: View {
     @State private var isRunning        = false
     @State private var progress: Double = 0
     @State private var log: [LogEntry]  = []
-    @State private var resultCount      = 0
 
     struct LogEntry: Identifiable {
         let id = UUID(); let text: String; let kind: Kind

@@ -14,7 +14,6 @@ import SwiftUI
 // MARK: - LESSON 5: Tab with NavigationStack
 struct TVWithNavVisual: View {
     @State private var selectedTab   = 0
-    @State private var showPushInfo  = false
     @State private var selectedDemo  = 0
     let demos = ["Navigation per tab", "State isolation", "Back to root"]
 

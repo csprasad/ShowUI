@@ -116,7 +116,7 @@ struct ScrollTargetVisual: View {
         switch i {
         case 0: return AnyScrollTargetBehavior(.viewAligned)
         case 1: return AnyScrollTargetBehavior(.paging)
-        default: return AnyScrollTargetBehavior(nil)
+        default: return AnyScrollTargetBehavior()
         }
     }
 
@@ -138,14 +138,6 @@ struct ScrollTargetVisual: View {
 struct AnyScrollTargetBehavior: ScrollTargetBehavior {
     private let _updateTarget: (inout ScrollTarget, ScrollTargetBehaviorContext) -> Void
 
-    init(_ behavior: (some ScrollTargetBehavior)?) {
-        if let b = behavior {
-            _updateTarget = { target, ctx in b.updateTarget(&target, context: ctx) }
-        } else {
-            _updateTarget = { _, _ in }
-        }
-    }
-
     func updateTarget(_ target: inout ScrollTarget, context: ScrollTargetBehaviorContext) {
         _updateTarget(&target, context)
     }
@@ -158,7 +150,7 @@ extension AnyScrollTargetBehavior {
     init(_ behavior: PagingScrollTargetBehavior) {
         _updateTarget = { target, ctx in behavior.updateTarget(&target, context: ctx) }
     }
-    init(_ opt: Void?) {
+    init() {
         _updateTarget = { _, _ in }
     }
 }

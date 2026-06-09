@@ -90,8 +90,6 @@ struct RoundedTriangle: InsettableShape {
 struct ShapeProtocolVisual: View {
     @State private var selectedDemo   = 0
     @State private var polygonSides   = 5
-    @State private var starPoints     = 5
-    @State private var cornerR: CGFloat = 12
     let demos = ["Chat bubble", "Rounded triangle", "Parameterized"]
 
     var body: some View {

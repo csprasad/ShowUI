@@ -176,12 +176,6 @@ struct SeedableRNG {
     }
 }
 
-extension Comparable {
-    func clamped(to range: ClosedRange<Self>) -> Self {
-        min(max(self, range.lowerBound), range.upperBound)
-    }
-}
-
 struct CanvasExplanation: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {

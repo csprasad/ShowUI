@@ -14,8 +14,6 @@ import SwiftUI
 // MARK: - LESSON 3: Navigation Path
 struct NavPathVisual: View {
     @State private var stackDepth = 1
-    @State private var selectedOp = 0
-    let ops = ["Push", "Pop", "Jump to root", "Replace"]
 
     var stackScreens: [String] {
         var screens = ["Root"]
@@ -124,34 +122,6 @@ struct NavPathVisual: View {
             .background(Color.navBlueLight)
             .clipShape(RoundedRectangle(cornerRadius: 8))
             .animation(.easeInOut(duration: 0.2), value: stackDepth)
-    }
-}
-
-struct PathDetailView: View {
-    let category: NavCategory
-    @Binding var path: NavigationPath
-    @Binding var log: [String]
-
-    var body: some View {
-        List(category.items) { item in
-            NavigationLink(value: item) {
-                Label(item.name, systemImage: item.icon).foregroundStyle(category.color)
-            }
-        }
-        .navigationTitle(category.name)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Button("Root") {
-                    path = NavigationPath()
-                    log.insert("Jumped to root from \(category.name)", at: 0)
-                }
-                .font(.system(size: 13))
-            }
-        }
-        .navigationDestination(for: NavItem.self) { item in
-            TypedItemDetail(item: item)
-        }
     }
 }
 

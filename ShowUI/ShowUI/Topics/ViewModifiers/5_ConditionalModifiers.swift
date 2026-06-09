@@ -16,7 +16,6 @@ struct ConditionalModifierVisual: View {
     @State private var isSelected = false
     @State private var isError = false
     @State private var isDisabled = false
-    @State private var isDarkPreview = false
     @State private var selectedPattern = 0
 
     let patterns = ["if/else", "ternary", ".modifier(if:)"]

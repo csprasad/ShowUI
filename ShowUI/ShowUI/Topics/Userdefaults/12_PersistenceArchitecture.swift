@@ -216,8 +216,3 @@ XCTAssertEqual(sut.theme, "dark")
         }
     }
 }
-
-// MARK: - Shared helpers
-private extension Double {
-    var nonZero: Double? { self == 0 ? nil : self }
-}

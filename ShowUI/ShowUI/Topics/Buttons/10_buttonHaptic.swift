@@ -190,4 +190,3 @@ Button("Like") { isLiked.toggle() }
         .clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }
-

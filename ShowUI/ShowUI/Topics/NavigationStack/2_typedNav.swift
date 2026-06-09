@@ -136,38 +136,6 @@ struct TypedNavVisual: View {
     }
 }
 
-struct TypedCategoryDetail: View {
-    let category: NavCategory
-    @Binding var path: NavigationPath
-
-    var body: some View {
-        List(category.items) { item in
-            NavigationLink(value: item) {
-                Label(item.name, systemImage: item.icon)
-                    .foregroundStyle(category.color)
-            }
-        }
-        .navigationTitle(category.name)
-        .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
-struct TypedItemDetail: View {
-    let item: NavItem
-
-    var body: some View {
-        VStack(spacing: 16) {
-            Image(systemName: item.icon)
-                .font(.system(size: 48)).foregroundStyle(Color.navBlue)
-            Text(item.name).font(.system(size: 24, weight: .bold))
-            Text(item.description).font(.system(size: 16)).foregroundStyle(.secondary)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .navigationTitle(item.name)
-        .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
 struct TypedNavExplanation: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
@@ -212,4 +180,3 @@ Button("Go to Swift") {
         }
     }
 }
-

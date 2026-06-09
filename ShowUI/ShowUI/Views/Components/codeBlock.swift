@@ -83,7 +83,7 @@ struct codeBlock: View {
                 .stroke(Color(.separator).opacity(0.3), lineWidth: 0.5)
         )
     }
-    
+
     private static let stringPattern = try! NSRegularExpression(pattern: #""[^"]*""#)
     private static let typePattern = try! NSRegularExpression(pattern: "\\b[A-Z][a-zA-Z0-9]*\\b")
     private static let dotPattern = try! NSRegularExpression(pattern: #"\.[a-zA-Z][a-zA-Z0-9]*"#)
@@ -115,7 +115,7 @@ struct codeBlock: View {
 
         return result
     }
-    
+
     private func applyColor(_ color: UIColor, using regex: NSRegularExpression,
         to result: inout AttributedString, line: String) {
         let range = NSRange(line.startIndex..., in: line)

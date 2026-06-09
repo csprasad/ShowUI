@@ -18,7 +18,6 @@ struct SCInteractiveVisual: View {
     @State private var selectedDemo      = 0
     @State private var selectedMonth: String?
     @State private var selectedValue: Double?
-    @State private var plotLocation: CGPoint  = .zero
     let demos = ["Selection", "Crosshair / tooltip", "Range selection"]
 
     let data = SalesData.monthly

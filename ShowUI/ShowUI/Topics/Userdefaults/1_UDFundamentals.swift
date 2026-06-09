@@ -23,7 +23,6 @@ struct UDFundamentalsVisual: View {
     @State private var storedString = UserDefaults.standard.string(forKey: "ud_demo_string") ?? ""
     @State private var storedInt    = UserDefaults.standard.integer(forKey: "ud_demo_int")
     @State private var storedBool   = UserDefaults.standard.bool(forKey: "ud_demo_bool")
-    @State private var storedDouble = UserDefaults.standard.double(forKey: "ud_demo_double")
     @State private var readLog: [String] = []
     @State private var writeLog: [String] = []
 

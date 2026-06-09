@@ -33,7 +33,6 @@ struct SDCRUDVisual: View {
         let id    = UUID()
         var title: String
         var priority: Int
-        var done: Bool = false
     }
 
     var body: some View {

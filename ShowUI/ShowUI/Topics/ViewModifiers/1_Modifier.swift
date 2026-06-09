@@ -14,7 +14,6 @@ import SwiftUI
 // MARK: - LESSON 1: What Is a Modifier
 struct WhatIsModifierVisual: View {
     @State private var step = 0
-    @State private var showChain = false
 
     let steps = ["No modifiers", "+ padding", "+ background", "+ cornerRadius", "+ shadow"]
 
@@ -110,15 +109,15 @@ struct WhatIsModifierVisual: View {
     func codeAtStep(_ s: Int) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             codeToken("Text(\"Hello\")", color: .animCoral)
-            if s >= 1 { codeToken("  .padding(12)", color: .secondary, indent: false) }
-            if s >= 2 { codeToken("  .background(.appForestGreenLight)", color: .secondary, indent: false) }
-            if s >= 3 { codeToken("  .clipShape(RoundedRectangle(", color: .secondary, indent: false) }
-            if s >= 3 { codeToken("      cornerRadius: 10))", color: .secondary, indent: false) }
-            if s >= 4 { codeToken("  .shadow(radius: 6, y: 3)", color: .secondary, indent: false) }
+            if s >= 1 { codeToken("  .padding(12)", color: .secondary) }
+            if s >= 2 { codeToken("  .background(.appForestGreenLight)", color: .secondary) }
+            if s >= 3 { codeToken("  .clipShape(RoundedRectangle(", color: .secondary) }
+            if s >= 3 { codeToken("      cornerRadius: 10))", color: .secondary) }
+            if s >= 4 { codeToken("  .shadow(radius: 6, y: 3)", color: .secondary) }
         }
     }
 
-    func codeToken(_ text: String, color: Color, indent: Bool = false) -> some View {
+    func codeToken(_ text: String, color: Color) -> some View {
         Text(text)
             .font(.system(size: 9, design: .monospaced))
             .foregroundStyle(color)

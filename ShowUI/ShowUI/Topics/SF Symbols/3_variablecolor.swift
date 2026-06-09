@@ -14,15 +14,6 @@ import SwiftUI
 // MARK: - LESSON 3: Variable Color
 struct VariableColorVisual: View {
     @State private var value: Double = 0.5
-    @State private var isAnimating = false
-    @State private var selectedSymbol = 0
-
-    let symbolSets: [(name: String, symbols: [String])] = [
-        ("Volume", ["speaker.wave.1.fill", "speaker.wave.2.fill", "speaker.wave.3.fill"]),
-        ("Signal", ["wifi", "wifi", "wifi"]),
-        ("Battery", ["battery.25.bolt", "battery.50.bolt", "battery.75.bolt", "battery.100.bolt"]),
-        ("Loading", ["slowmo", "mediummo", "fastmo"])
-    ]
 
     var body: some View {
         VisualCard {
@@ -101,15 +92,6 @@ struct VariableColorVisual: View {
         case 0.35..<0.65: return "battery.50"
         case 0.65..<0.85: return "battery.75"
         default: return "battery.100"
-        }
-    }
-
-    func symbolForVolume(_ v: Double) -> String {
-        switch v {
-        case 0..<0.01: return "speaker.fill"
-        case 0.01..<0.4: return "speaker.wave.1.fill"
-        case 0.4..<0.7: return "speaker.wave.2.fill"
-        default: return "speaker.wave.3.fill"
         }
     }
 }

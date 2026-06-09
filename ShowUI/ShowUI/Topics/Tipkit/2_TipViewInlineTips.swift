@@ -229,23 +229,18 @@ struct TKInlineTipVisual: View {
         .padding(.horizontal, 14).padding(.vertical, 12)
     }
 
-    func codeSnip(_ text: String) -> some View {
-        Text(text).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.appWarning)
-            .padding(8).background(Color.appWarningLight).clipShape(RoundedRectangle(cornerRadius: 8))
-    }
-
     // MARK: - Subviews
-        private var infoNote: some View {
-            HStack(alignment: .top, spacing: 8) {
-                Image(systemName: "info.circle.fill").foregroundStyle(Color.appWarning)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("TipKit Persistence").font(.system(size: 11, weight: .bold))
-                    Text("Dismissing via 'X' is permanent. 'Show tip again' increments the Tip ID to bypass system memory.")
-                        .font(.system(size: 10)).foregroundStyle(.secondary)
-                }
+    private var infoNote: some View {
+        HStack(alignment: .top, spacing: 8) {
+            Image(systemName: "info.circle.fill").foregroundStyle(Color.appWarning)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("TipKit Persistence").font(.system(size: 11, weight: .bold))
+                Text("Dismissing via 'X' is permanent. 'Show tip again' increments the Tip ID to bypass system memory.")
+                    .font(.system(size: 10)).foregroundStyle(.secondary)
             }
-            .padding(10).background(Color.appWarningLight.opacity(0.5)).clipShape(RoundedRectangle(cornerRadius: 8))
         }
+        .padding(10).background(Color.appWarningLight.opacity(0.5)).clipShape(RoundedRectangle(cornerRadius: 8))
+    }
 }
 
 private extension View {
@@ -254,10 +249,6 @@ private extension View {
             .frame(maxWidth: .infinity).padding(.vertical, 8)
             .background(color).clipShape(RoundedRectangle(cornerRadius: 8))
             .buttonStyle(PressableButtonStyle())
-    }
-
-    func tipBackground(_ color: Color) -> some View {
-        self.background(color).clipShape(RoundedRectangle(cornerRadius: 12))
     }
 }
 

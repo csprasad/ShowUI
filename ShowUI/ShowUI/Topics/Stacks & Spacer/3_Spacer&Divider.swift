@@ -15,8 +15,6 @@ import SwiftUI
 
 struct SpacerDividerVisual: View {
     @State private var selectedDemo = 0
-    @State private var minLength: CGFloat = 0
-    @State private var showMinLength = false
 
     let demos = ["Spacer in HStack", "Spacer in VStack", "Fixed space", "Dividers"]
 

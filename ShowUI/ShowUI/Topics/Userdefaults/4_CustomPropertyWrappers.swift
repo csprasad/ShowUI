@@ -45,8 +45,6 @@ struct Persisted<T: Codable> {
 
 struct UDPropertyWrapperVisual: View {
     @State private var selectedDemo = 0
-    @State private var counterA = 0
-    @State private var counterB = 0
     @State private var wrapperLog: [String] = []
 
     // Using our real @Persisted wrapper
@@ -294,8 +292,4 @@ class AppState {
 """)
         }
     }
-}
-
-private extension Double {
-    var nonZero: Double? { self == 0 ? nil : self }
 }

@@ -17,7 +17,6 @@ struct StateBasicsVisual: View {
     @State private var count = 0
     @State private var isOn = false
     @State private var name = "World"
-    @State private var progress: CGFloat = 0.4
 
     var body: some View {
         VisualCard {

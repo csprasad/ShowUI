@@ -17,7 +17,6 @@ struct FetchDescriptorVisual: View {
     @State private var selectedDemo     = 0
     @State private var fetchLimit       = 3
     @State private var fetchOffset      = 0
-    @State private var includePending   = true
     @State private var sortAscending    = true
 
     let demos = ["Pagination", "Options", "vs @Query"]

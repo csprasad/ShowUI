@@ -55,21 +55,18 @@ struct TVSidebarVisual: View {
                             icon: "iphone",
                             color: .appNavyBlue,
                             description: "Standard bottom tab bar - normal TabView behaviour",
-                            shows: true
                         )
                         deviceCard(
                             device: "iPad / regular",
                             icon: "ipad",
                             color: Color(hex: "#7C3AED"),
                             description: ".tabViewStyle(.sidebarAdaptable) → sidebar on iPad, tab bar on iPhone",
-                            shows: true
                         )
                         deviceCard(
                             device: "macOS / Catalyst",
                             icon: "laptopcomputer",
                             color: Color(hex: "#0F766E"),
                             description: "Same modifier shows macOS-style sidebar navigation",
-                            shows: true
                         )
 
                         HStack(spacing: 6) {
@@ -191,7 +188,7 @@ TabView {
         }
     }
 
-    func deviceCard(device: String, icon: String, color: Color, description: String, shows: Bool) -> some View {
+    func deviceCard(device: String, icon: String, color: Color, description: String) -> some View {
         HStack(spacing: 10) {
             Image(systemName: icon).font(.system(size: 20)).foregroundStyle(color).frame(width: 28)
             VStack(alignment: .leading, spacing: 2) {

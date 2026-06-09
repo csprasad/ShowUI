@@ -18,8 +18,6 @@ struct TKEventsVisual: View {
     @State private var parameterValue   = false
     @State private var donationCount    = 0
     @State private var eventLog: [String] = []
-    @State private var featureUseCount  = 0
-    @State private var tipStatus        = "pending"
     let demos = ["@Parameter", "Events.donate()", "Trigger patterns"]
 
     var parameterTipEligible: Bool { parameterValue }

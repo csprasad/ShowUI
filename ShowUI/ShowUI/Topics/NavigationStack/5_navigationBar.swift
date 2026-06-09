@@ -14,7 +14,6 @@ import SwiftUI
 // MARK: - LESSON 5: Navigation Bar
 struct NavBarVisual: View {
     @State private var selectedConfig = 0
-    @State private var selectedPlacement = 0
 
     let configs = ["Large title", "Inline", "Hidden bar", "Custom toolbar"]
     let placements = [".navigationBarTrailing", ".navigationBarLeading", ".principal", ".bottomBar"]

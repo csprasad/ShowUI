@@ -14,7 +14,6 @@ import SwiftUI
 // MARK: - LESSON 6: Text Privacy & Selectable Text
 struct TextPrivacyVisual: View {
     @State private var isRedacted = false
-    @State private var showCopyHint = false
 
     var body: some View {
         VisualCard {

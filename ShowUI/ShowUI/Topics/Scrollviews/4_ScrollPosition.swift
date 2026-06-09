@@ -15,7 +15,6 @@ import SwiftUI
 struct ScrollPositionVisual: View {
     @State private var scrollPositionID: UUID?
     @State private var currentIndex = 0
-    @State private var showOffsetLog = false
     let cards = ScrollCard.samples(8)
 
     var body: some View {

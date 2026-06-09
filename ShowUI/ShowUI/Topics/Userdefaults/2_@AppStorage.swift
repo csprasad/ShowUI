@@ -26,7 +26,6 @@ struct UDAppStorageVisual: View {
 
     let demos = ["Live @AppStorage", "Custom types", "Limitations"]
     let accents: [Color] = [.appPurple, Color(hex: "#1D4ED8"), Color(hex: "#0F766E"), Color(hex: "#B45309")]
-    let accentNames = ["Purple", "Blue", "Teal", "Amber"]
 
     var currentAccent: Color { accents[min(accentIndex, accents.count - 1)] }
 

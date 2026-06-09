@@ -15,7 +15,7 @@ import SwiftUI
 struct FormBasicsVisual: View {
     @State private var selectedStyle = 0
     @State private var notifications = true
-    
+
     let styles = ["automatic", "grouped", "columns"]
 
     var body: some View {

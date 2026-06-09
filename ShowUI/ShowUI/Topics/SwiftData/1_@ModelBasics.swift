@@ -73,19 +73,19 @@ struct SDModelBasicsVisual: View {
                 case 1:
                     // Container setup
                     VStack(spacing: 8) {
-                        setupRow(step: "1", icon: "app.fill",
+                        setupRow(step: "1",
                                  title: "@main App entry point",
                                  code: ".modelContainer(for: [TodoItem.self])",
                                  desc: "Attach once at the top of the app - automatically creates the SQLite file and injects modelContext.")
-                        setupRow(step: "2", icon: "cylinder.fill",
+                        setupRow(step: "2",
                                  title: "ModelContainer",
                                  code: "ModelContainer(for: Schema([TodoItem.self]))",
                                  desc: "The database itself. One per app. Configured with a Schema listing all your model types.")
-                        setupRow(step: "3", icon: "pencil.circle.fill",
+                        setupRow(step: "3",
                                  title: "ModelContext",
                                  code: "@Environment(\\.modelContext) var context",
                                  desc: "The unit of work - use it to insert, delete and save. Every view gets one from the environment.")
-                        setupRow(step: "4", icon: "magnifyingglass.circle.fill",
+                        setupRow(step: "4",
                                  title: "@Query in views",
                                  code: "@Query var items: [TodoItem]",
                                  desc: "Reactive fetch - auto-updates the view when data changes. Defined directly in the view.")
@@ -126,7 +126,7 @@ struct SDModelBasicsVisual: View {
         .padding(8).background(Color.appPurpleLight.opacity(0.7)).clipShape(RoundedRectangle(cornerRadius: 8))
     }
 
-    func setupRow(step: String, icon: String, title: String, code: String, desc: String) -> some View {
+    func setupRow(step: String, title: String, code: String, desc: String) -> some View {
         HStack(alignment: .top, spacing: 10) {
             ZStack {
                 Circle().fill(Color.appPeriwinkle).frame(width: 24, height: 24)

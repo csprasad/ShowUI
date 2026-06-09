@@ -227,4 +227,3 @@ struct SheetLayoutExplanation: View {
         }
     }
 }
-

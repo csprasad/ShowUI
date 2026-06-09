@@ -44,13 +44,13 @@ struct SDCloudKitVisual: View {
                 case 0:
                     // Setup steps
                     VStack(spacing: 8) {
-                        setupStep("1", icon: "gearshape.fill", color: .appPeriwinkle,
+                        setupStep("1", color: .appPeriwinkle,
                                   title: "Enable iCloud + CloudKit capability",
                                   desc: "In Xcode: Target → Signing & Capabilities → + iCloud → CloudKit")
-                        setupStep("2", icon: "cylinder.fill", color: Color(hex: "#0891B2"),
+                        setupStep("2", color: Color(hex: "#0891B2"),
                                   title: "Use ModelConfiguration with cloudKitDatabase",
                                   desc: "Specify your CloudKit container identifier in the configuration")
-                        setupStep("3", icon: "app.fill", color: .formGreen,
+                        setupStep("3", color: .formGreen,
                                   title: "App entry point",
                                   desc: ".modelContainer(for:) automatically enables sync - no extra code")
 
@@ -127,7 +127,7 @@ let container = try ModelContainer(
         }
     }
 
-    func setupStep(_ num: String, icon: String, color: Color, title: String, desc: String) -> some View {
+    func setupStep(_ num: String, color: Color, title: String, desc: String) -> some View {
         HStack(alignment: .top, spacing: 10) {
             ZStack {
                 Circle().fill(color).frame(width: 26, height: 26)

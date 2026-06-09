@@ -14,8 +14,6 @@ import SwiftUI
 // MARK: - LESSON 4: Deep Linking
 struct DeepLinkVisual: View {
     @State private var selectedSource = 0
-    @State private var animating = false
-    @State private var destination = "?"
 
     let sources: [(name: String, icon: String, url: String, dest: String)] = [
         ("URL scheme", "link.circle.fill", "app://topic/swift", "Swift category"),
@@ -173,4 +171,3 @@ func userNotificationCenter(
         }
     }
 }
-

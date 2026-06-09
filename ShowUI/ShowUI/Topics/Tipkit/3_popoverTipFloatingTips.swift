@@ -18,7 +18,6 @@ struct TKPopoverTipVisual: View {
     @State private var showPopover1   = false
     @State private var showPopover2   = false
     @State private var showPopover3   = false
-    @State private var selectedTab    = 0
     let demos = ["Button anchor", "Toolbar anchor", "Comparison"]
 
     var body: some View {

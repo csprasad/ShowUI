@@ -217,13 +217,6 @@ TipView(myTip)
         }
         .padding(12).background(Color(.systemFill)).clipShape(RoundedRectangle(cornerRadius: 12))
     }
-
-    func smallTipButton() -> some View {
-        self.font(.system(size: 12, weight: .semibold)).foregroundStyle(.white)
-            .frame(maxWidth: .infinity).padding(.vertical, 8)
-            .background(Color.appWarning).clipShape(RoundedRectangle(cornerRadius: 8))
-            .buttonStyle(PressableButtonStyle())
-    }
 }
 
 struct TKCustomisationExplanation: View {

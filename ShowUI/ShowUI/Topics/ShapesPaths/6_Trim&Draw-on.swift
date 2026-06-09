@@ -14,7 +14,6 @@ import SwiftUI
 // MARK: - LESSON 6: Trim & Draw-on
 struct TrimVisual: View {
     @State private var progress: CGFloat  = 0.7
-    @State private var startAngle: Double = -90
     @State private var isAnimating        = false
     @State private var selectedDemo       = 0
     @State private var drawProgress: CGFloat = 0

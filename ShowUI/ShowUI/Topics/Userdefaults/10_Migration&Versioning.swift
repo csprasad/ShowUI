@@ -15,7 +15,6 @@ import SwiftUI
 struct UDMigrationVisual: View {
     @State private var selectedDemo = 0
     @State private var migrationLog: [MigStep] = []
-    @State private var hasMigrated  = false
     @State private var schemaVersion = 1
 
     struct MigStep: Identifiable {

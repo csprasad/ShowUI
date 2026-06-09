@@ -18,7 +18,6 @@ struct EnvironmentVisual: View {
     @Environment(\.dynamicTypeSize) var dynamicTypeSize
     @Environment(\.horizontalSizeClass) var sizeClass
 
-    @State private var showChild = true
     @State private var customTheme = AppTheme(accentColor: .appOrange, isDense: false)
 
     var body: some View {

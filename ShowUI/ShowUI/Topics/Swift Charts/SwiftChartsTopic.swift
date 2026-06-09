@@ -55,21 +55,6 @@ struct SalesData: Identifiable {
     let category: String
 }
 
-struct TimeSeriesPoint: Identifiable {
-    let id = UUID()
-    let date: Date
-    let value: Double
-    let series: String
-}
-
-struct ScatterPoint: Identifiable {
-    let id = UUID()
-    let x: Double
-    let y: Double
-    let size: Double
-    let label: String
-}
-
 extension SalesData {
     static let monthly: [SalesData] = [
         SalesData(month: "Jan", revenue: 42, category: "A"),

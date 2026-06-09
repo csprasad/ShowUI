@@ -45,39 +45,3 @@ extension Color {
     static let navBlue      = Color(hex: "#2251CC")
     static let navBlueLight = Color(hex: "#EAF0FE")
 }
-
-// MARK: - Shared mock data used across lessons
-struct NavCategory: Identifiable, Hashable {
-    let id = UUID()
-    let name: String
-    let icon: String
-    let color: Color
-    let items: [NavItem]
-}
-
-struct NavItem: Identifiable, Hashable {
-    let id = UUID()
-    let name: String
-    let description: String
-    let icon: String
-}
-
-extension NavCategory {
-    static let samples: [NavCategory] = [
-        NavCategory(name: "Swift", icon: "swift", color: .animCoral, items: [
-            NavItem(name: "Protocols", description: "Define blueprints for types", icon: "doc.plaintext.fill"),
-            NavItem(name: "Generics", description: "Write flexible reusable code", icon: "arrow.left.and.right.square.fill"),
-            NavItem(name: "Concurrency", description: "async/await and actors", icon: "arrow.triangle.2.circlepath")
-        ]),
-        NavCategory(name: "SwiftUI", icon: "rectangle.3.group.fill", color: .navBlue, items: [
-            NavItem(name: "State", description: "Managing view data", icon: "circle.fill"),
-            NavItem(name: "Layout", description: "Stacks, grids and geometry", icon: "square.grid.2x2.fill"),
-            NavItem(name: "Animations", description: "Springs, keyframes and more", icon: "sparkles")
-        ]),
-        NavCategory(name: "Xcode", icon: "hammer.fill", color: .animAmber, items: [
-            NavItem(name: "Instruments", description: "Profiling and performance", icon: "waveform.path.ecg"),
-            NavItem(name: "Previews", description: "Live canvas previews", icon: "eye.fill"),
-            NavItem(name: "Debugger", description: "LLDB and breakpoints", icon: "ant.fill")
-        ])
-    ]
-}
