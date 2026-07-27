@@ -103,7 +103,7 @@ struct TKPopoverTipVisual: View {
                         }
                         .padding(8).background(Color.appWarningLight).clipShape(RoundedRectangle(cornerRadius: 8))
 
-                        codeSnip(".popoverTip(myTip)\n// or with arrow edge:\n.popoverTip(myTip, arrowEdge: .top)\n// dismiss on action:\n.popoverTip(myTip) { action in\n    if action.id == \"done\" { tip.invalidate(reason: .actionPerformed) }\n}")
+                        PlainCodeBlock(fgColor: Color.appWarning, bgColor: Color.appWarningLight, code: ".popoverTip(myTip)\n// or with arrow edge:\n.popoverTip(myTip, arrowEdge: .top)\n// dismiss on action:\n.popoverTip(myTip) { action in\n    if action.id == \"done\" { tip.invalidate(reason: .actionPerformed) }\n}")
                     }
 
                 case 1:
@@ -147,7 +147,7 @@ struct TKPopoverTipVisual: View {
                         .clipShape(RoundedRectangle(cornerRadius: 14))
                         .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color(.systemFill), lineWidth: 0.5))
 
-                        codeSnip("// In toolbar:\nToolbarItem(placement: .navigationBarTrailing) {\n    Button(\"Add\") { }\n        .popoverTip(addTip)  // arrow points to the button\n}")
+                        PlainCodeBlock(fgColor: Color.appWarning, bgColor: Color.appWarningLight, code: "// In toolbar:\nToolbarItem(placement: .navigationBarTrailing) {\n    Button(\"Add\") { }\n        .popoverTip(addTip)  // arrow points to the button\n}")
                     }
 
                 default:
@@ -187,11 +187,6 @@ struct TKPopoverTipVisual: View {
         .padding(14)
         .frame(width: 260)
         .presentationCompactAdaptation(.popover)
-    }
-
-    func codeSnip(_ text: String) -> some View {
-        Text(text).font(.system(size: 9, design: .monospaced)).foregroundStyle(Color.appWarning)
-            .padding(7).background(Color.appWarningLight).clipShape(RoundedRectangle(cornerRadius: 7))
     }
 
     func comparisonRow(icon1: String, title1: String, icon2: String, title2: String, rows: [(String, String, String)]) -> some View {
