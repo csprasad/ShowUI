@@ -15,6 +15,10 @@ import SwiftUI
 struct codeBlock: View {
     let code: String
 
+    @ScaledMetric(relativeTo: .body) private var codeFontSize: CGFloat = 12
+
+    private var codeLineHeight: CGFloat { max(20, codeFontSize * 1.7) }
+
     private var lines: [String] {
         code.components(separatedBy: "\n")
     }
@@ -47,9 +51,9 @@ struct codeBlock: View {
                     VStack(alignment: .trailing, spacing: 0) {
                         ForEach(lines.indices, id: \.self) { i in
                             Text("\(i + 1)")
-                                .font(.system(size: 12, design: .monospaced))
+                                .font(.system(size: codeFontSize, design: .monospaced))
                                 .foregroundStyle(Color(.tertiaryLabel))
-                                .frame(height: 20)
+                                .frame(height: codeLineHeight)
                         }
                     }
                     .padding(.leading, 12)
@@ -66,8 +70,8 @@ struct codeBlock: View {
                     VStack(alignment: .leading, spacing: 0) {
                         ForEach(lines.indices, id: \.self) { i in
                             Text(attributedLine(lines[i]))
-                                .font(.system(size: 12, design: .monospaced))
-                                .frame(height: 20, alignment: .leading)
+                                .font(.system(size: codeFontSize, design: .monospaced))
+                                .frame(height: codeLineHeight, alignment: .leading)
                         }
                     }
                     .padding(.leading, 12)
@@ -101,17 +105,18 @@ struct codeBlock: View {
         var result = AttributedString(line)
         result.foregroundColor = UIColor.label
 
-        if let commentRange = line.range(of: "//") {
-            let nsStart = line.distance(from: line.startIndex, to: commentRange.lowerBound)
-            if let attrRange = Range(NSRange(location: nsStart, length: line.count - nsStart), in: result) {
-                result[attrRange].foregroundColor = UIColor.systemGray
-            }
-        }
-
         applyColor(.systemOrange, using: Self.stringPattern, to: &result, line: line)
         applyColor(.systemPurple, using: Self.keywordPattern, to: &result, line: line)
         applyColor(.systemBlue, using: Self.typePattern, to: &result, line: line)
         applyColor(.systemTeal, using: Self.dotPattern, to: &result, line: line)
+
+        // Apply comments last so syntax matches inside comments don't override them.
+        if let commentRange = line.range(of: "//") {
+            let nsStart = line.distance(from: line.startIndex, to: commentRange.lowerBound)
+            if let attrRange = Range(NSRange(location: nsStart, length: line.count - nsStart), in: result) {
+                result[attrRange].foregroundColor = UIColor.secondaryLabel
+            }
+        }
 
         return result
     }
@@ -139,7 +144,7 @@ struct PlainCodeBlock: View {
 
     var body: some View {
         Text(code)
-            .font(.system(size: 8, design: .monospaced))
+            .font(.system(.callout, design: .monospaced))
             .foregroundStyle(fgColor)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding().background(bgColor)

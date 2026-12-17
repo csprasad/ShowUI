@@ -16,7 +16,6 @@ import TipKit
 struct ShowUI: App {
 
     init() {
-        try? Tips.resetDatastore()
         try? Tips.configure([
             .displayFrequency(.immediate),
             .datastoreLocation(.applicationDefault)

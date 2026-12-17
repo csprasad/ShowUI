@@ -1,9 +1,8 @@
 //
-//
 //  CalloutBox.swift
 //  ShowUI
 //
-/// Created by `C S Prasad` on `06/04/26`
+/// Created by `C S Prasad` on `17/12/26`
 ///
 /// ### Social
 /// `Instagram` : ``@csprasad.ios`` • `X` : ``@csprasad_ios`` • `Github` : ``@csprasad``
@@ -11,7 +10,6 @@
 
 import SwiftUI
 
-// MARK: - Callout Box
 struct CalloutBox: View {
     enum Style { case danger, success, info, warning }
 
@@ -19,43 +17,51 @@ struct CalloutBox: View {
     let title: String
     let contentBody: String
 
-    var accentColor: Color {
+    private var accentColor: Color {
         switch style {
-        case .danger:  return Color(hex: "#E24B4A")
-        case .success: return Color(hex: "#1D9E75")
-        case .info:    return Color(hex: "#378ADD")
-        case .warning: return Color(hex: "#BA7517")
+        case .danger:  return Color(hex: "#DC4545")
+        case .success: return Color(hex: "#16845B")
+        case .info:    return Color(hex: "#2876C7")
+        case .warning: return Color(hex: "#A96A12")
         }
     }
 
-    var bgColor: Color {
+    private var symbol: String {
         switch style {
-        case .danger:  return Color(hex: "#FCEBEB")
-        case .success: return Color(hex: "#E1F5EE")
-        case .info:    return Color(hex: "#E6F1FB")
-        case .warning: return Color(hex: "#FAEEDA")
+        case .danger: return "exclamationmark.octagon.fill"
+        case .success: return "checkmark.circle.fill"
+        case .info: return "info.circle.fill"
+        case .warning: return "exclamationmark.triangle.fill"
         }
     }
 
     var body: some View {
-        HStack(alignment: .top, spacing: 10) {
-            Capsule()
-                .fill(accentColor)
-                .frame(width: 3)
-            VStack(alignment: .leading, spacing: 3) {
+        HStack(alignment: .top, spacing: 11) {
+            Image(systemName: symbol)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(accentColor)
+                .padding(.top, 1)
+
+            VStack(alignment: .leading, spacing: 4) {
                 Text(title)
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(accentColor)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.primary)
                 Text(contentBody)
-                    .font(.system(size: 13))
-                    .foregroundStyle(accentColor.opacity(0.85))
-                    .lineSpacing(2)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .lineSpacing(3)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Spacer()
+            Spacer(minLength: 0)
         }
-        .padding(12)
-        .background(bgColor)
-        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(accentColor.opacity(0.09), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(alignment: .leading) {
+            RoundedRectangle(cornerRadius: 2)
+                .fill(accentColor.opacity(0.7))
+                .frame(width: 3)
+                .padding(.vertical, 10)
+        }
     }
 }

@@ -1,9 +1,8 @@
 //
-//
 //  FilterChip.swift
 //  ShowUI
 //
-/// Created by `C S Prasad` on `16/04/26`
+/// Created by `C S Prasad` on `17/12/26`
 ///
 /// ### Social
 /// `Instagram` : ``@csprasad.ios`` • `X` : ``@csprasad_ios`` • `Github` : ``@csprasad``
@@ -11,7 +10,6 @@
 
 import SwiftUI
 
-// MARK: - Filter Chip Component
 struct FilterChip: View {
     let text: String
     let isSelected: Bool
@@ -20,13 +18,20 @@ struct FilterChip: View {
     var body: some View {
         Button(action: action) {
             Text(text)
-                .font(.system(size: 14, weight: .bold, design: .rounded))
-                .padding(.horizontal, 16)
-                .padding(.vertical, 12)
-                .background(isSelected ? Color.black : Color.primary.opacity(0.05))
-                .foregroundColor(isSelected ? Color(.systemBackground) : .primary)
-                .clipShape(Capsule())
+                .font(.subheadline.weight(.semibold))
+                .padding(.horizontal, 15)
+                .padding(.vertical, 9)
+                .background {
+                    Capsule()
+                        .fill(isSelected ? Color.primary : Color.primary.opacity(0.055))
+                }
+                .foregroundStyle(isSelected ? Color(.systemBackground) : Color.primary)
+                .overlay {
+                    Capsule()
+                        .strokeBorder(isSelected ? Color.clear : Color.primary.opacity(0.07), lineWidth: 1)
+                }
         }
-        .buttonStyle(PlainButtonStyle())
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
