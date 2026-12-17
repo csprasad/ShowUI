@@ -1,9 +1,8 @@
 //
-//
 //  LessonRowCard.swift
 //  ShowUI
 //
-/// Created by `C S Prasad` on `06/04/26`
+/// Created by `C S Prasad` on `17/12/26`
 ///
 /// ### Social
 /// `Instagram` : ``@csprasad.ios`` • `X` : ``@csprasad_ios`` • `Github` : ``@csprasad``
@@ -11,46 +10,58 @@
 
 import SwiftUI
 
-// MARK: - Lesson Row Card (used in TopicDetailView)
 struct LessonRowCard: View {
     let lesson: AnyLesson
     let accentColor: Color
+    var isCompleted: Bool = false
 
     var body: some View {
-        HStack(spacing: 14) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .fill(accentColor.opacity(0.12))
-                    .frame(width: 40, height: 40)
-                Image(systemName: lesson.icon)
-                    .font(.system(size: 17))
-                    .foregroundStyle(accentColor)
-            }
+        HStack(spacing: 13) {
+            Image(systemName: lesson.icon)
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(accentColor)
+                .frame(width: 42, height: 42)
+                .background(accentColor.opacity(0.10), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
 
-            VStack(alignment: .leading, spacing: 3) {
-                HStack {
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 7) {
                     Text(String(format: "%02d", lesson.number))
-                        .font(.system(size: 11, weight: .medium, design: .monospaced))
+                        .font(.system(size: 9, weight: .bold, design: .monospaced))
                         .foregroundStyle(.tertiary)
-                    Spacer()
+                    if isCompleted {
+                        Text("COMPLETED")
+                            .font(.system(size: 8, weight: .bold, design: .rounded))
+                            .tracking(0.5)
+                            .foregroundStyle(accentColor)
+                    }
                 }
+
                 Text(lesson.title)
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
+                    .multilineTextAlignment(.leading)
+
                 Text(lesson.subtitle)
-                    .font(.system(size: 13))
+                    .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)
+                    .multilineTextAlignment(.leading)
             }
 
-            Image(systemName: "chevron.right")
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(.tertiary)
+            Spacer(minLength: 4)
+
+            Image(systemName: isCompleted ? "checkmark.circle.fill" : "chevron.right")
+                .font(isCompleted ? .subheadline.weight(.semibold) : .caption.weight(.semibold))
+                .foregroundStyle(isCompleted ? accentColor : Color.secondary.opacity(0.55))
         }
         .padding(14)
-        .background(Color(.systemBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .shadow(color: .black.opacity(0.04), radius: 6, x: 0, y: 2)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.secondarySystemGroupedBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 17, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 17, style: .continuous)
+                .strokeBorder(Color.primary.opacity(0.045), lineWidth: 1)
+        }
     }
 }

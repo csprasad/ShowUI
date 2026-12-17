@@ -1,9 +1,8 @@
 //
-//
 //  VisualCard.swift
 //  ShowUI
 //
-/// Created by `C S Prasad` on `06/04/26`
+/// Created by `C S Prasad` on `17/12/26`
 ///
 /// ### Social
 /// `Instagram` : ``@csprasad.ios`` • `X` : ``@csprasad_ios`` • `Github` : ``@csprasad``
@@ -11,19 +10,24 @@
 
 import SwiftUI
 
-// MARK: - Visual Card
-/// The white rounded container wrapping every lesson's interactive visual
+/// A semantic surface for interactive lesson demonstrations.
 struct VisualCard<Content: View>: View {
     let content: Content
-    init(@ViewBuilder content: () -> Content) { self.content = content() }
+
+    init(@ViewBuilder content: () -> Content) {
+        self.content = content()
+    }
 
     var body: some View {
         content
             .padding(20)
             .frame(maxWidth: .infinity)
-            .background(Color(.systemBackground))
-            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-            .shadow(color: .black.opacity(0.06), radius: 12, x: 0, y: 4)
+            .background(Color(.secondarySystemGroupedBackground))
+            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .strokeBorder(Color.primary.opacity(0.055), lineWidth: 1)
+            }
             .padding(.horizontal, 20)
     }
 }

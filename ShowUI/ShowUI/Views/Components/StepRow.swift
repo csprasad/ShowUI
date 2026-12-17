@@ -1,9 +1,8 @@
 //
-//
 //  StepRow.swift
 //  ShowUI
 //
-/// Created by `C S Prasad` on `06/04/26`
+/// Created by `C S Prasad` on `17/12/26`
 ///
 /// ### Social
 /// `Instagram` : ``@csprasad.ios`` • `X` : ``@csprasad_ios`` • `Github` : ``@csprasad``
@@ -11,7 +10,6 @@
 
 import SwiftUI
 
-// MARK: - Step Row
 struct StepRow: View {
     let number: Int
     let text: String
@@ -19,20 +17,19 @@ struct StepRow: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            ZStack {
-                Circle()
-                    .fill(color.opacity(0.15))
-                    .frame(width: 26, height: 26)
-                Text("\(number)")
-                    .font(.system(size: 12, weight: .bold))
-                    .foregroundStyle(color)
-            }
+            Text("\(number)")
+                .font(.caption.weight(.bold).monospacedDigit())
+                .foregroundStyle(color)
+                .frame(width: 27, height: 27)
+                .background(color.opacity(0.12), in: Circle())
+
             Text(text)
-                .font(.system(size: 14))
+                .font(.body)
                 .foregroundStyle(.secondary)
-                .lineSpacing(2)
+                .lineSpacing(3)
                 .fixedSize(horizontal: false, vertical: true)
-            Spacer()
+
+            Spacer(minLength: 0)
         }
     }
 }
